@@ -1,18 +1,18 @@
 {
-  "PTS_OVER": 1.013,
-  "PTS_UNDER": 1.007,
-  "REB_OVER": 0.9424,
-  "REB_UNDER": 1.0886,
-  "AST_OVER": 0.932,
-  "AST_UNDER": 1.1209,
+  "PTS_OVER": 1.014,
+  "PTS_UNDER": 0.9586,
+  "REB_OVER": 0.9851,
+  "REB_UNDER": 1.0808,
+  "AST_OVER": 0.9419,
+  "AST_UNDER": 1.0479,
   "win_rates": {
-    "PTS_OVER": 59.5,
-    "PTS_UNDER": 58.8,
-    "REB_OVER": 51.2,
-    "REB_UNDER": 68.4,
-    "AST_OVER": 50.0,
-    "AST_UNDER": 72.2
+    "PTS_OVER": 59.6,
+    "PTS_UNDER": 53.1,
+    "REB_OVER": 56.2,
+    "REB_UNDER": 67.5,
+    "AST_OVER": 51.2,
+    "AST_UNDER": 63.6
   },
-  "global_bias_adj": -0.0023,
-  "sample_size": 177
+  "global_bias_adj": 0.0007,
+  "sample_size": 264
 }
