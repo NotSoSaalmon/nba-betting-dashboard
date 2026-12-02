@@ -246,7 +246,8 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
         l10_med = l10_vals.median()
         l10_hits = (l10_vals > line).sum() if lean == "OVER" else (l10_vals < line).sum()
         med_agrees = (l10_med > line) if lean == "OVER" else (l10_med < line)
-        if l10_hits < 7 or not med_agrees:
+        dvp_agrees = ("Soft" in dvp_label) if lean == "OVER" else ("Tough" in dvp_label)
+        if l10_hits < 7 or not med_agrees or not dvp_agrees:
             cat_mult *= 0.75
     elif cat_wr < 60.0:
         l10_vals = l10[stat]
