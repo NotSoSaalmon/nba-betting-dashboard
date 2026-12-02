@@ -8,6 +8,8 @@ try:
     print("Downloading 2026 NFL weekly player stats...")
     df = pd.read_csv(url, low_memory=False)
     df = df[df["season_type"] == "REG"].copy()
+    if "team" in df.columns and "recent_team" not in df.columns:
+        df = df.rename(columns={"team": "recent_team"})
 
     cols = [
         "player_display_name", "position", "recent_team", "opponent_team",
