@@ -258,6 +258,11 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
         if l10_hits < 6 or not med_agrees:
             cat_mult *= 0.82
 
+    # Universal DvP Alignment: OVER requires Soft DvP, UNDER requires Tough DvP
+    dvp_aligned = ("Soft" in dvp_label) if lean == "OVER" else ("Tough" in dvp_label)
+    if not dvp_aligned:
+        cat_mult *= 0.40
+
     win_prob = 50.0 + ((win_prob - 50.0) * cat_mult)
     is_promo = ((stat == "PTS" and line >= 12.5 and line <= valid_df.head(10)["PTS"].mean() * 0.80 and (valid_df.head(10)["PTS"].mean() - line) >= 3.5))
     prob_cap = 78.0 if is_promo else 66.5

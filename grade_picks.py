@@ -56,11 +56,13 @@ if os.path.exists(f"{BASE}live_odds.csv") and today_str not in hist_df["Date"].v
         is_home = (player_team_full == row["HOME_TEAM"])
         opponent = row["AWAY_TEAM"] if is_home else row["HOME_TEAM"]
 
-        proj, lean, win_prob, pct_edge, *_ = calculate_projection(
+        proj, lean, win_prob, pct_edge, is_b2b, proj_min, p_pos, dvp_label, *_ = calculate_projection(
             p_df, all_players_df, p_name, stat, opponent, line, teams_df, shot_df, track_df, dvp_table,
             out_players_set=out_players_set, is_home=is_home,
             game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0)
         )
+        if (lean == "OVER" and "Soft" not in dvp_label) or (lean == "UNDER" and "Tough" not in dvp_label):
+            continue
         today_rows.append({
             "Date": today_str,
             "Player": p_name,

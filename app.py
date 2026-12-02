@@ -52,6 +52,8 @@ with tab_nba:
                 valid_10 = p_df.head(10)
             hits = (valid_10[stat] > line).sum() if lean == "OVER" else (valid_10[stat] < line).sum()
 
+            if (lean == "OVER" and "Soft" not in dvp_label) or (lean == "UNDER" and "Tough" not in dvp_label):
+                continue
             edge_rows.append({
                 "Player": p_name, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
                 "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
