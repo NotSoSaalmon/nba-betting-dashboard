@@ -77,9 +77,10 @@ if os.path.exists(f"{BASE}live_odds.csv") and today_str not in hist_df["Date"].v
     if today_rows:
         full_today = pd.DataFrame(today_rows).sort_values(by="Win Prob %", ascending=False)
         balanced_15 = pd.concat([
-            full_today[full_today["Stat"] == "PTS"].head(5),
-            full_today[full_today["Stat"] == "REB"].head(5),
-            full_today[full_today["Stat"] == "AST"].head(5)
+            full_today[full_today["Stat"] == "PTS"].head(4),
+            full_today[full_today["Stat"] == "REB"].head(4),
+            full_today[full_today["Stat"] == "AST"].head(4),
+            full_today[full_today["Stat"] == "PRA"].head(4)
         ]).sort_values(by="Win Prob %", ascending=False)
         hist_df = pd.concat([balanced_15, hist_df], ignore_index=True)
 
