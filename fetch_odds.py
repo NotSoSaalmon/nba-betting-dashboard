@@ -73,7 +73,7 @@ for event in todays_events:
     p_resp = requests.get(props_url, params={
         "apiKey": API_KEY,
         "regions": "us_dfs,us",
-        "markets": "player_points,player_rebounds,player_assists,player_points_rebounds_assists",
+        "markets": "player_points,player_rebounds,player_assists,player_points_rebounds_assists,player_rebounds_assists",
         "bookmakers": "prizepicks,draftkings,fanduel",
         "oddsFormat": "american"
     }, timeout=15)
@@ -83,7 +83,7 @@ for event in todays_events:
         p_resp = requests.get(props_url, params={
             "apiKey": API_KEY,
             "regions": "us_dfs,us",
-            "markets": "player_points,player_rebounds,player_assists",
+            "markets": "player_points,player_rebounds,player_assists,player_rebounds_assists",
             "bookmakers": "prizepicks,draftkings,fanduel",
             "oddsFormat": "american"
         }, timeout=15)
