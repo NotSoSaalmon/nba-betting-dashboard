@@ -1,16 +1,28 @@
 Date,Player,Opponent,Stat,Pick,Book Line,Model Proj,Win Prob %,Actual,Result
-2026-12-04,LeBron James,Atlanta Hawks,PTS,OVER,19.0,21.6,66.5,,PENDING
-2026-12-04,VJ Edgecombe,Atlanta Hawks,AST,OVER,4.0,5.2,66.5,,PENDING
-2026-12-04,Stephon Castle,Dallas Mavericks,AST,OVER,5.5,6.8,66.5,,PENDING
-2026-12-04,Stephon Castle,Dallas Mavericks,PRA,OVER,28.5,32.6,66.4,,PENDING
-2026-12-04,Victor Wembanyama,Dallas Mavericks,PTS,OVER,30.5,34.3,63.1,,PENDING
-2026-12-04,Victor Wembanyama,Dallas Mavericks,PRA,OVER,46.5,50.4,61.9,,PENDING
-2026-12-04,Dominick Barlow,Atlanta Hawks,PTS,OVER,9.5,12.1,61.6,,PENDING
-2026-12-04,Dominick Barlow,Atlanta Hawks,PRA,OVER,17.5,20.2,61.6,,PENDING
-2026-12-04,VJ Edgecombe,Atlanta Hawks,REB,UNDER,6.5,5.9,59.8,,PENDING
-2026-12-04,Devin Vassell,Dallas Mavericks,AST,OVER,2.5,3.2,59.1,,PENDING
-2026-12-04,Onyeka Okongwu,Philadelphia 76ers,REB,UNDER,8.5,7.8,58.6,,PENDING
-2026-12-04,Keldon Johnson,Dallas Mavericks,REB,OVER,4.0,4.8,58.0,,PENDING
+2026-12-05,Jayson Tatum,Detroit Pistons,PTS,UNDER,26.5,22.9,66.5,,PENDING
+2026-12-05,Jayson Tatum,Detroit Pistons,PRA,UNDER,41.5,37.7,64.7,,PENDING
+2026-12-05,Daniss Jenkins,Boston Celtics,PRA,UNDER,24.5,21.1,63.7,,PENDING
+2026-12-05,Kevin Huerter,Boston Celtics,REB,OVER,2.5,3.3,62.6,,PENDING
+2026-12-05,Kevin Huerter,Boston Celtics,AST,OVER,2.5,3.2,61.9,,PENDING
+2026-12-05,Jayson Tatum,Detroit Pistons,REB,UNDER,7.5,6.8,61.2,,PENDING
+2026-12-05,Ty Jerome,Portland Trail Blazers,PRA,UNDER,28.5,25.5,61.0,,PENDING
+2026-12-05,Isaiah Stewart,Portland Trail Blazers,PTS,OVER,8.5,10.3,59.9,,PENDING
+2026-12-05,Jayson Tatum,Detroit Pistons,AST,OVER,6.5,7.2,58.9,,PENDING
+2026-12-05,Scoot Henderson,Memphis Grizzlies,PTS,OVER,14.5,16.2,58.1,,PENDING
+2026-12-05,Ja Morant,Memphis Grizzlies,AST,UNDER,6.0,5.4,56.9,,PENDING
+2026-12-05,Isaiah Stewart,Portland Trail Blazers,REB,OVER,4.5,5.0,55.1,,PENDING
+2026-12-04,LeBron James,Atlanta Hawks,PTS,OVER,19.0,21.6,66.5,28.0,WIN
+2026-12-04,VJ Edgecombe,Atlanta Hawks,AST,OVER,4.0,5.2,66.5,6.0,WIN
+2026-12-04,Stephon Castle,Dallas Mavericks,AST,OVER,5.5,6.8,66.5,4.0,LOSS
+2026-12-04,Stephon Castle,Dallas Mavericks,PRA,OVER,28.5,32.6,66.4,27.0,LOSS
+2026-12-04,Victor Wembanyama,Dallas Mavericks,PTS,OVER,30.5,34.3,63.1,40.0,WIN
+2026-12-04,Victor Wembanyama,Dallas Mavericks,PRA,OVER,46.5,50.4,61.9,48.0,WIN
+2026-12-04,Dominick Barlow,Atlanta Hawks,PTS,OVER,9.5,12.1,61.6,8.0,LOSS
+2026-12-04,Dominick Barlow,Atlanta Hawks,PRA,OVER,17.5,20.2,61.6,13.0,LOSS
+2026-12-04,VJ Edgecombe,Atlanta Hawks,REB,UNDER,6.5,5.9,59.8,6.0,WIN
+2026-12-04,Devin Vassell,Dallas Mavericks,AST,OVER,2.5,3.2,59.1,2.0,LOSS
+2026-12-04,Onyeka Okongwu,Philadelphia 76ers,REB,UNDER,8.5,7.8,58.6,4.0,WIN
+2026-12-04,Keldon Johnson,Dallas Mavericks,REB,OVER,4.0,4.8,58.0,5.0,WIN
 2026-12-03,Matas Buzelis,Cleveland Cavaliers,PTS,OVER,19.5,23.3,66.5,16.0,LOSS
 2026-12-03,Jalen Smith,Cleveland Cavaliers,PTS,OVER,15.5,18.9,66.5,13.0,LOSS
 2026-12-03,Tre Jones,Cleveland Cavaliers,AST,OVER,4.5,6.6,66.5,1.0,LOSS
