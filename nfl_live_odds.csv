@@ -1,26 +1,259 @@
 PLAYER_NAME,STAT,LINE,BOOK,GAME_DAY,HOME_TEAM,AWAY_TEAM,GAME_TOTAL
-Patrick Mahomes,RUSH_YDS,10.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Patrick Mahomes,PASS_YDS,245.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Matthew Stafford,PASS_YDS,213.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Travis Kelce,REC_YDS,48.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Rashee Rice,REC_YDS,44.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Konata Mumpfield,REC_YDS,43.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Tyler Higbee,REC_YDS,29.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Colby Parkinson,REC_YDS,21.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Kyren Williams,REC_YDS,20.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Xavier Worthy,REC_YDS,18.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Blake Corum,REC_YDS,15.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Kenneth Walker III,REC_YDS,15.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Josh Downs,REC_YDS,36.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Cyrus Allen,REC_YDS,13.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Emmett Johnson,REC_YDS,15.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Kyren Williams,RUSH_YDS,39.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Kenneth Walker III,RUSH_YDS,61.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Blake Corum,RUSH_YDS,70.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Emmett Johnson,RUSH_YDS,22.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Tutu Atwell,REC_YDS,7.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Xavier Smith,REC_YDS,9.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-CJ Daniels,REC_YDS,10.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Noah Gray,REC_YDS,12.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Max Klare,REC_YDS,6.5,PrizePicks,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
-Matthew Stafford,RUSH_YDS,0.5,FanDuel,Fri 12/04,Los Angeles Rams,Kansas City Chiefs,42.5
+Mason Rudolph,RUSH_YDS,5.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Ladd McConkey,REC_YDS,41.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Justin Herbert,PASS_YDS,184.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Baker Mayfield,PASS_YDS,193.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Jaylen Wright,RUSH_YDS,5.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Jordan Love,RUSH_YDS,2.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Alvin Kamara,RUSH_YDS,4.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Savion Williams,RUSH_YDS,4.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Emeka Egbuka,REC_YDS,41.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Spencer Rattler,RUSH_YDS,15.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Travis Etienne Jr.,RUSH_YDS,46.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Josh Jacobs,RUSH_YDS,57.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Audric Estime,REC_YDS,0.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Noah Fant,REC_YDS,6.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Travis Etienne Jr.,REC_YDS,10.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Alvin Kamara,REC_YDS,10.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Josh Jacobs,REC_YDS,16.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Audric Estime,RUSH_YDS,19.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Tre Harris,REC_YDS,32.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Cade Otton,REC_YDS,24.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Ted Hurst III,REC_YDS,22.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+RJ Harvey,RUSH_YDS,15.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Bo Nix,RUSH_YDS,7.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Kyle McCord,RUSH_YDS,6.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Baker Mayfield,RUSH_YDS,12.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Keaton Mitchell,RUSH_YDS,14.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Sean Tucker,RUSH_YDS,18.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Justin Herbert,RUSH_YDS,24.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Omarion Hampton,RUSH_YDS,66.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Bucky Irving,RUSH_YDS,92.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Keaton Mitchell,REC_YDS,7.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Oronde Gadsden II,REC_YDS,9.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Omarion Hampton,REC_YDS,9.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Charlie Kolar,REC_YDS,10.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+David Njoku,REC_YDS,11.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Bucky Irving,REC_YDS,18.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Quentin Johnston,REC_YDS,19.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Chris Godwin,REC_YDS,22.5,PrizePicks,Sun 12/06,Tampa Bay Buccaneers,Los Angeles Chargers,41.5
+Savion Williams,REC_YDS,19.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Ollie Gordon II,RUSH_YDS,50.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Juwan Johnson,REC_YDS,20.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Jordyn Tyson,REC_YDS,38.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Rhamondre Stevenson,RUSH_YDS,53.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Josh Allen,RUSH_YDS,26.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Tommy DeVito,RUSH_YDS,19.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Corey Kiner,RUSH_YDS,14.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Ray Davis,RUSH_YDS,6.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+DJ Moore,RUSH_YDS,0.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+KC Concepcion,RUSH_YDS,2.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+James Cook,RUSH_YDS,89.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Joe Burrow,RUSH_YDS,8.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Shedeur Sanders,RUSH_YDS,21.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Samaje Perine,RUSH_YDS,38.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Chase Brown,RUSH_YDS,38.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Quinshon Judkins,RUSH_YDS,45.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Drew Sample,REC_YDS,4.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Samaje Perine,REC_YDS,7.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Quinshon Judkins,REC_YDS,7.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Dylan Sampson,RUSH_YDS,14.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+James Cook,REC_YDS,7.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Dawson Knox,REC_YDS,9.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Ty Johnson,REC_YDS,16.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Chris Olave,REC_YDS,64.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Christian Watson,REC_YDS,72.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Matthew Golden,REC_YDS,73.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Spencer Rattler,PASS_YDS,202.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Jordan Love,PASS_YDS,262.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Josh Allen,PASS_YDS,227.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Tommy DeVito,PASS_YDS,167.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+DJ Moore,REC_YDS,53.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Khalil Shakir,REC_YDS,39.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Dalton Kincaid,REC_YDS,38.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Romeo Doubs,REC_YDS,28.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Hunter Henry,REC_YDS,27.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Mack Hollins,REC_YDS,26.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+DeMario Douglas,REC_YDS,22.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Rhamondre Stevenson,REC_YDS,20.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Keon Coleman,REC_YDS,19.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Eli Raridon,REC_YDS,19.5,PrizePicks,Sun 12/06,New England Patriots,Buffalo Bills,44.5
+Tucker Kraft,REC_YDS,35.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Jonah Coleman,RUSH_YDS,77.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Kevin Coleman Jr.,REC_YDS,11.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Ollie Gordon II,REC_YDS,13.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Cam Ward,PASS_YDS,178.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Jayden Daniels,PASS_YDS,190.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Joe Milton,PASS_YDS,210.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Kedon Slovis,PASS_YDS,177.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+DeVonta Smith,REC_YDS,72.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Trey McBride,REC_YDS,54.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Makai Lemon,REC_YDS,37.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Carnell Tate,REC_YDS,51.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Simi Fehoko,REC_YDS,30.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Harrison Wallace III,REC_YDS,24.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Zach Ertz,REC_YDS,11.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Eli Stowers,REC_YDS,8.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Elijah Higgins,REC_YDS,8.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Tyler Allgeier,REC_YDS,8.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Elijah Moore,REC_YDS,8.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Saquon Barkley,REC_YDS,5.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Darius Cooper,REC_YDS,24.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Stefon Diggs,REC_YDS,46.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Elic Ayomanor,REC_YDS,25.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Treylon Burks,REC_YDS,24.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Nicholas Singleton,RUSH_YDS,5.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Rachaad White,RUSH_YDS,7.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Cam Ward,RUSH_YDS,15.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Austin Ekeler,RUSH_YDS,23.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Jayden Daniels,RUSH_YDS,32.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Jacory Croskey-Merritt,RUSH_YDS,54.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Tony Pollard,RUSH_YDS,80.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Rachaad White,REC_YDS,4.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Jacory Croskey-Merritt,REC_YDS,6.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Van Jefferson,REC_YDS,7.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Daniel Bellinger,REC_YDS,7.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Austin Ekeler,REC_YDS,11.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Xavier Restrepo,REC_YDS,12.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Dyami Brown,REC_YDS,13.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Calvin Ridley,REC_YDS,17.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Tony Pollard,REC_YDS,17.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Gunnar Helm,REC_YDS,20.5,PrizePicks,Sun 12/06,Tennessee Titans,Washington Commanders,42.5
+Will Shipley,REC_YDS,5.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Tyler Allgeier,RUSH_YDS,60.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Saquon Barkley,RUSH_YDS,51.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Joe Milton,RUSH_YDS,27.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Isaiah Likely,REC_YDS,50.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+George Kittle,REC_YDS,51.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Mike Evans,REC_YDS,59.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Malik Nabers,REC_YDS,61.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+J.J. McCarthy,PASS_YDS,223.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Brock Purdy,PASS_YDS,251.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Bo Nix,PASS_YDS,201.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Kyle McCord,PASS_YDS,137.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Jaylen Waddle,REC_YDS,39.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Caleb Douglas,REC_YDS,38.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Courtland Sutton,REC_YDS,24.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Pat Bryant,REC_YDS,24.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Greg Dulcich,REC_YDS,23.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Chris Bell,REC_YDS,17.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+RJ Harvey,REC_YDS,17.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Jonah Coleman,REC_YDS,16.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Evan Engram,REC_YDS,16.5,PrizePicks,Sun 12/06,Denver Broncos,Miami Dolphins,36.5
+Malachi Fields,REC_YDS,46.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Jack Endries,REC_YDS,11.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Christian McCaffrey,REC_YDS,32.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Jordan Watkins,REC_YDS,20.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Will Shipley,RUSH_YDS,19.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Evan Hull,RUSH_YDS,7.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+Kedon Slovis,RUSH_YDS,5.5,PrizePicks,Sun 12/06,Arizona Cardinals,Philadelphia Eagles,38.5
+C.J. Stroud,RUSH_YDS,12.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Jameis Winston,RUSH_YDS,3.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Greg Desrosiers Jr.,RUSH_YDS,8.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Brock Purdy,RUSH_YDS,13.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+J.J. McCarthy,RUSH_YDS,14.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Kaelon Black,RUSH_YDS,33.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Devin Singletary,RUSH_YDS,43.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Christian McCaffrey,RUSH_YDS,62.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Demarcus Robinson,REC_YDS,0.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Kaelon Black,REC_YDS,0.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Kyle Juszczyk,REC_YDS,2.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Thomas Fidone,REC_YDS,4.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Devin Singletary,REC_YDS,13.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Darnell Mooney,REC_YDS,19.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Keenan Allen,REC_YDS,31.5,PrizePicks,Sun 12/06,New York Giants,San Francisco 49ers,47.5
+Tylan Wallace,REC_YDS,12.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Devaughn Vele,REC_YDS,24.5,PrizePicks,Sun 12/06,New Orleans Saints,Green Bay Packers,43.5
+Chase Brown,REC_YDS,18.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Andrei Iosivas,REC_YDS,12.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Bryce Young,RUSH_YDS,2.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Jonathon Brooks,RUSH_YDS,6.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Aaron Jones,RUSH_YDS,40.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Jordan Mason,RUSH_YDS,54.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Trevor Lawrence,PASS_YDS,225.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Caleb Williams,PASS_YDS,219.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Luther Burden III,REC_YDS,60.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Jakobi Meyers,REC_YDS,56.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Rome Odunze,REC_YDS,51.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Josh Cameron,REC_YDS,40.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Kalif Raymond,REC_YDS,23.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Nate Boerkircher,REC_YDS,21.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Sam Roush,REC_YDS,20.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Brian Thomas Jr,REC_YDS,19.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+D'Andre Swift,REC_YDS,16.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Travis Hunter,REC_YDS,16.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Stephen Carlson,REC_YDS,7.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Ameer Abdullah,REC_YDS,6.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Kyle Monangai,REC_YDS,4.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Chris Rodriguez Jr.,REC_YDS,2.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Chris Rodriguez Jr.,RUSH_YDS,46.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+D'Andre Swift,RUSH_YDS,45.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Kyle Monangai,RUSH_YDS,31.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Ameer Abdullah,RUSH_YDS,27.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Caleb Williams,RUSH_YDS,18.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Trevor Lawrence,RUSH_YDS,11.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Travis Hunter,RUSH_YDS,4.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Luther Burden III,RUSH_YDS,0.5,PrizePicks,Sun 12/06,Chicago Bears,Jacksonville Jaguars,42.5
+Jared Goff,RUSH_YDS,1.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Sione Vaki,RUSH_YDS,14.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Bijan Robinson,RUSH_YDS,88.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Jahmyr Gibbs,RUSH_YDS,105.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Woody Marks,RUSH_YDS,24.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Rico Dowdle,RUSH_YDS,39.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+David Montgomery,RUSH_YDS,40.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Jaylen Warren,RUSH_YDS,61.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Roman Wilson,REC_YDS,4.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Rico Dowdle,REC_YDS,8.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+David Montgomery,REC_YDS,9.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Woody Marks,REC_YDS,11.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Darnell Washington,REC_YDS,12.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Michael Pittman Jr.,REC_YDS,14.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Jaylen Warren,REC_YDS,15.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Pat Freiermuth,REC_YDS,15.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Germie Bernard,REC_YDS,23.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Xavier Hutchinson,REC_YDS,23.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Chuba Hubbard,RUSH_YDS,69.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Dalton Schultz,REC_YDS,23.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+DK Metcalf,REC_YDS,30.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Nico Collins,REC_YDS,57.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Mason Rudolph,PASS_YDS,158.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+C.J. Stroud,PASS_YDS,215.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Jared Goff,PASS_YDS,257.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Drake London,REC_YDS,77.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Amon-Ra St. Brown,REC_YDS,76.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Jameson Williams,REC_YDS,54.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Sam LaPorta,REC_YDS,42.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Bijan Robinson,REC_YDS,34.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Kyle Pitts,REC_YDS,34.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Jahmyr Gibbs,REC_YDS,31.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Isaac TeSlaa,REC_YDS,14.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Sione Vaki,REC_YDS,2.5,PrizePicks,Sun 12/06,Atlanta Falcons,Detroit Lions,53.5
+Tank Dell,REC_YDS,29.5,PrizePicks,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Jordan Mason,REC_YDS,3.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Kirk Cousins,RUSH_YDS,0.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+John Metchie III,REC_YDS,8.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Dylan Sampson,REC_YDS,19.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Jerry Jeudy,REC_YDS,21.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Denzel Boston,REC_YDS,34.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+KC Concepcion,REC_YDS,39.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Harold Fannin Jr.,REC_YDS,41.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Tee Higgins,REC_YDS,48.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Jalen Coker,REC_YDS,47.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Ja'Marr Chase,REC_YDS,72.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Joe Burrow,PASS_YDS,230.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+T.J. Hockenson,REC_YDS,46.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Jordan Addison,REC_YDS,45.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Darren Waller,REC_YDS,22.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Tommy Tremble,REC_YDS,17.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Myles Price,REC_YDS,17.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Shedeur Sanders,PASS_YDS,178.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Tetairoa McMillan,REC_YDS,59.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Mike Gesicki,REC_YDS,19.5,PrizePicks,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
+Justin Jefferson,REC_YDS,84.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Bryce Young,PASS_YDS,226.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Kirk Cousins,PASS_YDS,237.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Mitchell Evans,REC_YDS,11.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Chuba Hubbard,REC_YDS,16.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Aaron Jones,REC_YDS,7.5,PrizePicks,Sun 12/06,Minnesota Vikings,Carolina Panthers,44.5
+Marvin Harrison Jr.,REC_YDS,22.5,FanDuel,Mon 12/07,Pittsburgh Steelers,Houston Texans,36.5
+Dohnte Meyers,REC_YDS,0.5,DraftKings,Sun 12/06,Cleveland Browns,Cincinnati Bengals,39.5
