@@ -154,6 +154,7 @@ with tab_nba:
                     current_slip.append(cand)
                     players_in_this_slip.add(p_name)
                     usage_counts[prop_id] = usage_counts.get(prop_id, 0) + 1
+                    usage_counts[p_name] = usage_counts.get(p_name, 0) + 1
                 if len(current_slip) == 6:
                     slips.append(current_slip)
 

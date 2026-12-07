@@ -144,6 +144,7 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                         cur.append({"Player": cand["Player"], "Stat": cand["Stat"], "Pick": cand["Pick"], "Line": cand["Line"]})
                         p_set.add(cand["Player"])
                         usage_counts[pid] = usage_counts.get(pid, 0) + 1
+                        usage_counts[cand["Player"]] = usage_counts.get(cand["Player"], 0) + 1
                     if len(cur) == 6:
                         summary = " | ".join([f"{x['Player']} {x['Pick'][0]} {x['Line']} {x['Stat']}" for x in cur])
                         new_slips.append({
