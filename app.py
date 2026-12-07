@@ -80,6 +80,76 @@ with tab_nba:
             else:
                 disp = full_df.head(15)
             st.dataframe(disp.drop(columns=["_sort"]), use_container_width=True, hide_index=True)
+
+        # --- 🎯 AUTO-GENERATED 3x 6-MAN PRIZEPICKS FLEX SLIPS ---
+        st.divider()
+        st.header("🎯 Top 3 Recommended 6-Man Flex Slips (History-Weighted)")
+        st.caption("Prioritizes highest-confidence plays weighted by your learned category win rates • Strict quality floor • Max 2 slip appearances per pick")
+
+        w_map = {}
+        wr_map = {}
+        if os.path.exists("model_weights.json"):
+            with open("model_weights.json", "r") as wf:
+                wd = json.load(wf)
+                w_map = wd
+                wr_map = wd.get("win_rates", {})
+
+        scored_pool = []
+        for r in edge_rows:
+            cat_key = f"{r['Stat']}_{r['Pick']}"
+            cat_wr = wr_map.get(cat_key, 56.0)
+            cat_mult = w_map.get(cat_key, 1.0)
+            hit_num = int(str(r["Hit Rate"]).split("/")[0])
+            hit_den = max(1, int(str(r["Hit Rate"]).split("/")[1]))
+            hit_pct = hit_num / hit_den
+
+            # Strict confidence floor: must have >= 57.0% win prob AND >= 60% L10 hit rate (or be a verified PROMO)
+            is_promo_pick = "PROMO" in str(r.get("Usage", ""))
+            if not is_promo_pick and (r["_sort"] < 57.0 or hit_pct < 0.60):
+                continue
+
+            # Weight confidence score by actual historical category win rate (e.g., 72% RA UNDER gets boosted)
+            hist_bonus = (cat_wr - 54.2) * 0.35
+            slip_score = (r["_sort"] * cat_mult) + hist_bonus
+            r_copy = dict(r)
+            r_copy["_slip_score"] = slip_score
+            r_copy["Cat Win%"] = f"{cat_wr:.1f}%"
+            scored_pool.append(r_copy)
+
+        scored_pool.sort(key=lambda x: x["_slip_score"], reverse=True)
+
+        if len(scored_pool) >= 6:
+            usage_counts = {}
+            slips = []
+            for slip_idx in range(3):
+                current_slip = []
+                players_in_this_slip = set()
+                for cand in scored_pool:
+                    if len(current_slip) == 6:
+                        break
+                    p_name = cand["Player"]
+                    prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
+                    # Enforce: max 2 appearances across the 3 slips, and max 1 prop per player inside a single slip
+                    if usage_counts.get(prop_id, 0) >= 2 or p_name in players_in_this_slip:
+                        continue
+                    current_slip.append(cand)
+                    players_in_this_slip.add(p_name)
+                    usage_counts[prop_id] = usage_counts.get(prop_id, 0) + 1
+                if len(current_slip) == 6:
+                    slips.append(current_slip)
+
+            if slips:
+                cols = st.columns(len(slips))
+                for idx, slip_picks in enumerate(slips):
+                    with cols[idx]:
+                        avg_prob = sum(x["_sort"] for x in slip_picks) / 6.0
+                        st.subheader(f"🎟️ Slip #{idx + 1} (Avg: {avg_prob:.1f}%)")
+                        slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line" if "Line" in slip_picks[0] else "L10 Avg", "Win Prob", "Cat Win%"]]
+                        st.dataframe(slip_df, use_container_width=True, hide_index=True)
+            else:
+                st.info("Not enough unique high-confidence plays to build 3 full 6-man slips without exceeding the 2-repeat limit.")
+        else:
+            st.info(f"Only {len(scored_pool)} high-confidence plays passed the strict quality floor today (need at least 6 to build a 6-man slip).")
         else:
             st.info("No matching NBA player props found yet.")
     except FileNotFoundError:
