@@ -138,7 +138,8 @@ with tab_nba:
             num_games = odds_df["HOME_TEAM"].nunique() if not odds_df.empty else 6
             target_slips = 3 if num_games >= 6 else 2
             st.caption(f"📊 **Slate Size:** {num_games} Games tonight → Auto-scaled to **{target_slips} slips** (${target_slips * 25} total)")
-            usage_counts = {}
+            prop_uses = {}
+            player_uses = {}
             slips = []
             for _ in range(target_slips):
                 current_slip = []
@@ -148,13 +149,19 @@ with tab_nba:
                         break
                     p_name = cand["Player"]
                     prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
-                    max_allowed = 2 if scored_pool.index(cand) < 2 else 1
-                    if usage_counts.get(prop_id, 0) >= max_allowed or p_name in players_in_this_slip:
+                    if p_name in players_in_this_slip:
                         continue
+                    if target_slips == 2:
+                        if player_uses.get(p_name, 0) >= 1:
+                            continue
+                    else:
+                        max_u = 2 if rank_idx < 2 else 1
+                        if prop_uses.get(prop_id, 0) >= max_u:
+                            continue
                     current_slip.append(cand)
                     players_in_this_slip.add(p_name)
-                    usage_counts[prop_id] = usage_counts.get(prop_id, 0) + 1
-                    usage_counts[p_name] = usage_counts.get(p_name, 0) + 1
+                    prop_uses[prop_id] = prop_uses.get(prop_id, 0) + 1
+                    player_uses[p_name] = player_uses.get(p_name, 0) + 1
                 if len(current_slip) == 6:
                     slips.append(current_slip)
 
@@ -167,9 +174,9 @@ with tab_nba:
                         slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]]
                         st.dataframe(slip_df, use_container_width=True, hide_index=True)
             else:
-                st.info("Not enough unique high-confidence plays to build 3 full 6-man slips without exceeding the 2-repeat limit.")
+                st.info("Not enough unique high-confidence plays to build full 6-man slips without repeats.")
         else:
-            st.info(f"Only {len(scored_pool)} high-confidence plays passed the strict quality floor today (need at least 6 to build a 6-man slip).")
+            st.info(f"Only {len(scored_pool)} high-confidence plays passed the strict quality floor today (need at least 6 to build a 6-man slip).").")
     else:
         st.info("No NBA games scheduled for this date.")
 

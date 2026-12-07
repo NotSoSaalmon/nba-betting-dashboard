@@ -130,21 +130,29 @@ if os.path.exists(f"{BASE}live_odds.csv"):
             if len(scored_pool) >= 6:
                 num_games = odds_df["HOME_TEAM"].nunique()
                 target_slips = 3 if num_games >= 6 else 2
-                usage_counts = {}
+                prop_uses = {}
+                player_uses = {}
                 new_slips = []
                 for s_num in range(1, target_slips + 1):
                     cur, p_set = [], set()
                     for rank_idx, cand in enumerate(scored_pool):
                         if len(cur) == 6:
                             break
-                        pid = f"{cand['Player']}_{cand['Stat']}_{cand['Pick']}"
-                        max_allowed = 2 if scored_pool.index(cand) < 2 else 1
-                        if usage_counts.get(pid, 0) >= max_allowed or cand["Player"] in p_set:
+                        p_name = cand["Player"]
+                        pid = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
+                        if p_name in p_set:
                             continue
-                        cur.append({"Player": cand["Player"], "Stat": cand["Stat"], "Pick": cand["Pick"], "Line": cand["Line"]})
-                        p_set.add(cand["Player"])
-                        usage_counts[pid] = usage_counts.get(pid, 0) + 1
-                        usage_counts[cand["Player"]] = usage_counts.get(cand["Player"], 0) + 1
+                        if target_slips == 2:
+                            if player_uses.get(p_name, 0) >= 1:
+                                continue
+                        else:
+                            max_u = 2 if rank_idx < 2 else 1
+                            if prop_uses.get(pid, 0) >= max_u:
+                                continue
+                        cur.append({"Player": p_name, "Stat": cand["Stat"], "Pick": cand["Pick"], "Line": cand["Line"]})
+                        p_set.add(p_name)
+                        prop_uses[pid] = prop_uses.get(pid, 0) + 1
+                        player_uses[p_name] = player_uses.get(p_name, 0) + 1
                     if len(cur) == 6:
                         summary = " | ".join([f"{x['Player']} {x['Pick'][0]} {x['Line']} {x['Stat']}" for x in cur])
                         new_slips.append({
