@@ -27,6 +27,20 @@ with tab_nba:
     )
 
     odds_df = pd.read_csv("live_odds.csv") if os.path.exists("live_odds.csv") else pd.DataFrame()
+
+    # --- ✏️ ZERO-CREDIT LIVE LINE BUMP OVERRIDE ---
+    if not odds_df.empty:
+        with st.expander("✏️ Adjust Bumped Lines (0 API Credits — Instant Recalculation)", expanded=False):
+            st.caption("If PrizePicks bumped a line during the day, select the player & stat below to enter the new line and rebuild your slips instantly.")
+            c_p, c_s, c_l = st.columns([2, 1, 1])
+            adj_player = c_p.selectbox("Player", sorted(odds_df["PLAYER_NAME"].unique()), key="adj_p")
+            avail_stats = sorted(odds_df[odds_df["PLAYER_NAME"] == adj_player]["STAT"].unique())
+            adj_stat = c_s.selectbox("Stat", avail_stats, key="adj_s")
+            cur_val = float(next(iter(odds_df[(odds_df["PLAYER_NAME"] == adj_player) & (odds_df["STAT"] == adj_stat)]["LINE"])))
+            new_val = c_l.number_input("New PrizePicks Line", value=cur_val, step=0.5, key="adj_l")
+            if new_val != cur_val:
+                odds_df.loc[(odds_df["PLAYER_NAME"] == adj_player) & (odds_df["STAT"] == adj_stat), "LINE"] = new_val
+                st.success(f"Updated **{adj_player} {adj_stat}** from {cur_val} → **{new_val}** (0 API credits used)")
     edge_rows = []
 
     if not odds_df.empty:
