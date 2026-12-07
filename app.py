@@ -28,6 +28,14 @@ with tab_nba:
             slate_dt = next(iter(odds_df["FETCH_DATE"]))
             st.caption(f"📅 **Active Slate Date:** {slate_dt} (Only showing games tipping off on this date)")
         edge_rows = []
+        if "RA" not in odds_df["STAT"].values:
+            r_df = odds_df[odds_df["STAT"] == "REB"]
+            a_df = odds_df[odds_df["STAT"] == "AST"]
+            m_ra = pd.merge(r_df, a_df, on=["PLAYER_NAME", "HOME_TEAM", "AWAY_TEAM"], suffixes=("_r", "_a"))
+            syn = [{"FETCH_DATE": r.get("FETCH_DATE_r", ""), "PLAYER_NAME": r["PLAYER_NAME"], "STAT": "RA", "LINE": r["LINE_r"] + r["LINE_a"], "BOOK": r["BOOK_r"], "HOME_TEAM": r["HOME_TEAM"], "AWAY_TEAM": r["AWAY_TEAM"], "GAME_TOTAL": r.get("GAME_TOTAL_r", 226.0), "SPREAD": r.get("SPREAD_r", 0.0)} for _, r in m_ra.iterrows()]
+            if syn:
+                odds_df = pd.concat([odds_df, pd.DataFrame(syn)], ignore_index=True)
+
         for _, row in odds_df.iterrows():
             p_name = row["PLAYER_NAME"]
             if p_name in out_players_set:
