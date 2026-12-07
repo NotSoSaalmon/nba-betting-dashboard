@@ -148,7 +148,8 @@ with tab_nba:
                         break
                     p_name = cand["Player"]
                     prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
-                    if usage_counts.get(prop_id, 0) >= 2 or p_name in players_in_this_slip:
+                    max_allowed = 2 if scored_pool.index(cand) < 2 else 1
+                    if usage_counts.get(prop_id, 0) >= max_allowed or p_name in players_in_this_slip:
                         continue
                     current_slip.append(cand)
                     players_in_this_slip.add(p_name)

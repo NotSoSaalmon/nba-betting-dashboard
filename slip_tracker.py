@@ -138,7 +138,8 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                         if len(cur) == 6:
                             break
                         pid = f"{cand['Player']}_{cand['Stat']}_{cand['Pick']}"
-                        if usage_counts.get(pid, 0) >= 2 or cand["Player"] in p_set:
+                        max_allowed = 2 if scored_pool.index(cand) < 2 else 1
+                        if usage_counts.get(pid, 0) >= max_allowed or cand["Player"] in p_set:
                             continue
                         cur.append({"Player": cand["Player"], "Stat": cand["Stat"], "Pick": cand["Pick"], "Line": cand["Line"]})
                         p_set.add(cand["Player"])
