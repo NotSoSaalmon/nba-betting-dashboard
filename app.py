@@ -53,7 +53,7 @@ with tab_nba:
             proj, lean, win_prob, pct_edge, is_b2b, proj_min, p_pos, dvp_label, fit_label, usage_note = calculate_projection(
                 p_df, all_players_df, p_name, stat, opponent, line, teams_df, shot_df, track_df, dvp_table,
                 out_players_set=out_players_set, is_home=is_home,
-                game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0)
+                game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0), market_line=row.get("MARKET_LINE", None)
             )
             valid_10 = p_df[p_df["MIN"] >= 15].head(10)
             if len(valid_10) < 5:

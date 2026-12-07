@@ -118,7 +118,11 @@ for event in todays_events:
 
 odds_df = pd.DataFrame(rows)
 if not odds_df.empty:
+    # Compute market consensus line from traditional sportsbooks (DraftKings/FanDuel) to spot true DFS promos
+    sb_lines = odds_df[odds_df["_priority"] == 1].groupby(["PLAYER_NAME", "STAT"])["LINE"].mean().reset_index().rename(columns={"LINE": "MARKET_LINE"})
     odds_df = odds_df.sort_values(by="_priority").drop_duplicates(subset=["PLAYER_NAME", "STAT"]).drop(columns=["_priority"])
+    odds_df = pd.merge(odds_df, sb_lines, on=["PLAYER_NAME", "STAT"], how="left")
+    odds_df["MARKET_LINE"] = odds_df["MARKET_LINE"].fillna(odds_df["LINE"])
     odds_df.to_csv("/Users/rasheedwhiters/nba_project/live_odds.csv", index=False)
     pp_count = (odds_df["BOOK"] == "PrizePicks").sum()
     print(f"Saved {len(odds_df)} props ({pp_count} from PrizePicks) for {target_date}!")
