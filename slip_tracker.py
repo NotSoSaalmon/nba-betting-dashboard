@@ -128,9 +128,11 @@ if os.path.exists(f"{BASE}live_odds.csv"):
 
             scored_pool.sort(key=lambda x: x["_score"], reverse=True)
             if len(scored_pool) >= 6:
+                num_games = odds_df["HOME_TEAM"].nunique()
+                target_slips = 3 if num_games >= 6 else 2
                 usage_counts = {}
                 new_slips = []
-                for s_num in range(1, 4):
+                for s_num in range(1, target_slips + 1):
                     cur, p_set = [], set()
                     for cand in scored_pool:
                         if len(cur) == 6:

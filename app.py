@@ -135,9 +135,12 @@ with tab_nba:
         scored_pool.sort(key=lambda x: x["_slip_score"], reverse=True)
 
         if len(scored_pool) >= 6:
+            num_games = odds_df["HOME_TEAM"].nunique() if not odds_df.empty else 6
+            target_slips = 3 if num_games >= 6 else 2
+            st.caption(f"📊 **Slate Size:** {num_games} Games tonight → Auto-scaled to **{target_slips} slips** (${target_slips * 25} total)")
             usage_counts = {}
             slips = []
-            for _ in range(3):
+            for _ in range(target_slips):
                 current_slip = []
                 players_in_this_slip = set()
                 for cand in scored_pool:
