@@ -143,7 +143,7 @@ with tab_nba:
             for _ in range(target_slips):
                 current_slip = []
                 players_in_this_slip = set()
-                for cand in scored_pool:
+                for rank_idx, cand in enumerate(scored_pool):
                     if len(current_slip) == 6:
                         break
                     p_name = cand["Player"]

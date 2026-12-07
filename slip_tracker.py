@@ -134,7 +134,7 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                 new_slips = []
                 for s_num in range(1, target_slips + 1):
                     cur, p_set = [], set()
-                    for cand in scored_pool:
+                    for rank_idx, cand in enumerate(scored_pool):
                         if len(cur) == 6:
                             break
                         pid = f"{cand['Player']}_{cand['Stat']}_{cand['Pick']}"
