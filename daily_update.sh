@@ -6,6 +6,7 @@ cd /Users/rasheedwhiters/nba_project
 /Users/rasheedwhiters/nba_project/venv/bin/python fetch_odds.py
 /Users/rasheedwhiters/nba_project/venv/bin/python grade_picks.py
 /Users/rasheedwhiters/nba_project/venv/bin/python tune_weights.py
+/Users/rasheedwhiters/nba_project/venv/bin/python slip_tracker.py
 /Users/rasheedwhiters/nba_project/venv/bin/python fetch_nfl_data.py
 /Users/rasheedwhiters/nba_project/venv/bin/python fetch_nfl_odds.py
 

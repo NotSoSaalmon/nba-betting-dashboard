@@ -169,6 +169,27 @@ with tab_nba:
         st.info("No NBA games scheduled for this date.")
 
     st.divider()
+    st.header("💵 6-Man Flex Bankroll Tracker ($25 / Slip)")
+    if os.path.exists("slip_history.csv"):
+        sdf = pd.read_csv("slip_history.csv")
+        graded_s = sdf[sdf["Status"] == "GRADED"]
+        total_staked = graded_s["Stake"].sum()
+        total_payout = graded_s["Payout"].sum()
+        net_profit = graded_s["Net Profit"].sum()
+        roi = (net_profit / total_staked * 100) if total_staked > 0 else 0.0
+
+        b1, b2, b3, b4 = st.columns(4)
+        b1.metric("Net Profit / Loss", f"${net_profit:+,.2f}", f"{roi:+.1f}% ROI")
+        b2.metric("Total Returned", f"${total_payout:,.2f}", f"On ${total_staked:,.2f} Staked")
+        b3.metric("Graded Slips", f"{len(graded_s)} Slips")
+        b4.metric("Pending Tonight", f"{(sdf['Status'] == 'PENDING').sum()} Slips (${(sdf['Status'] == 'PENDING').sum() * 25})")
+
+        disp_slips = sdf[["Date", "Slip #", "Stake", "Record", "Payout", "Net Profit", "Picks Summary"]].head(30)
+        st.dataframe(disp_slips, use_container_width=True, hide_index=True)
+    else:
+        st.info("Your $25 6-Man Flex bankroll tracker will appear automatically once slips are logged.")
+
+    st.divider()
     st.header("📈 NBA Track Record & Self-Calibration")
     if os.path.exists("pick_history.csv"):
         hist_df = pd.read_csv("pick_history.csv")
