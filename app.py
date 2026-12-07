@@ -8,7 +8,7 @@ from nfl_engine import load_nfl_data, calculate_nfl_projection, nfl_abbr_map
 st.set_page_config(page_title="Pro Betting Dashboard", layout="wide")
 st.title("🏆 NBA & NFL Pro Betting Dashboard")
 
-tab_nba, tab_nfl = st.tabs(["🏀 NBA PrizePicks & Track Record", "🏈 NFL Props (Thu/Sun/Mon)"])
+tab_nba, tab_nfl = st.tabs(["🏀 NBA Projections & Track Record", "🏈 NFL Props (Thu/Sun/Mon)"])
 
 with tab_nba:
     all_players_df, teams_df, shot_df, track_df, dvp_table, inj_df = load_all_data()
@@ -20,21 +20,39 @@ with tab_nba:
     out_players_set = set(selected_out)
 
     st.header("🔥 NBA Top 15 Picks (3 PTS • 3 REB • 3 AST • 3 PRA • 3 RA)")
-    stat_filter = st.radio("Filter NBA Leaderboard:", ["Balanced Top 15 (3 Each)", "All Combined", "PTS Only", "REB Only", "AST Only", "PRA Only", "RA Only"], horizontal=True)
+    stat_filter = st.radio(
+        "Filter NBA Leaderboard:",
+        ["Balanced Top 15 (3 Each)", "All Combined", "PTS Only", "REB Only", "AST Only", "PRA Only", "RA Only"],
+        horizontal=True
+    )
 
-    try:
-        odds_df = pd.read_csv("live_odds.csv")
-        if "FETCH_DATE" in odds_df.columns and not odds_df.empty:
-            slate_dt = next(iter(odds_df["FETCH_DATE"]))
-            st.caption(f"📅 **Active Slate Date:** {slate_dt} (Only showing games tipping off on this date)")
-        edge_rows = []
+    odds_df = pd.read_csv("live_odds.csv") if os.path.exists("live_odds.csv") else pd.DataFrame()
+    edge_rows = []
+
+    if not odds_df.empty:
+        if "FETCH_DATE" in odds_df.columns:
+            st.caption(f"📅 **Active Slate Date:** {next(iter(odds_df['FETCH_DATE']))}")
+
         if "RA" not in odds_df["STAT"].values:
-            r_df = odds_df[odds_df["STAT"] == "REB"]
-            a_df = odds_df[odds_df["STAT"] == "AST"]
-            m_ra = pd.merge(r_df, a_df, on=["PLAYER_NAME", "HOME_TEAM", "AWAY_TEAM"], suffixes=("_r", "_a"))
-            syn = [{"FETCH_DATE": r.get("FETCH_DATE_r", ""), "PLAYER_NAME": r["PLAYER_NAME"], "STAT": "RA", "LINE": r["LINE_r"] + r["LINE_a"], "BOOK": r["BOOK_r"], "HOME_TEAM": r["HOME_TEAM"], "AWAY_TEAM": r["AWAY_TEAM"], "GAME_TOTAL": r.get("GAME_TOTAL_r", 226.0), "SPREAD": r.get("SPREAD_r", 0.0)} for _, r in m_ra.iterrows()]
-            if syn:
-                odds_df = pd.concat([odds_df, pd.DataFrame(syn)], ignore_index=True)
+            reb_df = odds_df[odds_df["STAT"] == "REB"]
+            ast_df = odds_df[odds_df["STAT"] == "AST"]
+            merged_ra = pd.merge(reb_df, ast_df, on=["PLAYER_NAME", "HOME_TEAM", "AWAY_TEAM"], suffixes=("_r", "_a"))
+            ra_synthetic = []
+            for _, mr in merged_ra.iterrows():
+                ra_synthetic.append({
+                    "FETCH_DATE": mr.get("FETCH_DATE_r", ""),
+                    "PLAYER_NAME": mr["PLAYER_NAME"],
+                    "STAT": "RA",
+                    "LINE": mr["LINE_r"] + mr["LINE_a"],
+                    "BOOK": mr["BOOK_r"],
+                    "HOME_TEAM": mr["HOME_TEAM"],
+                    "AWAY_TEAM": mr["AWAY_TEAM"],
+                    "GAME_TOTAL": mr.get("GAME_TOTAL_r", 226.0),
+                    "SPREAD": mr.get("SPREAD_r", 0.0),
+                    "MARKET_LINE": mr.get("MARKET_LINE_r", mr["LINE_r"]) + mr.get("MARKET_LINE_a", mr["LINE_a"])
+                })
+            if ra_synthetic:
+                odds_df = pd.concat([odds_df, pd.DataFrame(ra_synthetic)], ignore_index=True)
 
         for _, row in odds_df.iterrows():
             p_name = row["PLAYER_NAME"]
@@ -53,15 +71,17 @@ with tab_nba:
             proj, lean, win_prob, pct_edge, is_b2b, proj_min, p_pos, dvp_label, fit_label, usage_note = calculate_projection(
                 p_df, all_players_df, p_name, stat, opponent, line, teams_df, shot_df, track_df, dvp_table,
                 out_players_set=out_players_set, is_home=is_home,
-                game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0), market_line=row.get("MARKET_LINE", None)
+                game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0),
+                market_line=row.get("MARKET_LINE", None)
             )
+            if (lean == "OVER" and "Soft" not in dvp_label) or (lean == "UNDER" and "Tough" not in dvp_label):
+                continue
+
             valid_10 = p_df[p_df["MIN"] >= 15].head(10)
             if len(valid_10) < 5:
                 valid_10 = p_df.head(10)
             hits = (valid_10[stat] > line).sum() if lean == "OVER" else (valid_10[stat] < line).sum()
 
-            if (lean == "OVER" and "Soft" not in dvp_label) or (lean == "UNDER" and "Tough" not in dvp_label):
-                continue
             edge_rows.append({
                 "Player": p_name, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
                 "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
@@ -70,24 +90,21 @@ with tab_nba:
                 "Opponent": opponent, "Rest": "B2B ⚠️" if is_b2b else "Rested",
                 "Hit Rate": f"{hits}/{len(valid_10)}", "Book": row["BOOK"]
             })
+    if edge_rows:
+        full_df = pd.DataFrame(edge_rows).sort_values(by="_sort", ascending=False)
+        if stat_filter == "Balanced Top 15 (3 Each)":
+            disp = pd.concat([full_df[full_df["Stat"] == s].head(3) for s in ["PTS", "REB", "AST", "PRA", "RA"]]).sort_values(by="_sort", ascending=False)
+        elif stat_filter in ["PTS Only", "REB Only", "AST Only", "PRA Only", "RA Only"]:
+            disp = full_df[full_df["Stat"] == next(iter(stat_filter.split(" ")))].head(15)
+        else:
+            disp = full_df.head(15)
+        st.dataframe(disp.drop(columns=["_sort"]), use_container_width=True, hide_index=True)
 
-        if edge_rows:
-            full_df = pd.DataFrame(edge_rows).sort_values(by="_sort", ascending=False)
-            if stat_filter == "Balanced Top 15 (3 Each)":
-                disp = pd.concat([full_df[full_df["Stat"] == s].head(3) for s in ["PTS", "REB", "AST"]]).sort_values(by="_sort", ascending=False)
-            elif stat_filter in ["PTS Only", "REB Only", "AST Only", "PRA Only", "RA Only"]:
-                disp = full_df[full_df["Stat"] == next(iter(stat_filter.split(" ")))].head(15)
-            else:
-                disp = full_df.head(15)
-            st.dataframe(disp.drop(columns=["_sort"]), use_container_width=True, hide_index=True)
-
-        # --- 🎯 AUTO-GENERATED 3x 6-MAN PRIZEPICKS FLEX SLIPS ---
         st.divider()
         st.header("🎯 Top 3 Recommended 6-Man Flex Slips (History-Weighted)")
         st.caption("Prioritizes highest-confidence plays weighted by your learned category win rates • Strict quality floor • Max 2 slip appearances per pick")
 
-        w_map = {}
-        wr_map = {}
+        w_map, wr_map = {}, {}
         if os.path.exists("model_weights.json"):
             with open("model_weights.json", "r") as wf:
                 wd = json.load(wf)
@@ -99,16 +116,15 @@ with tab_nba:
             cat_key = f"{r['Stat']}_{r['Pick']}"
             cat_wr = wr_map.get(cat_key, 56.0)
             cat_mult = w_map.get(cat_key, 1.0)
-            hit_num = int(str(r["Hit Rate"]).split("/")[0])
-            hit_den = max(1, int(str(r["Hit Rate"]).split("/")[1]))
+            hit_parts = str(r["Hit Rate"]).split("/")
+            hit_num = int(next(iter(hit_parts)))
+            hit_den = max(1, int(hit_parts.pop()))
             hit_pct = hit_num / hit_den
 
-            # Strict confidence floor: must have >= 57.0% win prob AND >= 60% L10 hit rate (or be a verified PROMO)
             is_promo_pick = "PROMO" in str(r.get("Usage", ""))
             if not is_promo_pick and (r["_sort"] < 57.0 or hit_pct < 0.60):
                 continue
 
-            # Weight confidence score by actual historical category win rate (e.g., 72% RA UNDER gets boosted)
             hist_bonus = (cat_wr - 54.2) * 0.35
             slip_score = (r["_sort"] * cat_mult) + hist_bonus
             r_copy = dict(r)
@@ -121,7 +137,7 @@ with tab_nba:
         if len(scored_pool) >= 6:
             usage_counts = {}
             slips = []
-            for slip_idx in range(3):
+            for _ in range(3):
                 current_slip = []
                 players_in_this_slip = set()
                 for cand in scored_pool:
@@ -129,7 +145,6 @@ with tab_nba:
                         break
                     p_name = cand["Player"]
                     prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
-                    # Enforce: max 2 appearances across the 3 slips, and max 1 prop per player inside a single slip
                     if usage_counts.get(prop_id, 0) >= 2 or p_name in players_in_this_slip:
                         continue
                     current_slip.append(cand)
@@ -144,16 +159,14 @@ with tab_nba:
                     with cols[idx]:
                         avg_prob = sum(x["_sort"] for x in slip_picks) / 6.0
                         st.subheader(f"🎟️ Slip #{idx + 1} (Avg: {avg_prob:.1f}%)")
-                        slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line" if "Line" in slip_picks[0] else "L10 Avg", "Win Prob", "Cat Win%"]]
+                        slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]]
                         st.dataframe(slip_df, use_container_width=True, hide_index=True)
             else:
                 st.info("Not enough unique high-confidence plays to build 3 full 6-man slips without exceeding the 2-repeat limit.")
         else:
             st.info(f"Only {len(scored_pool)} high-confidence plays passed the strict quality floor today (need at least 6 to build a 6-man slip).")
-        else:
-            st.info("No matching NBA player props found yet.")
-    except FileNotFoundError:
-        st.warning("Run `fetch_odds.py` to load today's NBA lines.")
+    else:
+        st.info("No NBA games scheduled for this date.")
 
     st.divider()
     st.header("📈 NBA Track Record & Self-Calibration")
@@ -165,7 +178,7 @@ with tab_nba:
 
         m1, m2, m3, m4 = st.columns(4)
         m1.metric("Overall Record", f"{wins}W - {losses}L")
-        m2.metric("Win Rate (52.4% BE)", f"{win_pct:.1f}%")
+        m2.metric("Win Rate (54.2% 6-Flex BE)", f"{win_pct:.1f}%")
         m3.metric("Pending Today", f"{(hist_df['Result'] == 'PENDING').sum()}")
         m4.metric("Total Tracked", f"{len(hist_df)}")
 
@@ -185,11 +198,11 @@ with tab_nba:
                         "Model Weight": f"{mult:.2f}x"
                     })
             st.dataframe(pd.DataFrame(cat_rows), use_container_width=True, hide_index=True)
-        st.dataframe(hist_df.head(45), use_container_width=True, hide_index=True)
+        st.dataframe(hist_df.head(75), use_container_width=True, hide_index=True)
 
 with tab_nfl:
     st.header("🏈 NFL Top PrizePicks Edges (Thu / Sun / Mon)")
-    st.caption("Automatically updates on NFL game days (Thu, Sun, Mon) to save free API credits • Weighs L3/L6 Form, Carries/Targets, DvP & Vegas Totals")
+    st.caption("Automatically updates on NFL game days (Thu, Sun, Mon) • Weighs L3/L6 Form, Carries/Targets, DvP & Vegas Totals")
 
     if os.path.exists("nfl_player_logs.csv") and os.path.exists("nfl_live_odds.csv"):
         nfl_df, nfl_dvp = load_nfl_data()
@@ -222,6 +235,4 @@ with tab_nfl:
         else:
             st.info("No matching NFL props found for the current slate.")
     else:
-        st.info("NFL PrizePicks lines automatically load on **Thursdays, Sundays, and Mondays** at 5:00 AM (saving API credits on Tue/Wed/Fri/Sat).")
-
-
+        st.info("NFL PrizePicks lines automatically load on **Thursdays, Sundays, and Mondays** at 5:00 AM.")
