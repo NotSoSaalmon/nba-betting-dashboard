@@ -176,7 +176,7 @@ with tab_nba:
             else:
                 st.info("Not enough unique high-confidence plays to build full 6-man slips without repeats.")
         else:
-            st.info(f"Only {len(scored_pool)} high-confidence plays passed the strict quality floor today (need at least 6 to build a 6-man slip).").")
+            st.info(f"Only {len(scored_pool)} high-confidence plays passed the strict quality floor today (need at least 6 to build a 6-man slip).")
     else:
         st.info("No NBA games scheduled for this date.")
 
