@@ -111,14 +111,14 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     "WinProb": win_prob, "DvP": dvp_label, "Usage": usage_note
                 })
 
-            def build_st_pool(min_prob):
+            def build_st_pool(min_cat_wr, min_prob):
                 pool = []
                 for rc in raw_candidates:
                     cat_key = f"{rc['Stat']}_{rc['Pick']}"
                     cat_wr = wr_map.get(cat_key, 56.0)
                     cat_mult = w_map.get(cat_key, 1.0)
                     is_promo = "PROMO" in str(rc["Usage"])
-                    if not is_promo and (cat_wr < 65.0 or rc["WinProb"] < min_prob):
+                    if not is_promo and (cat_wr < min_cat_wr or rc["WinProb"] < min_prob):
                         continue
                     dvp_str = str(rc["DvP"])
                     if (rc["Pick"] == "OVER" and "Soft" in dvp_str) or (rc["Pick"] == "UNDER" and "Tough" in dvp_str):
@@ -135,9 +135,11 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                 pool.sort(key=lambda x: x["_score"], reverse=True)
                 return pool
 
-            scored_pool = build_st_pool(60.0)
-            if len(scored_pool) < 12:
-                scored_pool = build_st_pool(57.0)
+            scored_pool = []
+            for min_c, min_p in [(65.0, 60.0), (65.0, 57.0), (59.0, 57.0)]:
+                scored_pool = build_st_pool(min_c, min_p)
+                if len(scored_pool) >= 6:
+                    break
             if len(scored_pool) >= 6:
                 num_games = odds_df["HOME_TEAM"].nunique()
                 target_slips = 3 if num_games >= 6 else 2

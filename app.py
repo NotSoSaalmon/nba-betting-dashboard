@@ -125,7 +125,7 @@ with tab_nba:
                 w_map = wd
                 wr_map = wd.get("win_rates", {})
 
-        def build_parlay_pool(min_prob):
+        def build_parlay_pool(min_cat_wr, min_prob):
             pool = []
             for r in edge_rows:
                 cat_key = f"{r['Stat']}_{r['Pick']}"
@@ -133,17 +133,10 @@ with tab_nba:
                 cat_mult = w_map.get(cat_key, 1.0)
                 is_promo_pick = "PROMO" in str(r.get("Usage", ""))
 
-                # Rule 1: Active Category Win% must be >= 60.0%
-                if not is_promo_pick and cat_wr < 65.0:
+                if not is_promo_pick and (cat_wr < min_cat_wr or r["_sort"] < min_prob):
                     continue
 
-                # Rule 2: Win Prob must meet min_prob (60% primary, 57% fallback)
-                if not is_promo_pick and r["_sort"] < min_prob:
-                    continue
-
-                # Rule 3: DvP Matchup preference / tie-breaker bonus
                 dvp_str = str(r.get("DvP", ""))
-                dvp_bonus = 0.0
                 if (r["Pick"] == "OVER" and "Soft" in dvp_str) or (r["Pick"] == "UNDER" and "Tough" in dvp_str):
                     dvp_bonus = 3.5
                 elif "Neutral" in dvp_str:
@@ -160,12 +153,18 @@ with tab_nba:
             pool.sort(key=lambda x: x["_slip_score"], reverse=True)
             return pool
 
-        scored_pool = build_parlay_pool(60.0)
-        tier_used = "60.0%+ Win Prob"
-        if len(scored_pool) < 12:
-            scored_pool = build_parlay_pool(57.0)
-            tier_used = "57.0%+ Win Prob Fallback"
-        st.caption(f"🎯 **Active Filter:** Cat Win% ≥ 65.0% • {tier_used} • DvP Matchup Tie-Breaker")
+        tiers = [
+            (65.0, 60.0, "Tier 1: Cat Win% ≥ 65% • Win Prob ≥ 60%"),
+            (65.0, 57.0, "Tier 2: Cat Win% ≥ 65% • Win Prob ≥ 57%"),
+            (59.0, 57.0, "Tier 3 (Gentle Floor): Cat Win% ≥ 59% • Win Prob ≥ 57%")
+        ]
+        scored_pool, tier_used = [], tiers[0][2]
+        for min_c, min_p, label in tiers:
+            scored_pool = build_parlay_pool(min_c, min_p)
+            tier_used = label
+            if len(scored_pool) >= 6:
+                break
+        st.caption(f"🎯 **Active Filter:** {tier_used} • DvP Matchup Tie-Breaker")
 
         if len(scored_pool) >= 6:
             num_games = odds_df["HOME_TEAM"].nunique() if not odds_df.empty else 6
