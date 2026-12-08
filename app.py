@@ -139,7 +139,7 @@ with tab_nba:
             if not is_promo_pick and (r["_sort"] < 57.0 or hit_pct < 0.60):
                 continue
 
-            hist_bonus = (cat_wr - 54.2) * 0.35
+            hist_bonus = (cat_wr - 54.2) * 1.15 if cat_wr >= 54.2 else (cat_wr - 54.2) * 1.50
             slip_score = (r["_sort"] * cat_mult) + hist_bonus
             r_copy = dict(r)
             r_copy["_slip_score"] = slip_score

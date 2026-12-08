@@ -121,7 +121,8 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                 cat_key = f"{stat}_{lean}"
                 cat_wr = wr_map.get(cat_key, 56.0)
                 cat_mult = w_map.get(cat_key, 1.0)
-                slip_score = (win_prob * cat_mult) + ((cat_wr - 54.2) * 0.35)
+                hist_bonus = (cat_wr - 54.2) * 1.15 if cat_wr >= 54.2 else (cat_wr - 54.2) * 1.50
+                slip_score = (win_prob * cat_mult) + hist_bonus
                 scored_pool.append({
                     "Player": p_name, "Stat": stat, "Pick": lean, "Line": line, "_score": slip_score
                 })
