@@ -49,8 +49,7 @@ if resp.status_code != 200:
 todays_events = []
 for ev in resp.json():
     tip_utc = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
-    tip_local_date = tip_utc.astimezone(local_tz).strftime("%Y-%m-%d")
-    if tip_local_date == target_date:
+    if tip_utc.astimezone(local_tz).strftime("%Y-%m-%d") == target_date:
         todays_events.append(ev)
 
 print(f"Found {len(todays_events)} NBA games scheduled for {target_date}.")
@@ -60,7 +59,8 @@ market_map = {
     "player_points": "PTS",
     "player_rebounds": "REB",
     "player_assists": "AST",
-    "player_points_rebounds_assists": "PRA"
+    "player_points_rebounds_assists": "PRA",
+    "player_rebounds_assists": "RA"
 }
 
 for event in todays_events:
@@ -78,17 +78,15 @@ for event in todays_events:
         "oddsFormat": "american"
     }, timeout=15)
 
-    # Fallback without PRA if API rejects combo market for an early game
     if p_resp.status_code != 200:
         p_resp = requests.get(props_url, params={
             "apiKey": API_KEY,
             "regions": "us_dfs,us",
-            "markets": "player_points,player_rebounds,player_assists,player_rebounds_assists",
+            "markets": "player_points,player_rebounds,player_assists,player_points_rebounds_assists",
             "bookmakers": "prizepicks,draftkings,fanduel",
             "oddsFormat": "american"
         }, timeout=15)
         if p_resp.status_code != 200:
-            print(f"Skipped {away_team} @ {home_team} (HTTP {p_resp.status_code}): {p_resp.text[:100]}")
             continue
 
     data = p_resp.json()
@@ -101,13 +99,20 @@ for event in todays_events:
             stat_code = market_map.get(market["key"])
             if not stat_code:
                 continue
+
+            # Group outcomes by (player, point) to verify BOTH Over and Under exist (filters out PrizePicks Goblins & Demons!)
+            pair_check = {}
             for outcome in market.get("outcomes", []):
-                if outcome["name"] == "Over":
+                key = (outcome["description"], outcome["point"])
+                pair_check.setdefault(key, set()).add(outcome["name"])
+
+            for (p_name, pt), sides in pair_check.items():
+                if "Over" in sides and "Under" in sides:
                     rows.append({
                         "FETCH_DATE": target_date,
-                        "PLAYER_NAME": outcome["description"],
+                        "PLAYER_NAME": p_name,
                         "STAT": stat_code,
-                        "LINE": outcome["point"],
+                        "LINE": pt,
                         "BOOK": book_name,
                         "_priority": priority,
                         "HOME_TEAM": home_team,
@@ -118,13 +123,16 @@ for event in todays_events:
 
 odds_df = pd.DataFrame(rows)
 if not odds_df.empty:
-    # Compute market consensus line from traditional sportsbooks (DraftKings/FanDuel) to spot true DFS promos
-    sb_lines = odds_df[odds_df["_priority"] == 1].groupby(["PLAYER_NAME", "STAT"])["LINE"].mean().reset_index().rename(columns={"LINE": "MARKET_LINE"})
+    sb_lines = odds_df[odds_df["_priority"] == 1].groupby(["PLAYER_NAME", "STAT"])["LINE"].median().reset_index().rename(columns={"LINE": "MARKET_LINE"})
     odds_df = odds_df.sort_values(by="_priority").drop_duplicates(subset=["PLAYER_NAME", "STAT"]).drop(columns=["_priority"])
     odds_df = pd.merge(odds_df, sb_lines, on=["PLAYER_NAME", "STAT"], how="left")
     odds_df["MARKET_LINE"] = odds_df["MARKET_LINE"].fillna(odds_df["LINE"])
+
+    # Secondary Goblin/Demon guard: drop any PrizePicks line that differs from DraftKings/FanDuel median by > 1.5
+    odds_df = odds_df[(odds_df["LINE"] - odds_df["MARKET_LINE"]).abs() <= 1.5]
+
     odds_df.to_csv("/Users/rasheedwhiters/nba_project/live_odds.csv", index=False)
     pp_count = (odds_df["BOOK"] == "PrizePicks").sum()
-    print(f"Saved {len(odds_df)} props ({pp_count} from PrizePicks) for {target_date}!")
+    print(f"Saved {len(odds_df)} standard lines ({pp_count} from PrizePicks, Goblins/Demons removed) for {target_date}!")
 else:
-    print(f"0 props returned from API yet for {target_date} — kept existing live_odds.csv.")
+    print(f"0 standard props returned for {target_date} — kept existing live_odds.csv.")
