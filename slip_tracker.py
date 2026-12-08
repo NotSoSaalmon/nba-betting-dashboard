@@ -86,7 +86,7 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     wd = json.load(wf)
                     w_map, wr_map = wd, wd.get("win_rates", {})
 
-            scored_pool = []
+            raw_candidates = []
             for _, row in odds_df.iterrows():
                 p_name = row["PLAYER_NAME"]
                 if p_name in out_players_set:
@@ -106,28 +106,38 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0),
                     market_line=row.get("MARKET_LINE", None)
                 )
-                if (lean == "OVER" and "Soft" not in dvp_label) or (lean == "UNDER" and "Tough" not in dvp_label):
-                    continue
-
-                v10 = p_df[p_df["MIN"] >= 15].head(10)
-                if len(v10) < 5:
-                    v10 = p_df.head(10)
-                hits = (v10[stat] > line).sum() if lean == "OVER" else (v10[stat] < line).sum()
-                hit_pct = hits / max(1, len(v10))
-                is_promo = "PROMO" in str(usage_note)
-                if not is_promo and (win_prob < 57.0 or hit_pct < 0.60):
-                    continue
-
-                cat_key = f"{stat}_{lean}"
-                cat_wr = wr_map.get(cat_key, 56.0)
-                cat_mult = w_map.get(cat_key, 1.0)
-                hist_bonus = (cat_wr - 54.2) * 1.15 if cat_wr >= 54.2 else (cat_wr - 54.2) * 1.50
-                slip_score = (win_prob * cat_mult) + hist_bonus
-                scored_pool.append({
-                    "Player": p_name, "Stat": stat, "Pick": lean, "Line": line, "_score": slip_score
+                raw_candidates.append({
+                    "Player": p_name, "Stat": stat, "Pick": lean, "Line": line,
+                    "WinProb": win_prob, "DvP": dvp_label, "Usage": usage_note
                 })
 
-            scored_pool.sort(key=lambda x: x["_score"], reverse=True)
+            def build_st_pool(min_prob):
+                pool = []
+                for rc in raw_candidates:
+                    cat_key = f"{rc['Stat']}_{rc['Pick']}"
+                    cat_wr = wr_map.get(cat_key, 56.0)
+                    cat_mult = w_map.get(cat_key, 1.0)
+                    is_promo = "PROMO" in str(rc["Usage"])
+                    if not is_promo and (cat_wr < 60.0 or rc["WinProb"] < min_prob):
+                        continue
+                    dvp_str = str(rc["DvP"])
+                    if (rc["Pick"] == "OVER" and "Soft" in dvp_str) or (rc["Pick"] == "UNDER" and "Tough" in dvp_str):
+                        dvp_bonus = 3.5
+                    elif "Neutral" in dvp_str:
+                        dvp_bonus = 0.5
+                    else:
+                        dvp_bonus = -2.0
+                    hist_bonus = (cat_wr - 54.2) * 1.15
+                    slip_score = (rc["WinProb"] * cat_mult) + hist_bonus + dvp_bonus
+                    pool.append({
+                        "Player": rc["Player"], "Stat": rc["Stat"], "Pick": rc["Pick"], "Line": rc["Line"], "_score": slip_score
+                    })
+                pool.sort(key=lambda x: x["_score"], reverse=True)
+                return pool
+
+            scored_pool = build_st_pool(60.0)
+            if len(scored_pool) < 12:
+                scored_pool = build_st_pool(57.0)
             if len(scored_pool) >= 6:
                 num_games = odds_df["HOME_TEAM"].nunique()
                 target_slips = 3 if num_games >= 6 else 2

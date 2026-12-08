@@ -88,8 +88,8 @@ with tab_nba:
                 game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0),
                 market_line=row.get("MARKET_LINE", None)
             )
-            if (lean == "OVER" and "Soft" not in dvp_label) or (lean == "UNDER" and "Tough" not in dvp_label):
-                continue
+            # Keep all plays in candidate pool; DvP alignment acts as a strong bonus & tie-breaker
+            pass
 
             valid_10 = p_df[p_df["MIN"] >= 15].head(10)
             if len(valid_10) < 5:
@@ -125,28 +125,47 @@ with tab_nba:
                 w_map = wd
                 wr_map = wd.get("win_rates", {})
 
-        scored_pool = []
-        for r in edge_rows:
-            cat_key = f"{r['Stat']}_{r['Pick']}"
-            cat_wr = wr_map.get(cat_key, 56.0)
-            cat_mult = w_map.get(cat_key, 1.0)
-            hit_parts = str(r["Hit Rate"]).split("/")
-            hit_num = int(next(iter(hit_parts)))
-            hit_den = max(1, int(hit_parts.pop()))
-            hit_pct = hit_num / hit_den
+        def build_parlay_pool(min_prob):
+            pool = []
+            for r in edge_rows:
+                cat_key = f"{r['Stat']}_{r['Pick']}"
+                cat_wr = wr_map.get(cat_key, 56.0)
+                cat_mult = w_map.get(cat_key, 1.0)
+                is_promo_pick = "PROMO" in str(r.get("Usage", ""))
 
-            is_promo_pick = "PROMO" in str(r.get("Usage", ""))
-            if not is_promo_pick and (r["_sort"] < 57.0 or hit_pct < 0.60):
-                continue
+                # Rule 1: Active Category Win% must be >= 60.0%
+                if not is_promo_pick and cat_wr < 60.0:
+                    continue
 
-            hist_bonus = (cat_wr - 54.2) * 1.15 if cat_wr >= 54.2 else (cat_wr - 54.2) * 1.50
-            slip_score = (r["_sort"] * cat_mult) + hist_bonus
-            r_copy = dict(r)
-            r_copy["_slip_score"] = slip_score
-            r_copy["Cat Win%"] = f"{cat_wr:.1f}%"
-            scored_pool.append(r_copy)
+                # Rule 2: Win Prob must meet min_prob (60% primary, 57% fallback)
+                if not is_promo_pick and r["_sort"] < min_prob:
+                    continue
 
-        scored_pool.sort(key=lambda x: x["_slip_score"], reverse=True)
+                # Rule 3: DvP Matchup preference / tie-breaker bonus
+                dvp_str = str(r.get("DvP", ""))
+                dvp_bonus = 0.0
+                if (r["Pick"] == "OVER" and "Soft" in dvp_str) or (r["Pick"] == "UNDER" and "Tough" in dvp_str):
+                    dvp_bonus = 3.5
+                elif "Neutral" in dvp_str:
+                    dvp_bonus = 0.5
+                else:
+                    dvp_bonus = -2.0
+
+                hist_bonus = (cat_wr - 54.2) * 1.15
+                slip_score = (r["_sort"] * cat_mult) + hist_bonus + dvp_bonus
+                r_copy = dict(r)
+                r_copy["_slip_score"] = slip_score
+                r_copy["Cat Win%"] = f"{cat_wr:.1f}%"
+                pool.append(r_copy)
+            pool.sort(key=lambda x: x["_slip_score"], reverse=True)
+            return pool
+
+        scored_pool = build_parlay_pool(60.0)
+        tier_used = "60.0%+ Win Prob"
+        if len(scored_pool) < 12:
+            scored_pool = build_parlay_pool(57.0)
+            tier_used = "57.0%+ Win Prob Fallback"
+        st.caption(f"🎯 **Active Filter:** Cat Win% ≥ 60.0% • {tier_used} • DvP Matchup Tie-Breaker")
 
         if len(scored_pool) >= 6:
             num_games = odds_df["HOME_TEAM"].nunique() if not odds_df.empty else 6
