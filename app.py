@@ -165,13 +165,11 @@ with tab_nba:
                     prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
                     if p_name in players_in_this_slip:
                         continue
-                    if target_slips == 2:
-                        if player_uses.get(p_name, 0) >= 1:
-                            continue
-                    else:
-                        max_u = 2 if rank_idx < 2 else 1
-                        if prop_uses.get(prop_id, 0) >= max_u:
-                            continue
+                    max_u = 2 if (rank_idx < 2 and (target_slips == 3 or num_games <= 3)) else 1
+                    if prop_uses.get(prop_id, 0) >= max_u:
+                        continue
+                    if max_u == 1 and player_uses.get(p_name, 0) >= 1:
+                        continue
                     current_slip.append(cand)
                     players_in_this_slip.add(p_name)
                     prop_uses[prop_id] = prop_uses.get(prop_id, 0) + 1
