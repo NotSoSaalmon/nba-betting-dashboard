@@ -212,7 +212,19 @@ with tab_nba:
                         slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]]
                         st.dataframe(slip_df, use_container_width=True, hide_index=True)
         else:
-            st.info(f"🛑 Only {len(scored_pool)} plays met the 60%+ long-run profit standard today — sitting out ($0 risked) to protect bankroll.")
+            if len(scored_pool) >= 2:
+                if len(scored_pool) == 5:
+                    n_legs, fmt_name = 5, "5-Man Flex (54.3% BE)"
+                elif len(scored_pool) == 4:
+                    n_legs, fmt_name = 4, "4-Man Power (56.2% BE)"
+                else:
+                    n_legs, fmt_name = 2, "2-Man Power (57.7% BE)"
+                sub_picks = scored_pool[:n_legs]
+                avg_prob = sum(x["_sort"] for x in sub_picks) / n_legs
+                st.subheader(f"🎟️ Quiet-Slate Play: {fmt_name} — Avg: {avg_prob:.1f}%")
+                st.dataframe(pd.DataFrame(sub_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]], use_container_width=True, hide_index=True)
+            else:
+                st.info(f"🛑 Only {len(scored_pool)} plays met the 60%+ long-run profit standard today — sitting out ($0 risked) to protect bankroll.")
     else:
         st.info("No NBA games scheduled for this date.")
 
