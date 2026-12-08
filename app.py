@@ -125,7 +125,7 @@ with tab_nba:
                 w_map = wd
                 wr_map = wd.get("win_rates", {})
 
-        def build_parlay_pool(min_cat_wr, min_prob):
+        def build_parlay_pool(min_cat_wr, min_prob, min_hit_ratio):
             pool = []
             for r in edge_rows:
                 cat_key = f"{r['Stat']}_{r['Pick']}"
@@ -133,18 +133,21 @@ with tab_nba:
                 cat_mult = w_map.get(cat_key, 1.0)
                 is_promo_pick = "PROMO" in str(r.get("Usage", ""))
 
-                if not is_promo_pick and (cat_wr < min_cat_wr or r["_sort"] < min_prob):
+                hit_parts = str(r["Hit Rate"]).split("/")
+                hit_pct = int(next(iter(hit_parts))) / max(1, int(hit_parts.pop()))
+
+                if not is_promo_pick and (cat_wr < min_cat_wr or r["_sort"] < min_prob or hit_pct < min_hit_ratio):
                     continue
 
                 dvp_str = str(r.get("DvP", ""))
                 if (r["Pick"] == "OVER" and "Soft" in dvp_str) or (r["Pick"] == "UNDER" and "Tough" in dvp_str):
-                    dvp_bonus = 3.5
+                    dvp_bonus = 4.0
                 elif "Neutral" in dvp_str:
-                    dvp_bonus = 0.5
+                    dvp_bonus = 0.0
                 else:
-                    dvp_bonus = -2.0
+                    dvp_bonus = -3.0
 
-                hist_bonus = (cat_wr - 54.2) * 1.15
+                hist_bonus = (cat_wr - 54.2) * 1.25
                 slip_score = (r["_sort"] * cat_mult) + hist_bonus + dvp_bonus
                 r_copy = dict(r)
                 r_copy["_slip_score"] = slip_score
@@ -153,23 +156,28 @@ with tab_nba:
             pool.sort(key=lambda x: x["_slip_score"], reverse=True)
             return pool
 
-        tiers = [
-            (65.0, 60.0, "Tier 1: Cat Win% ≥ 65% • Win Prob ≥ 60%"),
-            (65.0, 57.0, "Tier 2: Cat Win% ≥ 65% • Win Prob ≥ 57%"),
-            (59.0, 57.0, "Tier 3 (Gentle Floor): Cat Win% ≥ 59% • Win Prob ≥ 57%")
-        ]
-        scored_pool, tier_used = [], tiers[0][2]
-        for min_c, min_p, label in tiers:
-            scored_pool = build_parlay_pool(min_c, min_p)
-            tier_used = label
-            if len(scored_pool) >= 6:
-                break
-        st.caption(f"🎯 **Active Filter:** {tier_used} • DvP Matchup Tie-Breaker")
+        # Tier A: Strict 60%+ Target (Cat Win% >= 62%, Win Prob >= 59%, L10 Hit >= 7/10)
+        scored_pool = build_parlay_pool(62.0, 59.0, 0.70)
+        tier_used = "🎯 60%+ Target Mode (Cat ≥ 62% • Prob ≥ 59% • L10 ≥ 7/10)"
 
-        if len(scored_pool) >= 6:
-            num_games = odds_df["HOME_TEAM"].nunique() if not odds_df.empty else 6
-            target_slips = 3 if num_games >= 6 else 2
-            st.caption(f"📊 **Slate Size:** {num_games} Games tonight → Auto-scaled to **{target_slips} slips** (${target_slips * 25} total)")
+        # Tier B: Gentle fallback ONLY to complete 1 single slip if <6 elite plays exist
+        if len(scored_pool) < 6:
+            scored_pool = build_parlay_pool(60.0, 58.0, 0.60)
+            tier_used = "🛡️ Protected Fallback (Cat ≥ 60% • Prob ≥ 58% • L10 ≥ 6/10 — Max 1 Slip)"
+
+        # Scale slip count strictly to genuine high-confidence volume (never force extra slips)
+        if len(scored_pool) >= 16 and "Protected Fallback" not in tier_used:
+            target_slips = 3
+        elif len(scored_pool) >= 11 and "Protected Fallback" not in tier_used:
+            target_slips = 2
+        elif len(scored_pool) >= 6:
+            target_slips = 1
+        else:
+            target_slips = 0
+
+        st.caption(f"{tier_used} → **{target_slips} High-Conviction Slip(s)** (${target_slips * 25} staked)")
+
+        if target_slips >= 1:
             prop_uses = {}
             player_uses = {}
             slips = []
@@ -183,7 +191,7 @@ with tab_nba:
                     prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
                     if p_name in players_in_this_slip:
                         continue
-                    max_u = 2 if (rank_idx < 2 and (target_slips == 3 or num_games <= 3)) else 1
+                    max_u = 2 if (target_slips >= 2 and rank_idx < 2) else 1
                     if prop_uses.get(prop_id, 0) >= max_u:
                         continue
                     if max_u == 1 and player_uses.get(p_name, 0) >= 1:
@@ -203,10 +211,8 @@ with tab_nba:
                         st.subheader(f"🎟️ Slip #{idx + 1} (Avg: {avg_prob:.1f}%)")
                         slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]]
                         st.dataframe(slip_df, use_container_width=True, hide_index=True)
-            else:
-                st.info("Not enough unique high-confidence plays to build full 6-man slips without repeats.")
         else:
-            st.info(f"Only {len(scored_pool)} high-confidence plays passed the strict quality floor today (need at least 6 to build a 6-man slip).")
+            st.info(f"🛑 Only {len(scored_pool)} plays met the 60%+ long-run profit standard today — sitting out ($0 risked) to protect bankroll.").")
     else:
         st.info("No NBA games scheduled for this date.")
 

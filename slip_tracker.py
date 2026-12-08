@@ -108,26 +108,26 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                 )
                 raw_candidates.append({
                     "Player": p_name, "Stat": stat, "Pick": lean, "Line": line,
-                    "WinProb": win_prob, "DvP": dvp_label, "Usage": usage_note
+                    "WinProb": win_prob, "DvP": dvp_label, "Usage": usage_note, "HitPct": ((p_df[p_df['MIN'] >= 15].head(10)[stat] > line).mean() if lean == 'OVER' else (p_df[p_df['MIN'] >= 15].head(10)[stat] < line).mean())
                 })
 
-            def build_st_pool(min_cat_wr, min_prob):
+            def build_st_pool(min_cat_wr, min_prob, min_hit_ratio):
                 pool = []
                 for rc in raw_candidates:
                     cat_key = f"{rc['Stat']}_{rc['Pick']}"
                     cat_wr = wr_map.get(cat_key, 56.0)
                     cat_mult = w_map.get(cat_key, 1.0)
                     is_promo = "PROMO" in str(rc["Usage"])
-                    if not is_promo and (cat_wr < min_cat_wr or rc["WinProb"] < min_prob):
+                    if not is_promo and (cat_wr < min_cat_wr or rc["WinProb"] < min_prob or rc["HitPct"] < min_hit_ratio):
                         continue
                     dvp_str = str(rc["DvP"])
                     if (rc["Pick"] == "OVER" and "Soft" in dvp_str) or (rc["Pick"] == "UNDER" and "Tough" in dvp_str):
-                        dvp_bonus = 3.5
+                        dvp_bonus = 4.0
                     elif "Neutral" in dvp_str:
-                        dvp_bonus = 0.5
+                        dvp_bonus = 0.0
                     else:
-                        dvp_bonus = -2.0
-                    hist_bonus = (cat_wr - 54.2) * 1.15
+                        dvp_bonus = -3.0
+                    hist_bonus = (cat_wr - 54.2) * 1.25
                     slip_score = (rc["WinProb"] * cat_mult) + hist_bonus + dvp_bonus
                     pool.append({
                         "Player": rc["Player"], "Stat": rc["Stat"], "Pick": rc["Pick"], "Line": rc["Line"], "_score": slip_score
@@ -135,14 +135,22 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                 pool.sort(key=lambda x: x["_score"], reverse=True)
                 return pool
 
-            scored_pool = []
-            for min_c, min_p in [(65.0, 60.0), (65.0, 57.0), (59.0, 57.0)]:
-                scored_pool = build_st_pool(min_c, min_p)
-                if len(scored_pool) >= 6:
-                    break
-            if len(scored_pool) >= 6:
-                num_games = odds_df["HOME_TEAM"].nunique()
-                target_slips = 3 if num_games >= 6 else 2
+            scored_pool = build_st_pool(62.0, 59.0, 0.70)
+            used_fallback = False
+            if len(scored_pool) < 6:
+                scored_pool = build_st_pool(60.0, 58.0, 0.60)
+                used_fallback = True
+
+            if len(scored_pool) >= 16 and not used_fallback:
+                target_slips = 3
+            elif len(scored_pool) >= 11 and not used_fallback:
+                target_slips = 2
+            elif len(scored_pool) >= 6:
+                target_slips = 1
+            else:
+                target_slips = 0
+
+            if target_slips >= 1:
                 prop_uses = {}
                 player_uses = {}
                 new_slips = []
@@ -155,13 +163,11 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                         pid = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
                         if p_name in p_set:
                             continue
-                        if target_slips == 2:
-                            if player_uses.get(p_name, 0) >= 1:
-                                continue
-                        else:
-                            max_u = 2 if rank_idx < 2 else 1
-                            if prop_uses.get(pid, 0) >= max_u:
-                                continue
+                        max_u = 2 if (target_slips >= 2 and rank_idx < 2) else 1
+                        if prop_uses.get(pid, 0) >= max_u:
+                            continue
+                        if max_u == 1 and player_uses.get(p_name, 0) >= 1:
+                            continue
                         cur.append({"Player": p_name, "Stat": cand["Stat"], "Pick": cand["Pick"], "Line": cand["Line"]})
                         p_set.add(p_name)
                         prop_uses[pid] = prop_uses.get(pid, 0) + 1
