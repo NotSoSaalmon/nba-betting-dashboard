@@ -134,7 +134,7 @@ with tab_nba:
                 is_promo_pick = "PROMO" in str(r.get("Usage", ""))
 
                 # Rule 1: Active Category Win% must be >= 60.0%
-                if not is_promo_pick and cat_wr < 60.0:
+                if not is_promo_pick and cat_wr < 65.0:
                     continue
 
                 # Rule 2: Win Prob must meet min_prob (60% primary, 57% fallback)
@@ -165,7 +165,7 @@ with tab_nba:
         if len(scored_pool) < 12:
             scored_pool = build_parlay_pool(57.0)
             tier_used = "57.0%+ Win Prob Fallback"
-        st.caption(f"🎯 **Active Filter:** Cat Win% ≥ 60.0% • {tier_used} • DvP Matchup Tie-Breaker")
+        st.caption(f"🎯 **Active Filter:** Cat Win% ≥ 65.0% • {tier_used} • DvP Matchup Tie-Breaker")
 
         if len(scored_pool) >= 6:
             num_games = odds_df["HOME_TEAM"].nunique() if not odds_df.empty else 6

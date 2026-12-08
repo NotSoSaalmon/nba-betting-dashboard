@@ -118,7 +118,7 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     cat_wr = wr_map.get(cat_key, 56.0)
                     cat_mult = w_map.get(cat_key, 1.0)
                     is_promo = "PROMO" in str(rc["Usage"])
-                    if not is_promo and (cat_wr < 60.0 or rc["WinProb"] < min_prob):
+                    if not is_promo and (cat_wr < 65.0 or rc["WinProb"] < min_prob):
                         continue
                     dvp_str = str(rc["DvP"])
                     if (rc["Pick"] == "OVER" and "Soft" in dvp_str) or (rc["Pick"] == "UNDER" and "Tough" in dvp_str):
