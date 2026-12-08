@@ -12456,6 +12456,7 @@ Andy Dalton,QB,ATL,DET,13,253,3,0,3,0,23,40
 Justin Tucker,K,KC,LA,13,0,0,0,0,0,0,0
 Kirk Cousins,QB,MIN,CAR,13,382,4,0,6,0,28,42
 Harrison Smith,FS,MIN,CAR,13,0,0,0,0,0,0,0
+Bryan Anger,P,DAL,SEA,13,0,0,0,0,0,0,0
 Brandon McManus,K,LA,KC,13,0,0,0,0,0,0,0
 Kyle Juszczyk,FB,SF,NYG,13,0,0,0,0,1,0,0
 Sam Martin,P,CAR,MIN,13,0,0,0,0,0,0,0
@@ -12473,7 +12474,9 @@ Kyle Van Noy,MLB,MIN,CAR,13,0,0,0,0,0,0,0
 Jadeveon Clowney,DE,HOU,PIT,13,0,0,0,0,0,0,0
 Aaron Donald,DE,LA,KC,13,0,0,0,0,0,0,0
 Mike Evans,WR,SF,NYG,13,0,0,54,0,6,0,0
+DeMarcus Lawrence,LB,SEA,DAL,13,0,0,0,0,0,0,0
 Chris Manhertz,TE,NYG,SF,13,0,0,0,0,0,0,0
+Jason Myers,K,SEA,DAL,13,0,0,0,0,0,0,0
 Jameis Winston,QB,NYG,SF,13,0,3,0,2,0,0,0
 Za'Darius Smith,DE,ATL,DET,13,0,0,0,0,0,0,0
 Grady Jarrett,DT,CHI,JAX,13,0,0,0,0,0,0,0
@@ -12481,7 +12484,9 @@ Stefon Diggs,WR,WAS,TEN,13,0,0,30,0,5,0,0
 Darren Waller,TE,CAR,MIN,13,0,0,31,0,3,0,0
 DeAndre Carter,WR,DET,ATL,13,0,0,0,0,0,0,0
 Alex Singleton,LB,DEN,MIA,13,0,0,0,0,0,0,0
+Leonard Williams,DE,SEA,DAL,13,0,0,0,0,0,0,0
 Rakeem Nunez-Roches,DT,TB,LAC,13,0,0,0,0,0,0,0
+Dante Fowler Jr.,LB,SEA,DAL,13,0,0,0,0,0,0,0
 Trent Brown,OT,HOU,PIT,13,0,0,0,0,0,0,0
 Denzel Perryman,MLB,LAC,TB,13,0,0,0,0,0,0,0
 Ameer Abdullah,RB,JAX,CHI,13,0,51,18,12,2,0,0
@@ -12501,9 +12506,12 @@ Chris Jones,DE,KC,LA,13,0,0,0,0,0,0,0
 A'Shawn Robinson,DT,TB,LAC,13,0,0,0,0,0,0,0
 Jalen Ramsey,CB,PIT,HOU,13,0,0,0,0,0,0,0
 Zach Wood,LS,NO,GB,13,0,0,0,0,0,0,0
+Dak Prescott,QB,DAL,SEA,13,193,21,0,4,0,16,24
 Hunter Henry,TE,NE,BUF,13,0,0,33,0,2,0,0
+Jonathan Bullard,DE,DAL,SEA,13,0,0,0,0,0,0,0
 Jared Goff,QB,DET,ATL,13,258,10,0,6,0,19,29
 Tyler Higbee,TE,LA,KC,13,0,0,33,0,3,0,0
+Kenny Clark,NT,DAL,SEA,13,0,0,0,0,0,0,0
 Maliek Collins,DT,CLE,CIN,13,0,0,0,0,0,0,0
 Kevin Byard,FS,NE,BUF,13,0,0,0,0,0,0,0
 Christian McCaffrey,RB,SF,NYG,13,0,95,43,15,8,0,0
@@ -12529,18 +12537,21 @@ Davon Godchaux,DT,JAX,CHI,13,0,0,0,0,0,0,0
 Myles Garrett,LB,LA,KC,13,0,0,0,0,0,0,0
 Solomon Thomas,DT,TEN,WAS,13,0,0,0,0,0,0,0
 Patrick Mahomes,QB,KC,LA,13,315,26,0,5,0,28,43
+Malik Hooker,FS,DAL,SEA,13,0,0,0,0,0,0,0
 Evan Engram,TE,DEN,MIA,13,0,1,0,1,0,0,0
 David Njoku,TE,LAC,TB,13,0,0,38,0,5,0,0
 T.J. Watt,OLB,PIT,HOU,13,0,0,0,0,0,0,0
 Budda Baker,S,ARI,PHI,13,0,0,0,0,0,0,0
 Alvin Kamara,RB,NO,GB,13,0,-3,8,1,1,0,0
 Dawuane Smoot,DE,NYG,SF,13,0,0,0,0,0,0,0
+Cooper Kupp,WR,SEA,DAL,13,0,0,12,0,1,0,0
 Alex Anzalone,MLB,TB,LAC,13,0,0,0,0,0,0,0
 Fabian Moreau,CB,WAS,TEN,13,0,0,0,0,0,0,0
 Chris Godwin Jr.,WR,TB,LAC,13,0,0,34,0,5,0,0
 Jourdan Lewis,CB,JAX,CHI,13,0,0,0,0,0,0,0
 Deatrich Wise,DE,WAS,TEN,13,0,0,0,0,0,0,0
 Al-Quadin Muhammad,LB,TB,LAC,13,0,0,0,0,0,0,0
+Michael Dickson,P,SEA,DAL,13,0,0,0,0,0,0,0
 Daniel Carlson,K,MIA,DEN,13,0,0,0,0,0,0,0
 J.K. Scott,P,LAC,TB,13,0,0,0,0,0,0,0
 Jacob Martin,DE,TEN,WAS,13,0,0,0,0,0,0,0
@@ -12548,6 +12559,8 @@ Eddy Pineiro,K,SF,NYG,13,0,0,0,0,0,0,0
 Tyler Conklin,TE,DET,ATL,13,0,0,11,0,1,0,0
 Tremon Smith,CB,HOU,PIT,13,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,TEN,13,0,0,0,0,0,0,0
+Quenton Nelson,G,SEA,DAL,13,0,0,0,0,0,0,0
+Uchenna Nwosu,LB,SEA,DAL,13,0,0,0,0,0,0,0
 Isaiah Oliver,FS,TEN,WAS,13,0,0,0,0,0,0,0
 Dorance Armstrong,DE,WAS,TEN,13,0,0,0,0,0,0,0
 Josh Sweat,LB,ARI,PHI,13,0,0,0,0,0,0,0
@@ -12578,9 +12591,12 @@ Saquon Barkley,RB,PHI,ARI,13,0,100,8,13,1,0,0
 Baker Mayfield,QB,TB,LAC,13,234,20,0,7,0,19,27
 Denzel Ward,CB,CLE,CIN,13,0,0,0,0,0,0,0
 Josh Allen,QB,BUF,NE,13,217,70,0,8,0,18,31
+Sam Darnold,QB,SEA,DAL,13,137,8,0,1,0,10,14
 Mitch Wishnowsky,P,NE,BUF,13,0,0,0,0,0,0,0
 Fred Johnson,OT,KC,LA,13,0,0,0,0,0,0,0
 Jakobi Meyers,WR,JAX,CHI,13,0,0,83,0,15,0,0
+Rashan Gary,LB,DAL,SEA,13,0,0,0,0,0,0,0
+Julian Love,SAF,SEA,DAL,13,0,0,0,0,0,0,0
 Foster Moreau,TE,HOU,PIT,13,0,0,0,0,0,0,0
 Dre Greenlaw,LB,SF,NYG,13,0,0,0,0,0,0,0
 Stephen Carlson,TE,CHI,JAX,13,0,0,10,0,4,0,0
@@ -12590,6 +12606,7 @@ Jack Fox,P,DET,ATL,13,0,0,0,0,0,0,0
 Joey Slye,K,TEN,WAS,13,0,0,0,0,0,0,0
 Del'Shawn Phillips,LB,LAC,TB,13,0,0,0,0,0,0,0
 Olamide Zaccheaus,WR,ATL,DET,13,0,0,0,0,0,0,0
+P.J. Locke,DB,DAL,SEA,13,0,0,0,0,0,0,0
 T.J. Hockenson,TE,MIN,CAR,13,0,0,68,0,4,0,0
 Ed Oliver,DT,BUF,NE,13,0,0,0,0,0,0,0
 Byron Murphy,CB,MIN,CAR,13,0,0,0,0,0,0,0
@@ -12634,8 +12651,10 @@ Bobby Okereke,ILB,CAR,MIN,13,0,0,0,0,0,0,0
 Dawson Knox,TE,BUF,NE,13,0,0,20,0,3,0,0
 Jamel Dean,CB,PIT,HOU,13,0,0,0,0,0,0,0
 Josh Jacobs,RB,GB,NO,13,0,69,8,18,4,0,0
+Jalen Thompson,DB,DAL,SEA,13,0,0,0,0,0,0,0
 Devin White,LB,DET,ATL,13,0,0,0,0,0,0,0
 Nick Bosa,DE,SF,NYG,13,0,0,0,0,0,0,0
+Quinnen Williams,DT,DAL,SEA,13,0,0,0,0,0,0,0
 Malcolm Roach,DT,DEN,MIA,13,0,0,0,0,0,0,0
 James Pierre,CB,MIN,CAR,13,0,0,0,0,0,0,0
 Corliss Waitman,P,SF,NYG,13,0,0,0,0,0,0,0
@@ -12685,6 +12704,7 @@ K.J. Osborn,WR,TEN,WAS,13,0,0,0,0,0,0,0
 Josh Metellus,SAF,MIN,CAR,13,0,0,0,0,0,0,0
 Kam Curl,SAF,LA,KC,13,0,0,0,0,0,0,0
 Justin Herbert,QB,LAC,TB,13,189,14,0,3,0,17,28
+CeeDee Lamb,WR,DAL,SEA,13,0,0,99,0,9,0,0
 Alohi Gilman,SAF,KC,LA,13,0,0,0,0,0,0,0
 Jalen Reagor,WR,MIA,DEN,13,0,0,0,0,0,0,0
 Xavier McKinney,SAF,GB,NO,13,0,0,0,0,0,0,0
@@ -12763,12 +12783,17 @@ Travis Etienne,RB,NO,GB,13,0,118,6,17,1,0,0
 Tyson Campbell,CB,CLE,CIN,13,0,0,0,0,0,0,0
 Elijah Molden,CB,LAC,TB,13,0,0,0,0,0,0,0
 Ifeatu Melifonwu,SAF,TB,LAC,13,0,0,0,0,0,0,0
+Ernest Jones,LB,SEA,DAL,13,0,0,0,0,0,0,0
+Javonte Williams,RB,DAL,SEA,13,0,32,14,14,3,0,0
 Jevon Holland,SAF,NYG,SF,13,0,0,0,0,0,0,0
+Chazz Surratt,LB,SEA,DAL,13,0,0,0,0,0,0,0
 Hunter Long,TE,ARI,PHI,13,0,0,10,0,1,0,0
 Tommy Tremble,TE,CAR,MIN,13,0,0,40,0,5,0,0
 Patrick Jones II,LB,CAR,MIN,13,0,0,0,0,0,0,0
+Elijah Garcia,DE,DAL,SEA,13,0,0,0,0,0,0,0
 Jordan Davis,DT,JAX,CHI,13,0,0,0,0,0,0,0
 Devonte Wyatt,DT,GB,NO,13,0,0,0,0,0,0,0
+Sam Howell,QB,DAL,SEA,13,20,0,0,0,0,2,3
 Riq Woolen,CB,PHI,ARI,13,0,0,0,0,0,0,0
 Tyler Badie,RB,DEN,MIA,13,0,24,0,8,0,0,0
 Grant Calcaterra,TE,PHI,ARI,13,0,0,0,0,0,0,0
@@ -12777,6 +12802,7 @@ Elijah Hicks,SAF,CHI,JAX,13,0,0,0,0,0,0,0
 Josh Blackwell,CB,CHI,JAX,13,0,0,0,0,0,0,0
 Reed Blankenship,SAF,HOU,PIT,13,0,0,0,0,0,0,0
 Britain Covey,WR,PHI,ARI,13,0,0,3,0,1,0,0
+Josh Jobe,CB,SEA,DAL,13,0,0,0,0,0,0,0
 Tony Adams,SAF,TEN,WAS,13,0,0,0,0,0,0,0
 Trent McDuffie,CB,LA,KC,13,0,0,0,0,0,0,0
 George Karlaftis,DE,KC,LA,13,0,0,0,0,0,0,0
@@ -12792,6 +12818,7 @@ Chris Olave,WR,NO,GB,13,0,0,9,0,7,0,0
 Jameson Williams,WR,DET,ATL,13,0,-4,28,1,2,0,0
 Devin Lloyd,LB,CAR,MIN,13,0,0,0,0,0,0,0
 Jalen Pitre,SAF,HOU,PIT,13,0,0,0,0,0,0,0
+George Pickens,WR,DAL,SEA,13,0,0,23,0,5,0,0
 James Cook,RB,BUF,NE,13,0,53,10,15,2,0,0
 Nik Bonitto,LB,DEN,MIA,13,0,0,0,0,0,0,0
 Greg Dulcich,TE,MIA,DEN,13,0,0,20,0,2,0,0
@@ -12803,12 +12830,14 @@ Khalil Shakir,WR,BUF,NE,13,0,0,90,0,7,0,0
 Tyler Allgeier,RB,ARI,PHI,13,0,141,7,29,2,0,0
 Jerome Ford,RB,ARI,PHI,13,0,9,0,3,0,0,0
 Zyon McCollum,CB,TB,LAC,13,0,0,0,0,0,0,0
+Otito Ogbonnia,DT,DAL,SEA,13,0,0,0,0,0,0,0
 D'Marco Jackson,LB,CHI,JAX,13,0,0,0,0,0,0,0
 Matthew Butler,DT,MIA,DEN,13,0,0,0,0,0,0,0
 John Ridgeway,DT,NO,GB,13,0,0,0,0,0,0,0
 Matt Araiza,P,KC,LA,13,0,0,0,0,0,0,0
 Christian Benford,CB,BUF,NE,13,0,0,0,0,0,0,0
 Jordan Jackson,DT,DEN,MIA,13,0,0,0,0,0,0,0
+James Houston,LB,DAL,SEA,13,0,0,0,0,0,0,0
 Chance Campbell,LB,PHI,ARI,13,0,0,0,0,0,0,0
 Montaric Brown,CB,JAX,CHI,13,0,0,0,0,0,0,0
 Brock Hoffman,G,PIT,HOU,13,0,0,0,0,0,0,0
@@ -12818,6 +12847,7 @@ Alec Anderson,OT,BUF,NE,13,0,0,0,0,0,0,0
 Ryan Wright,P,NO,GB,13,0,0,0,0,0,0,0
 Tay Martin,WR,DET,ATL,13,0,0,0,0,0,0,0
 Jordan Mason,RB,MIN,CAR,13,0,55,0,14,2,0,0
+Rashid Shaheed,WR,SEA,DAL,13,0,0,22,0,3,0,0
 Daniel Whelan,P,GB,NO,13,0,0,0,0,0,0,0
 Darrell Baker Jr.,CB,MIA,DEN,13,0,0,0,0,0,0,0
 Nate Landman,LB,LA,KC,13,0,0,0,0,0,0,0
@@ -12830,17 +12860,21 @@ Jermaine Johnson II,DE,TEN,WAS,13,0,0,0,0,0,0,0
 Sam Williams,DE,CLE,CIN,13,0,0,0,0,0,0,0
 Jalen Tolbert,WR,MIA,DEN,13,0,0,12,0,2,0,0
 Kerby Joseph,SAF,DET,ATL,13,0,0,0,0,0,0,0
+Brandon Aubrey,K,DAL,SEA,13,0,0,0,0,0,0,0
 Treylon Burks,WR,WAS,TEN,13,0,0,76,0,3,0,0
 Daxton Hill,DB,CIN,CLE,13,0,0,0,0,0,0,0
 Trey McBride,TE,ARI,PHI,13,0,0,64,0,4,0,0
+Velus Jones Jr.,RB,SEA,DAL,13,0,0,8,0,1,0,0
 Cordale Flott,CB,TEN,WAS,13,0,0,0,0,0,0,0
 Dondrea Tillman,LB,DEN,MIA,13,0,0,0,0,0,0,0
 Chig Okonkwo,TE,WAS,TEN,13,0,0,12,0,6,0,0
 Cameron Thomas,DE,ATL,DET,13,0,0,0,0,0,0,0
 Romeo Doubs,WR,NE,BUF,13,0,0,29,0,2,0,0
+Charles Cross,OT,SEA,DAL,13,0,0,0,0,0,0,0
 Brian Asamoah II,LB,ATL,DET,13,0,0,0,0,0,0,0
 Brock Purdy,QB,SF,NYG,13,308,10,0,5,0,25,34
 Isaiah Likely,TE,NYG,SF,13,0,0,57,0,11,0,0
+Cobie Durant,CB,DAL,SEA,13,0,0,0,0,0,0,0
 Kyren Williams,RB,LA,KC,13,0,14,1,4,2,0,0
 Quentin Lake,SAF,LA,KC,13,0,0,0,0,0,0,0
 Joshua Williams,CB,TEN,WAS,13,0,0,0,0,0,0,0
@@ -12870,15 +12904,20 @@ Andre Szmyt,K,CLE,CIN,13,0,0,0,0,0,0,0
 Keaton Mitchell,RB,LAC,TB,13,0,3,5,3,4,0,0
 Brenton Cox Jr.,DE,GB,NO,13,0,0,0,0,0,0,0
 Tommy DeVito,QB,NE,BUF,13,265,31,0,6,0,19,25
+Brady Russell,RB,SEA,DAL,13,0,0,0,0,0,0,0
 Xavier Gipson,WR,NYG,SF,13,0,7,5,1,1,0,0
 Tyree Wilson,DE,NO,GB,13,0,0,0,0,0,0,0
 Bijan Robinson,RB,ATL,DET,13,0,18,74,15,11,0,0
+Jaxon Smith-Njigba,WR,SEA,DAL,13,0,0,32,0,3,0,0
 Quentin Johnston,WR,LAC,TB,13,0,0,19,0,4,0,0
 Mazi Smith,DT,GB,NO,13,0,0,0,0,0,0,0
 Myles Murphy,DE,CIN,CLE,13,0,0,0,0,0,0,0
+Luke Schoonmaker,TE,DAL,SEA,13,0,0,19,0,1,0,0
 DJ Turner II,CB,CIN,CLE,13,0,0,0,0,0,0,0
+Kendre Miller,RB,DAL,SEA,13,0,18,0,7,0,0,0
 Riley Moss,CB,DEN,MIA,13,0,0,0,0,0,0,0
 Ji'Ayir Brown,SAF,SF,NYG,13,0,0,0,0,0,0,0
+DeMarvion Overshown,LB,DAL,SEA,13,0,0,0,0,0,0,0
 Dorian Williams,LB,BUF,NE,13,0,0,0,0,0,0,0
 Darnell Washington,TE,PIT,HOU,13,0,0,54,0,2,0,0
 Jordan Battle,SAF,CIN,CLE,13,0,0,0,0,0,0,0
@@ -12895,6 +12934,7 @@ Yasir Abdullah,LB,ATL,DET,13,0,0,0,0,0,0,0
 KJ Henry,DE,PIT,HOU,13,0,0,0,0,0,0,0
 Jammie Robinson,SAF,ATL,DET,13,0,0,0,0,0,0,0
 Jordan Howden,SAF,NO,GB,13,0,0,0,0,0,0,0
+Mike Morris,DE,SEA,DAL,13,0,0,0,0,0,0,0
 Antonio Johnson,SAF,JAX,CHI,13,0,0,0,0,0,0,0
 Chase Brown,RB,CIN,CLE,13,0,26,37,4,5,0,0
 Henry To'oTo'o,LB,HOU,PIT,13,0,0,0,0,0,0,0
@@ -12904,6 +12944,7 @@ Xavier Hutchinson,WR,HOU,PIT,13,0,0,83,0,7,0,0
 Andrei Iosivas,WR,CIN,CLE,13,0,0,45,0,6,0,0
 Erick Hallett,SAF,TEN,WAS,13,0,0,0,0,0,0,0
 DeMario Douglas,WR,NE,BUF,13,0,0,76,0,7,0,0
+Dee Winters,LB,DAL,SEA,13,0,0,0,0,0,0,0
 DeMarcco Hellams,SAF,ATL,DET,13,0,0,0,0,0,0,0
 Brayden Willis,TE,SF,NYG,13,0,0,0,0,0,0,0
 Spencer Anderson,G,PIT,HOU,13,0,0,0,0,0,0,0
@@ -12911,17 +12952,23 @@ Cory Durden,DT,NE,BUF,13,0,0,0,0,0,0,0
 Trevor Nowaske,LB,DET,ATL,13,0,0,0,0,0,0,0
 Tyrell Shavers,WR,BUF,NE,13,0,0,10,0,3,0,0
 Chris Brooks,RB,GB,NO,13,0,7,29,2,2,0,0
+Brandon Pili,DT,SEA,DAL,13,0,0,0,0,0,0,0
 Blake Whiteheart,TE,CLE,CIN,13,0,0,0,0,0,0,0
 Ronnie Hickman Jr.,SAF,CLE,CIN,13,0,0,0,0,0,0,0
+Hunter Luepke,RB,DAL,SEA,13,0,4,0,1,0,0,0
 Tyrus Wheat,LB,DET,ATL,13,0,0,0,0,0,0,0
+Patrick O'Connell,LB,SEA,DAL,13,0,0,0,0,0,0,0
+Ty Okada,SAF,SEA,DAL,13,0,0,0,0,0,0,0
 Jalen Redmond,DL,MIN,CAR,13,0,0,0,0,0,0,0
 Nate Adkins,TE,DEN,MIA,13,0,0,6,0,1,0,0
 Thomas Incoom,LB,CAR,MIN,13,0,0,0,0,0,0,0
+Emanuel Wilson,RB,SEA,DAL,13,0,87,15,14,1,0,0
 Ivan Pace Jr.,LB,MIN,CAR,13,0,0,0,0,0,0,0
 Mitchell Tinsley,WR,CIN,CLE,13,0,0,0,0,2,0,0
 Brycen Tremayne,WR,CAR,MIN,13,0,0,0,0,1,0,0
 Caleb Murphy,LB,LAC,TB,13,0,0,0,0,0,0,0
 Jacob Saylors,RB,DET,ATL,13,0,0,0,0,0,0,0
+Drake Thomas,LB,SEA,DAL,13,0,0,0,0,0,0,0
 Dalton Kincaid,TE,BUF,NE,13,0,0,41,0,7,0,0
 Tyler Lacy,DE,DET,ATL,13,0,0,0,0,0,0,0
 Sean Tucker,RB,TB,LAC,13,0,0,0,0,0,0,0
@@ -12962,11 +13009,15 @@ Quan Martin,SAF,WAS,TEN,13,0,0,0,0,0,0,0
 Bryce Young,QB,CAR,MIN,13,255,0,0,0,0,23,38
 Emmanuel Forbes,CB,LA,KC,13,0,0,0,0,0,0,0
 C.J. Stroud,QB,HOU,PIT,13,238,3,0,2,0,25,39
+Zach Charbonnet,RB,SEA,DAL,13,0,111,14,23,2,0,0
+Joey Porter Jr.,CB,DAL,SEA,13,0,0,0,0,0,0,0
+Devon Witherspoon,CB,SEA,DAL,13,0,0,0,0,0,0,0
 Jake Bates,K,DET,ATL,13,0,0,0,0,0,0,0
 Charlie Smyth,K,NO,GB,13,0,0,0,0,0,0,0
 Kalen King,CB,ARI,PHI,13,0,0,0,0,0,0,0
 Leonard Taylor III,DT,NE,BUF,13,0,0,0,0,0,0,0
 Eric Watts,DE,MIA,DEN,13,0,0,0,0,0,0,0
+Byron Murphy II,DT,SEA,DAL,13,0,0,0,0,0,0,0
 Swayze Bozeman,LB,CIN,CLE,13,0,0,0,0,0,0,0
 Ryan Rehkow,P,CIN,CLE,13,0,0,0,0,0,0,0
 Christian Roland-Wallace,CB,KC,LA,13,0,0,0,0,0,0,0
@@ -12974,6 +13025,8 @@ Malik Nabers,WR,NYG,SF,13,0,0,27,0,6,0,0
 Kamari Lassiter,CB,HOU,PIT,13,0,0,0,0,0,0,0
 Jonathon Brooks,RB,CAR,MIN,13,0,4,4,2,2,0,0
 Renardo Green,CB,SF,NYG,13,0,0,0,0,0,0,0
+Cooper Beebe,C,DAL,SEA,13,0,0,0,0,0,0,0
+Marist Liufau,LB,DAL,SEA,13,0,0,0,0,0,0,0
 Decamerion Richardson,CB,NO,GB,13,0,0,0,0,0,0,0
 Cade Stover,TE,HOU,PIT,13,0,0,0,0,0,0,0
 Malik Mustapha,SAF,SF,NYG,13,0,0,0,0,0,0,0
@@ -12992,6 +13045,7 @@ Khristian Boyd,DT,NO,GB,13,0,0,0,0,0,0,0
 Will Reichard,K,MIN,CAR,13,0,0,0,0,0,0,0
 Christian Mahogany,G,DET,ATL,13,0,0,0,0,0,0,0
 Cam Little,K,JAX,CHI,13,0,0,0,0,0,0,0
+Ryan Flournoy,WR,DAL,SEA,13,0,0,33,0,5,0,0
 Myles Harden,CB,CLE,CIN,13,0,0,0,0,0,0,0
 Levi Drake Rodriguez,DL,MIN,CAR,13,0,0,0,0,0,0,0
 Jonah Laulu,DT,TEN,WAS,13,0,0,0,0,0,0,0
@@ -13001,6 +13055,7 @@ Theo Benedet,OT,CHI,JAX,13,0,0,0,0,0,0,0
 Jack Browning,P,MIA,DEN,13,0,0,0,0,0,0,0
 Jalen Coker,WR,CAR,MIN,13,0,0,10,0,5,0,0
 Winston Reid,LB,CLE,CIN,13,0,0,0,0,0,0,0
+Brevyn Spann-Ford,TE,DAL,SEA,13,0,1,25,1,3,0,0
 Kedon Slovis,QB,ARI,PHI,13,309,10,0,3,0,17,23
 Kameron Johnson,WR,TB,LAC,13,0,0,0,0,0,0,0
 Isaiah Stalbird,LB,NO,GB,13,0,0,0,0,0,0,0
@@ -13022,8 +13077,11 @@ Joshua Karty,K,LA,KC,13,0,0,0,0,0,0,0
 Charles Woods,CB,NE,BUF,13,0,0,0,0,0,0,0
 Josh Wallace,CB,LA,KC,13,0,0,0,0,0,0,0
 Omar Speights,LB,LA,KC,13,0,0,0,0,0,0,0
+AJ Barner,TE,SEA,DAL,13,0,2,34,3,2,0,0
+Nehemiah Pritchett,CB,SEA,DAL,13,0,0,0,0,0,0,0
 Ty'Ron Hopper,LB,GB,NO,13,0,0,0,0,0,0,0
 Evan Williams,SAF,GB,NO,13,0,0,0,0,0,0,0
+Tyrice Knight,LB,SEA,DAL,13,0,0,0,0,0,0,0
 Kitan Oladapo,SAF,GB,NO,13,0,0,0,0,0,0,0
 Andru Phillips,DB,NYG,SF,13,0,0,0,0,0,0,0
 Jaden Hicks,SAF,KC,LA,13,0,0,0,0,0,0,0
@@ -13072,8 +13130,10 @@ Rome Odunze,WR,CHI,JAX,13,0,0,129,0,7,0,0
 J.J. McCarthy,QB,NYG,SF,13,238,5,0,2,0,19,34
 Dallas Turner,LB,MIN,CAR,13,0,0,0,0,0,0,0
 Amarius Mims,OT,CIN,CLE,13,0,0,0,0,0,0,0
+Shavon Revel Jr.,CB,DAL,SEA,13,0,0,0,0,0,0,0
 Savion Williams,WR,GB,NO,13,0,2,19,1,1,0,0
 Barryn Sorrell,DE,GB,NO,13,0,0,0,0,0,0,0
+Shemar James,LB,DAL,SEA,13,0,0,0,0,0,0,0
 Smael Mondon Jr.,LB,PHI,ARI,13,0,0,0,0,0,0,0
 Kyle McCord,QB,MIA,DEN,13,162,3,0,1,0,15,25
 Micah Robinson,CB,TEN,WAS,13,0,0,0,0,0,0,0
@@ -13082,6 +13142,8 @@ Darius Cooper,WR,PHI,ARI,13,0,0,30,0,5,0,0
 Amar Johnson,RB,LAC,TB,13,0,0,0,0,0,0,0
 Nazir Stackhouse,DT,TEN,WAS,13,0,0,0,0,0,0,0
 Josh Kelly,WR,HOU,PIT,13,0,0,7,0,1,0,0
+Nick Kallerup,TE,SEA,DAL,13,0,0,0,0,0,0,0
+Connor O'Toole,LB,SEA,DAL,13,0,0,0,0,0,0,0
 Jackson Woodard,LB,MIA,DEN,13,0,0,0,0,0,0,0
 Jake Briningstool,TE,KC,LA,13,0,0,0,0,0,0,0
 Kevin Knowles,DB,TB,LAC,13,0,0,0,0,0,0,0
@@ -13174,6 +13236,7 @@ Ashton Gillotte,DE,KC,LA,13,0,0,0,0,0,0,0
 Vernon Broughton,DT,NO,GB,13,0,0,0,0,0,0,0
 Jonas Sanker,SAF,NO,GB,13,0,0,0,0,0,0,0
 Trevor Etienne,RB,CAR,MIN,13,0,0,0,0,0,0,0
+Rylie Mills,DT,SEA,DAL,13,0,0,0,0,0,0,0
 Kai Kroeger,P,HOU,PIT,13,0,0,0,0,0,0,0
 Keith Cooper Jr.,DE,MIA,DEN,13,0,0,0,0,0,0,0
 Mykel Williams,DE,SF,NYG,13,0,0,0,0,0,0,0
@@ -13194,9 +13257,11 @@ Deone Walker,DT,BUF,NE,13,0,0,0,0,0,0,0
 C.J. West,DT,SF,NYG,13,0,0,0,0,0,0,0
 Craig Woodson,SAF,NE,BUF,13,0,0,0,0,0,0,0
 Travis Hunter,CB,JAX,CHI,13,0,0,0,0,3,0,0
+Donovan Ezeiruaku,LB,DAL,SEA,13,0,0,0,0,0,0,0
 Tre Harris,WR,LAC,TB,13,0,0,9,0,3,0,0
 RJ Harvey,RB,DEN,MIA,13,0,17,49,4,5,0,0
 Trey Amos,CB,WAS,TEN,13,0,0,0,0,0,0,0
+Nick Emmanwori,SAF,SEA,DAL,13,0,0,0,0,0,0,0
 Luther Burden III,WR,CHI,JAX,13,0,0,35,0,6,0,0
 Aireontae Ersery,OT,HOU,PIT,13,0,0,0,0,0,0,0
 Andrew Mukuba,SAF,PHI,ARI,13,0,0,0,0,0,0,0
@@ -13205,6 +13270,7 @@ Shemar Stewart,DE,CIN,CLE,13,0,0,0,0,0,0,0
 Isaiah Bond,WR,CLE,CIN,13,0,0,0,0,0,0,0
 Quinshon Judkins,RB,CLE,CIN,13,0,57,27,12,3,0,0
 Dohnte Meyers,WR,CIN,CLE,13,0,0,14,0,2,0,0
+Caleb Downs,SAF,DAL,SEA,13,0,0,0,0,0,0,0
 Makai Lemon,WR,PHI,ARI,13,0,0,21,0,4,0,0
 Chris McClellan,DT,GB,NO,13,0,0,0,0,0,0,0
 Dani Dennis-Sutton,LB,GB,NO,13,0,0,0,0,0,0,0
@@ -13214,6 +13280,7 @@ Jackie Marshall,DT,TEN,WAS,13,0,0,0,0,0,0,0
 Trey Smack,K,GB,NO,13,0,0,0,0,0,0,0
 Cole Wisniewski,SAF,PHI,ARI,13,0,0,0,0,0,0,0
 Maximus Pulley,SAF,LA,KC,13,0,0,0,0,0,0,0
+Camden Brown,WR,DAL,SEA,13,0,0,0,0,1,0,0
 J. Michael Sturdivant,WR,GB,NO,13,0,0,0,0,0,0,0
 Xavier Nwankpa,SAF,KC,LA,13,0,0,0,0,0,0,0
 Emmett Johnson,RB,KC,LA,13,0,-2,32,1,3,0,0
@@ -13308,6 +13375,7 @@ Michael Taaffe,SAF,MIA,DEN,13,0,0,0,0,0,0,0
 Kevin Coleman Jr.,WR,MIA,DEN,13,0,0,19,0,3,0,0
 Keylan Rutledge,G,HOU,PIT,13,0,0,0,0,0,0,0
 Chris Johnson,CB,MIA,DEN,13,0,0,0,0,0,0,0
+Malachi Lawrence,LB,DAL,SEA,13,0,0,0,0,0,0,0
 Dillon Thieneman,SAF,CHI,JAX,13,0,0,0,0,0,0,0
 Akheem Mesidor,LB,LAC,TB,13,0,0,0,0,0,0,0
 KC Concepcion,WR,CLE,CIN,13,0,0,84,0,3,0,0

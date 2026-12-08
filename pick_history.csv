@@ -1,4 +1,57 @@
 Date,Player,Opponent,Stat,Pick,Book Line,Model Proj,Win Prob %,Actual,Result
+2026-12-08,Neemias Queta,Atlanta Hawks,PRA,OVER,17.5,21.2,66.1,,PENDING
+2026-12-08,Nickeil Alexander-Walker,Boston Celtics,PTS,UNDER,20.5,18.7,61.9,,PENDING
+2026-12-08,Ty Jerome,San Antonio Spurs,REB,OVER,2.5,3.2,61.5,,PENDING
+2026-12-08,Ty Jerome,San Antonio Spurs,AST,OVER,4.0,4.5,60.1,,PENDING
+2026-12-08,Jayson Tatum,Atlanta Hawks,PTS,UNDER,26.5,24.7,59.7,,PENDING
+2026-12-08,Aaron Wiggins,Boston Celtics,PTS,UNDER,14.5,13.2,59.4,,PENDING
+2026-12-08,Stephon Castle,Memphis Grizzlies,PTS,OVER,16.5,18.2,59.3,,PENDING
+2026-12-08,Nickeil Alexander-Walker,Boston Celtics,PRA,UNDER,26.5,24.9,59.2,,PENDING
+2026-12-08,Aaron Wiggins,Boston Celtics,PRA,UNDER,20.5,18.9,59.2,,PENDING
+2026-12-08,Kingston Flemings,Boston Celtics,PTS,UNDER,7.5,6.3,58.4,,PENDING
+2026-12-08,Jayson Tatum,Atlanta Hawks,PRA,UNDER,41.5,39.4,58.2,,PENDING
+2026-12-08,Isaiah Stewart,San Antonio Spurs,PRA,OVER,13.5,15.3,58.2,,PENDING
+2026-12-08,Kingston Flemings,Boston Celtics,PRA,UNDER,15.5,14.0,57.9,,PENDING
+2026-12-08,Isaiah Stewart,San Antonio Spurs,REB,OVER,4.0,4.6,57.7,,PENDING
+2026-12-08,Derrick White,Atlanta Hawks,PRA,UNDER,22.5,21.1,57.7,,PENDING
+2026-12-08,Dylan Harper,Memphis Grizzlies,PTS,OVER,18.5,20.0,57.7,,PENDING
+2026-12-08,Zach Edey,San Antonio Spurs,PTS,OVER,7.5,8.8,57.6,,PENDING
+2026-12-08,Onyeka Okongwu,Boston Celtics,PTS,UNDER,12.5,11.3,57.4,,PENDING
+2026-12-08,Payton Pritchard,Atlanta Hawks,REB,UNDER,3.5,3.1,57.1,,PENDING
+2026-12-08,Dyson Daniels,Boston Celtics,AST,UNDER,6.0,5.6,57.0,,PENDING
+2026-12-08,Onyeka Okongwu,Boston Celtics,AST,UNDER,2.5,2.2,57.0,,PENDING
+2026-12-08,Neemias Queta,Atlanta Hawks,AST,OVER,1.5,1.9,56.6,,PENDING
+2026-12-08,Isaiah Stewart,San Antonio Spurs,PTS,OVER,8.5,9.7,56.5,,PENDING
+2026-12-08,Kingston Flemings,Boston Celtics,AST,UNDER,4.5,4.2,56.4,,PENDING
+2026-12-08,Sam Hauser,Atlanta Hawks,PTS,OVER,5.5,6.5,55.7,,PENDING
+2026-12-08,Onyeka Okongwu,Boston Celtics,PRA,UNDER,22.5,21.1,55.6,,PENDING
+2026-12-08,Cedric Coward,San Antonio Spurs,AST,UNDER,3.5,3.2,55.3,,PENDING
+2026-12-08,Jaylen Wells,San Antonio Spurs,AST,UNDER,1.5,1.2,55.1,,PENDING
+2026-12-08,Derrick White,Atlanta Hawks,PTS,UNDER,13.5,12.8,54.9,,PENDING
+2026-12-08,Dyson Daniels,Boston Celtics,PTS,UNDER,9.5,8.9,54.8,,PENDING
+2026-12-08,Sam Hauser,Atlanta Hawks,PRA,OVER,9.5,10.5,54.7,,PENDING
+2026-12-08,Ty Jerome,San Antonio Spurs,PTS,UNDER,18.5,17.4,54.7,,PENDING
+2026-12-08,Payton Pritchard,Atlanta Hawks,PRA,UNDER,21.5,20.7,54.4,,PENDING
+2026-12-08,Aaron Wiggins,Boston Celtics,AST,UNDER,2.5,2.3,54.4,,PENDING
+2026-12-08,Aaron Wiggins,Boston Celtics,REB,UNDER,3.5,3.2,54.4,,PENDING
+2026-12-08,Victor Wembanyama,Memphis Grizzlies,REB,UNDER,12.5,12.2,53.5,,PENDING
+2026-12-08,Dyson Daniels,Boston Celtics,PRA,UNDER,23.5,22.8,53.3,,PENDING
+2026-12-08,Devin Vassell,Memphis Grizzlies,REB,OVER,3.5,3.7,53.2,,PENDING
+2026-12-08,Taylor Hendricks,San Antonio Spurs,REB,UNDER,4.0,3.7,53.2,,PENDING
+2026-12-08,Jordan Walsh,Atlanta Hawks,REB,UNDER,3.5,3.3,52.9,,PENDING
+2026-12-08,Kingston Flemings,Boston Celtics,REB,UNDER,3.5,3.3,52.8,,PENDING
+2026-12-08,Dylan Harper,Memphis Grizzlies,AST,UNDER,4.5,4.3,52.8,,PENDING
+2026-12-08,Cedric Coward,San Antonio Spurs,REB,OVER,7.5,7.7,52.6,,PENDING
+2026-12-08,Payton Pritchard,Atlanta Hawks,PTS,UNDER,13.5,13.1,52.4,,PENDING
+2026-12-08,Jalen Johnson,Boston Celtics,REB,OVER,9.5,9.6,52.0,,PENDING
+2026-12-08,Zach Edey,San Antonio Spurs,PRA,OVER,16.5,16.9,52.0,,PENDING
+2026-12-08,Jalen Johnson,Boston Celtics,AST,UNDER,5.5,5.3,51.9,,PENDING
+2026-12-08,Ty Jerome,San Antonio Spurs,PRA,UNDER,26.5,25.9,51.7,,PENDING
+2026-12-08,Mitchell Robinson,Atlanta Hawks,PTS,OVER,4.5,4.8,51.3,,PENDING
+2026-12-08,Nickeil Alexander-Walker,Boston Celtics,REB,UNDER,3.5,3.4,51.2,,PENDING
+2026-12-08,Derrick White,Atlanta Hawks,REB,UNDER,3.5,3.5,50.9,,PENDING
+2026-12-08,Payton Pritchard,Atlanta Hawks,AST,OVER,4.5,4.5,50.5,,PENDING
+2026-12-08,Onyeka Okongwu,Boston Celtics,REB,OVER,7.5,7.5,50.5,,PENDING
 2026-12-07,Tyrese Haliburton,Miami Heat,PTS,OVER,12.5,21.7,78.0,,PENDING
 2026-12-07,Kelly Oubre Jr.,Miami Heat,PTS,OVER,11.5,14.5,66.5,,PENDING
 2026-12-07,De'Anthony Melton,New Orleans Pelicans,PRA,OVER,15.5,20.0,66.5,,PENDING
