@@ -150,10 +150,10 @@ if os.path.exists(f"{BASE}live_odds.csv"):
             else:
                 target_slips = 0
 
+            new_slips = []
             if target_slips >= 1:
                 prop_uses = {}
                 player_uses = {}
-                new_slips = []
                 for s_num in range(1, target_slips + 1):
                     cur, p_set = [], set()
                     for rank_idx, cand in enumerate(scored_pool):
@@ -175,12 +175,27 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     if len(cur) == 6:
                         summary = " | ".join([f"{x['Player']} {x['Pick'][0]} {x['Line']} {x['Stat']}" for x in cur])
                         new_slips.append({
-                            "Date": slate_date, "Slip #": f"Slip #{s_num}", "Stake": STAKE,
+                            "Date": slate_date, "Slip #": f"Slip #{s_num} (6-Flex)", "Stake": STAKE,
                             "Picks Summary": summary, "Legs JSON": json.dumps(cur),
                             "Record": "PENDING", "Payout": 0.0, "Net Profit": 0.0, "Status": "PENDING"
                         })
-                if new_slips:
-                    slips_df = pd.concat([pd.DataFrame(new_slips), slips_df], ignore_index=True)
+            elif len(scored_pool) >= 2:
+                if len(scored_pool) == 5:
+                    n_legs, fmt_tag = 5, "5-Flex"
+                elif len(scored_pool) == 4:
+                    n_legs, fmt_tag = 4, "4-Power"
+                else:
+                    n_legs, fmt_tag = 2, "2-Power"
+                cur = [{"Player": x["Player"], "Stat": x["Stat"], "Pick": x["Pick"], "Line": x["Line"]} for x in scored_pool[:n_legs]]
+                summary = " | ".join([f"{x['Player']} {x['Pick'][0]} {x['Line']} {x['Stat']}" for x in cur])
+                new_slips.append({
+                    "Date": slate_date, "Slip #": f"Slip #1 ({fmt_tag})", "Stake": STAKE,
+                    "Picks Summary": summary, "Legs JSON": json.dumps(cur),
+                    "Record": "PENDING", "Payout": 0.0, "Net Profit": 0.0, "Status": "PENDING"
+                })
+
+            if new_slips:
+                slips_df = pd.concat([pd.DataFrame(new_slips), slips_df], ignore_index=True)
 
 slips_df.to_csv(SLIP_FILE, index=False)
 print(f"Saved slip_history.csv ({len(slips_df)} total $25 6-Man Flex slips tracked)!")
