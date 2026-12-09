@@ -272,7 +272,13 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
     if not dvp_aligned:
         cat_mult *= 0.40
 
-    # Blend 25% Sharp Market No-Vig +EV Probability when sportsbook line matches PrizePicks
+    # Factor in Cross-Book Line Discrepancies & Sharp Market No-Vig +EV
+    if market_line is not None and market_line > 0:
+        line_adv = (market_line - line) if lean == "OVER" else (line - market_line)
+        if abs(line_adv) >= 0.5:
+            # +2.5% win prob per 0.5-pt book advantage (capped at +6%), -3.0% penalty if market moved against us
+            win_prob += max(-7.5, min(6.0, line_adv * (5.0 if line_adv > 0 else 6.0)))
+
     if sharp_over_prob is not None and sharp_over_prob != 50.0:
         market_side_prob = sharp_over_prob if lean == "OVER" else (100.0 - sharp_over_prob)
         if market_side_prob > 50.0:

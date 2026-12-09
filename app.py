@@ -232,7 +232,8 @@ with tab_nba:
                     dvp_bonus = -3.0
 
                 hist_bonus = (cat_wr - 54.2) * 1.25
-                slip_score = (r["_sort"] * cat_mult) + hist_bonus + dvp_bonus
+                book_bonus = 2.5 if "Book Edge" in str(r.get("Market Edge", "")) else 0.0
+                slip_score = (r["_sort"] * cat_mult) + hist_bonus + dvp_bonus + book_bonus
                 r_copy = dict(r)
                 r_copy["_slip_score"] = slip_score
                 r_copy["Cat Win%"] = f"{cat_wr:.1f}%"
