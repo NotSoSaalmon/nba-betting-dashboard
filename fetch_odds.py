@@ -2,137 +2,93 @@ import sys
 import requests
 import pandas as pd
 import tomllib
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-
-with open("/Users/rasheedwhiters/nba_project/.streamlit/secrets.toml", "rb") as f:
-    secrets = tomllib.load(f)
-API_KEY = secrets["ODDS_API_KEY"].strip()
-
-s = chr(47)
-domain = ".".join(["api", "the-odds-api", "com"])
-host = "https:" + s + s + domain
 
 local_tz = ZoneInfo("America/Chicago")
 offset_days = int(sys.argv.pop()) if len(sys.argv) > 1 else 0
 target_date = (datetime.now(local_tz) + timedelta(days=offset_days)).strftime("%Y-%m-%d")
 
-# 1. Fetch Game Lines (Spreads & Totals)
-game_odds_url = s.join([host, "v4", "sports", "basketball_nba", "odds"])
-g_resp = requests.get(game_odds_url, params={
-    "apiKey": API_KEY, "regions": "us", "markets": "spreads,totals", "bookmakers": "draftkings,fanduel"
-}, timeout=15)
-
-game_env = {}
-if g_resp.status_code == 200:
-    for game in g_resp.json():
-        eid = game["id"]
-        spread_val, total_val = 0.0, 226.0
-        for book in game.get("bookmakers", []):
-            for m in book.get("markets", []):
-                if m["key"] == "totals" and m["outcomes"]:
-                    total_val = next(iter(m["outcomes"]))["point"]
-                elif m["key"] == "spreads" and m["outcomes"]:
-                    for o in m["outcomes"]:
-                        if o["name"] == game["home_team"]:
-                            spread_val = abs(o["point"])
-            break
-        game_env[eid] = {"GAME_TOTAL": total_val, "SPREAD": spread_val}
-
-# 2. Fetch Events for Target Date
-events_url = s.join([host, "v4", "sports", "basketball_nba", "events"])
-resp = requests.get(events_url, params={"apiKey": API_KEY}, timeout=15)
-if resp.status_code != 200:
-    print(f"API Error {resp.status_code}: {resp.text}")
-    exit()
-
-todays_events = []
-for ev in resp.json():
-    tip_utc = datetime.fromisoformat(ev["commence_time"].replace("Z", "+00:00"))
-    if tip_utc.astimezone(local_tz).strftime("%Y-%m-%d") == target_date:
-        todays_events.append(ev)
-
-print(f"Found {len(todays_events)} NBA games scheduled for {target_date}.")
-
-rows = []
-market_map = {
-    "player_points": "PTS",
-    "player_rebounds": "REB",
-    "player_assists": "AST",
-    "player_points_rebounds_assists": "PRA",
-    "player_rebounds_assists": "RA"
+stat_map = {
+    "Points": "PTS",
+    "Rebounds": "REB",
+    "Assists": "AST",
+    "Pts+Rebs+Asts": "PRA",
+    "Rebs+Asts": "RA"
 }
 
-for event in todays_events:
-    event_id = event["id"]
-    home_team = event["home_team"]
-    away_team = event["away_team"]
-    env = game_env.get(event_id, {"GAME_TOTAL": 226.0, "SPREAD": 0.0})
+nba_teams = {
+    "ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets",
+    "CHA": "Charlotte Hornets", "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers",
+    "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets", "DET": "Detroit Pistons",
+    "GSW": "Golden State Warriors", "HOU": "Houston Rockets", "IND": "Indiana Pacers",
+    "LAC": "Los Angeles Clippers", "LAL": "Los Angeles Lakers", "MEM": "Memphis Grizzlies",
+    "MIA": "Miami Heat", "MIL": "Milwaukee Bucks", "MIN": "Minnesota Timberwolves",
+    "NOP": "New Orleans Pelicans", "NYK": "New York Knicks", "OKC": "Oklahoma City Thunder",
+    "ORL": "Orlando Magic", "PHI": "Philadelphia 76ers", "PHX": "Phoenix Suns",
+    "POR": "Portland Trail Blazers", "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs",
+    "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards"
+}
 
-    props_url = s.join([host, "v4", "sports", "basketball_nba", "events", event_id, "odds"])
-    p_resp = requests.get(props_url, params={
-        "apiKey": API_KEY,
-        "regions": "us_dfs,us",
-        "markets": "player_points,player_rebounds,player_assists,player_points_rebounds_assists,player_rebounds_assists",
-        "bookmakers": "prizepicks,draftkings,fanduel",
-        "oddsFormat": "american"
-    }, timeout=15)
+rows = []
+try:
+    pp_url = "https://prizepicks.com"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "application/json"
+    }
+    resp = requests.get(pp_url, params={"league_id": 7, "per_page": 500, "single_stat": "true"}, headers=headers, timeout=15)
+    if resp.status_code == 200:
+        payload = resp.json()
+        included = {item["id"]: item for item in payload.get("included", [])}
 
-    if p_resp.status_code != 200:
-        p_resp = requests.get(props_url, params={
-            "apiKey": API_KEY,
-            "regions": "us_dfs,us",
-            "markets": "player_points,player_rebounds,player_assists,player_points_rebounds_assists",
-            "bookmakers": "prizepicks,draftkings,fanduel",
-            "oddsFormat": "american"
-        }, timeout=15)
-        if p_resp.status_code != 200:
-            continue
-
-    data = p_resp.json()
-    for book in data.get("bookmakers", []):
-        book_key = book["key"]
-        book_name = book["title"]
-        priority = 0 if book_key == "prizepicks" else 1
-
-        for market in book.get("markets", []):
-            stat_code = market_map.get(market["key"])
+        for proj in payload.get("data", []):
+            attrs = proj.get("attributes", {})
+            # Strictly keep standard lines (excludes Goblins and Demons!)
+            if attrs.get("odds_type", "standard") != "standard":
+                continue
+            stat_code = stat_map.get(attrs.get("stat_type", ""))
             if not stat_code:
                 continue
 
-            # Group outcomes by (player, point) to verify BOTH Over and Under exist (filters out PrizePicks Goblins & Demons!)
-            pair_check = {}
-            for outcome in market.get("outcomes", []):
-                key = (outcome["description"], outcome["point"])
-                pair_check.setdefault(key, set()).add(outcome["name"])
+            start_str = attrs.get("start_time", "")
+            if start_str:
+                game_dt = datetime.fromisoformat(start_str).astimezone(local_tz).strftime("%Y-%m-%d")
+                if game_dt != target_date:
+                    continue
 
-            for (p_name, pt), sides in pair_check.items():
-                if "Over" in sides and "Under" in sides:
-                    rows.append({
-                        "FETCH_DATE": target_date,
-                        "PLAYER_NAME": p_name,
-                        "STAT": stat_code,
-                        "LINE": pt,
-                        "BOOK": book_name,
-                        "_priority": priority,
-                        "HOME_TEAM": home_team,
-                        "AWAY_TEAM": away_team,
-                        "GAME_TOTAL": env["GAME_TOTAL"],
-                        "SPREAD": env["SPREAD"]
-                    })
+            p_id = proj.get("relationships", {}).get("new_player", {}).get("data", {}).get("id")
+            p_info = included.get(p_id, {}).get("attributes", {})
+            p_name = p_info.get("display_name") or p_info.get("name")
+            team_abbr = p_info.get("team", "")
+            opp_abbr = attrs.get("description", "").replace("@ ", "").replace("vs ", "").strip()
+
+            home_team = nba_teams.get(team_abbr, team_abbr)
+            away_team = nba_teams.get(opp_abbr, opp_abbr)
+            if "@" in attrs.get("description", ""):
+                home_team, away_team = away_team, home_team
+
+            if p_name:
+                rows.append({
+                    "FETCH_DATE": target_date,
+                    "PLAYER_NAME": p_name,
+                    "STAT": stat_code,
+                    "LINE": float(attrs["line_score"]),
+                    "BOOK": "PrizePicks",
+                    "MARKET_LINE": float(attrs["line_score"]),
+                    "SHARP_OVER_PROB": 50.0,
+                    "HOME_TEAM": home_team,
+                    "AWAY_TEAM": away_team,
+                    "GAME_TOTAL": 226.0,
+                    "SPREAD": 0.0
+                })
+except Exception as e:
+    print("Direct PrizePicks feed note:", e)
 
 odds_df = pd.DataFrame(rows)
 if not odds_df.empty:
-    sb_lines = odds_df[odds_df["_priority"] == 1].groupby(["PLAYER_NAME", "STAT"])["LINE"].median().reset_index().rename(columns={"LINE": "MARKET_LINE"})
-    odds_df = odds_df.sort_values(by="_priority").drop_duplicates(subset=["PLAYER_NAME", "STAT"]).drop(columns=["_priority"])
-    odds_df = pd.merge(odds_df, sb_lines, on=["PLAYER_NAME", "STAT"], how="left")
-    odds_df["MARKET_LINE"] = odds_df["MARKET_LINE"].fillna(odds_df["LINE"])
-
-    # Secondary Goblin/Demon guard: drop any PrizePicks line that differs from DraftKings/FanDuel median by > 1.5
-    odds_df = odds_df[(odds_df["LINE"] - odds_df["MARKET_LINE"]).abs() <= 1.5]
-
+    odds_df = odds_df.drop_duplicates(subset=["PLAYER_NAME", "STAT"])
     odds_df.to_csv("/Users/rasheedwhiters/nba_project/live_odds.csv", index=False)
-    pp_count = (odds_df["BOOK"] == "PrizePicks").sum()
-    print(f"Saved {len(odds_df)} standard lines ({pp_count} from PrizePicks, Goblins/Demons removed) for {target_date}!")
+    print(f"✅ 0 API Credits Used! Saved {len(odds_df)} standard PrizePicks lines (Goblins/Demons excluded) for {target_date}!")
 else:
-    print(f"0 standard props returned for {target_date} — kept existing live_odds.csv.")
+    print(f"No standard PrizePicks lines posted yet for {target_date} (0 API credits used).")
