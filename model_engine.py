@@ -212,7 +212,8 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
     if "PF" in valid_df.columns and valid_df["MIN"].sum() > 0:
         pf_per_36 = (valid_df["PF"].sum() / valid_df["MIN"].sum()) * 36.0
         opp_fta_avg = teams_df["OPP_FTA"].mean() if "OPP_FTA" in teams_df.columns else 22.0
-        opp_fta_val = opp_stats["OPP_FTA"] if ("OPP_FTA" in opp_stats.index) else opp_fta_avg
+        opp_sub = teams_df[teams_df["TEAM_NAME"] == opponent]
+        opp_fta_val = next(iter(opp_sub["OPP_FTA"])) if (not opp_sub.empty and "OPP_FTA" in opp_sub.columns) else opp_fta_avg
         if pf_per_36 >= 3.2 and opp_fta_val >= opp_fta_avg * 1.03:
             proj_min *= 0.955
             edge_tags.append("⚠️ Foul Risk")
