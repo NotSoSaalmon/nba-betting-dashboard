@@ -468,7 +468,7 @@ with tab_nfl:
                 p_df, stat, opp_full, line, nfl_dvp, game_total=row.get("GAME_TOTAL", 44.5)
             )
             nfl_rows.append({
-                "Player": p_name, "Team": next(iter(p_df["TEAM_ABBREVIATION"])), "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
+                "Player": p_name, "Team": next(iter(p_df["recent_team"])), "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
                 "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
                 "Volume": vol_note, "DvP": dvp_label, "Opponent": opp_full,
                 "L6 Hit Rate": hit_str, "Book": row["BOOK"]
