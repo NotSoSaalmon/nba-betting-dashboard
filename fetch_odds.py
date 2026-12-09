@@ -1,6 +1,7 @@
 import os
 import sys
 import requests
+import cloudscraper
 import pandas as pd
 import tomllib
 from datetime import datetime, timedelta
@@ -128,7 +129,8 @@ nba_teams = {
 rows = []
 try:
     headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "Accept": "application/json"}
-    resp = requests.get("https://prizepicks.com", params={"league_id": 7, "per_page": 500, "single_stat": "true"}, headers=headers, timeout=15)
+    scraper = cloudscraper.create_scraper(browser={"browser": "chrome", "platform": "darwin", "mobile": False})
+    resp = scraper.get("https://prizepicks.com", params={"league_id": 7, "per_page": 500, "single_stat": "true"}, timeout=15)
     if resp.status_code == 200:
         payload = resp.json()
         included = {item["id"]: item for item in payload.get("included", [])}

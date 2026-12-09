@@ -109,7 +109,7 @@ with tab_nba:
         st.caption(f"⚡ **Live PrizePicks Feed Synced:** {sync_ts} ({len(odds_df)} active standard lines • stale/matched lines auto-removed)")
 
     # --- ✏️ ZERO-CREDIT LIVE LINE BUMP OVERRIDE ---
-    if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) != today_cst:
+    if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) < today_cst:
         odds_df = pd.DataFrame()
 
     if not odds_df.empty:
