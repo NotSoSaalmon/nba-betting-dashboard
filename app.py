@@ -76,7 +76,7 @@ with tab_nba:
     all_names = sorted(all_players_df["PLAYER_NAME"].unique())
     default_out = [p for p in inj_df["PLAYER_NAME"].tolist() if p in all_names]
 
-    st.caption("🟢 **Auto-Live Mode Active:** Automatically checks PrizePicks every 3 minutes on page load (0 API credits) & removes bumped/matched lines")
+    st.caption("🟢 **The Odds API Cross-Book Mode Active:** Syncs PrizePicks + DraftKings/FanDuel daily at **5:00 AM** & **5:30 PM CST**")
 
     with st.expander("🚨 Breaking Injury News (Tap to Add Late Scratches & Recalculate Usage)", expanded=False):
         selected_out = st.multiselect("Players Ruled OUT Tonight:", options=all_names, default=default_out)
@@ -93,9 +93,7 @@ with tab_nba:
 
     odds_df = pd.read_csv("live_odds.csv") if os.path.exists("live_odds.csv") else pd.DataFrame()
     today_cst = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
-    live_pp_df, sync_ts = auto_fetch_live_prizepicks(today_cst)
-    if not live_pp_df.empty:
-        if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) == today_cst:
+    if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) == today_cst:
             # Preserve morning DraftKings/FanDuel MARKET_LINE & SHARP_OVER_PROB, but overwrite LINE with current live PrizePicks LINE
             sb_cols = odds_df[["PLAYER_NAME", "STAT", "MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]].drop_duplicates(subset=["PLAYER_NAME", "STAT"])
             merged_live = pd.merge(live_pp_df.drop(columns=["MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]), sb_cols, on=["PLAYER_NAME", "STAT"], how="left")
