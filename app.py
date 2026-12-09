@@ -86,7 +86,7 @@ with tab_nba:
                 p_df, all_players_df, p_name, stat, opponent, line, teams_df, shot_df, track_df, dvp_table,
                 out_players_set=out_players_set, is_home=is_home,
                 game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0),
-                market_line=row.get("MARKET_LINE", None)
+                market_line=row.get("MARKET_LINE", None), sharp_over_prob=row.get("SHARP_OVER_PROB", 50.0)
             )
             # Keep all plays in candidate pool; DvP alignment acts as a strong bonus & tie-breaker
             pass
@@ -215,7 +215,13 @@ with tab_nba:
                 for idx, slip_picks in enumerate(slips):
                     with cols[idx]:
                         avg_prob = sum(x["_sort"] for x in slip_picks) / 6.0
-                        st.subheader(f"🎟️ Slip #{idx + 1} (Avg: {avg_prob:.1f}%)")
+                        # Compute exact Expected Value (+EV $) for $25 6-Man Flex based on average leg probability
+                        p_leg = avg_prob / 100.0
+                        from math import comb
+                        ev_return = 25.0 * (comb(6,6)*(p_leg**6)*25.0 + comb(6,5)*(p_leg**5)*(1-p_leg)*2.0 + comb(6,4)*(p_leg**4)*((1-p_leg)**2)*0.4)
+                        ev_profit = ev_return - 25.0
+                        ev_roi = (ev_profit / 25.0) * 100.0
+                        st.subheader(f"🎟️ Slip #{idx + 1} • +EV: ${ev_profit:+.2f} ({ev_roi:+.1f}% ROI)")
                         slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]]
                         st.dataframe(slip_df, use_container_width=True, hide_index=True)
         else:

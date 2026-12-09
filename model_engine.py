@@ -87,7 +87,7 @@ def get_usage_boost(all_players_df, p_df, player_name, team_abbr, stat, out_play
     last_name = star_out.split(" ")[-1]
     return boost_factor, f"⚡ +{pct_bump:.0f}% ({last_name} OUT)"
 
-def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line, teams_df, shot_df, track_df, dvp_table, out_players_set=None, is_home=True, game_total=226.0, spread=0.0, market_line=None):
+def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line, teams_df, shot_df, track_df, dvp_table, out_players_set=None, is_home=True, game_total=226.0, spread=0.0, market_line=None, sharp_over_prob=50.0):
     if out_players_set is None:
         out_players_set = set()
 
@@ -271,6 +271,12 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
     dvp_aligned = ("Soft" in dvp_label) if lean == "OVER" else ("Tough" in dvp_label)
     if not dvp_aligned:
         cat_mult *= 0.40
+
+    # Blend 25% Sharp Market No-Vig +EV Probability when sportsbook line matches PrizePicks
+    if sharp_over_prob is not None and sharp_over_prob != 50.0:
+        market_side_prob = sharp_over_prob if lean == "OVER" else (100.0 - sharp_over_prob)
+        if market_side_prob > 50.0:
+            win_prob = (win_prob * 0.75) + (market_side_prob * 0.25)
 
     win_prob = 50.0 + ((win_prob - 50.0) * cat_mult)
     is_promo = ((stat == "PTS" and line >= 12.5 and line <= valid_df.head(10)["PTS"].mean() * 0.80 and (valid_df.head(10)["PTS"].mean() - line) >= 3.5))
