@@ -97,7 +97,7 @@ with tab_nba:
             hits = (valid_10[stat] > line).sum() if lean == "OVER" else (valid_10[stat] < line).sum()
 
             edge_rows.append({
-                "Player": p_name, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
+                "Player": p_name, "Team": player_team_abbr, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
                 "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
                 "Usage": usage_note if usage_note else "Normal",
                 "Matchup / Tracking": fit_label, "DvP": dvp_label,
@@ -184,12 +184,17 @@ with tab_nba:
             for _ in range(target_slips):
                 current_slip = []
                 players_in_this_slip = set()
+                teams_over_in_slip = set()
                 for rank_idx, cand in enumerate(scored_pool):
                     if len(current_slip) == 6:
                         break
                     p_name = cand["Player"]
+                    t_code = cand.get("Team", "")
                     prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
                     if p_name in players_in_this_slip:
+                        continue
+                    # Block stacking two teammates on the OVER inside the same slip
+                    if cand["Pick"] == "OVER" and t_code and t_code in teams_over_in_slip:
                         continue
                     max_u = 2 if (target_slips >= 2 and rank_idx < 2) else 1
                     if prop_uses.get(prop_id, 0) >= max_u:
@@ -198,6 +203,8 @@ with tab_nba:
                         continue
                     current_slip.append(cand)
                     players_in_this_slip.add(p_name)
+                    if cand["Pick"] == "OVER" and t_code:
+                        teams_over_in_slip.add(t_code)
                     prop_uses[prop_id] = prop_uses.get(prop_id, 0) + 1
                     player_uses[p_name] = player_uses.get(p_name, 0) + 1
                 if len(current_slip) == 6:
@@ -304,7 +311,7 @@ with tab_nfl:
                 p_df, stat, opp_full, line, nfl_dvp, game_total=row.get("GAME_TOTAL", 44.5)
             )
             nfl_rows.append({
-                "Player": p_name, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
+                "Player": p_name, "Team": player_team_abbr, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
                 "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
                 "Volume": vol_note, "DvP": dvp_label, "Opponent": opp_full,
                 "L6 Hit Rate": hit_str, "Book": row["BOOK"]

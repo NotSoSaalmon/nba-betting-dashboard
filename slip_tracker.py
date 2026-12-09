@@ -107,7 +107,7 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     market_line=row.get("MARKET_LINE", None)
                 )
                 raw_candidates.append({
-                    "Player": p_name, "Stat": stat, "Pick": lean, "Line": line,
+                    "Player": p_name, "Team": t_abbr, "Stat": stat, "Pick": lean, "Line": line,
                     "WinProb": win_prob, "DvP": dvp_label, "Usage": usage_note, "HitPct": ((p_df[p_df['MIN'] >= 15].head(10)[stat] > line).mean() if lean == 'OVER' else (p_df[p_df['MIN'] >= 15].head(10)[stat] < line).mean())
                 })
 
@@ -130,7 +130,7 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     hist_bonus = (cat_wr - 54.2) * 1.25
                     slip_score = (rc["WinProb"] * cat_mult) + hist_bonus + dvp_bonus
                     pool.append({
-                        "Player": rc["Player"], "Stat": rc["Stat"], "Pick": rc["Pick"], "Line": rc["Line"], "_score": slip_score
+                        "Player": rc["Player"], "Team": rc.get("Team", ""), "Stat": rc["Stat"], "Pick": rc["Pick"], "Line": rc["Line"], "_score": slip_score
                     })
                 pool.sort(key=lambda x: x["_score"], reverse=True)
                 return pool
@@ -155,13 +155,16 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                 prop_uses = {}
                 player_uses = {}
                 for s_num in range(1, target_slips + 1):
-                    cur, p_set = [], set()
+                    cur, p_set, teams_over = [], set(), set()
                     for rank_idx, cand in enumerate(scored_pool):
                         if len(cur) == 6:
                             break
                         p_name = cand["Player"]
+                        t_code = cand.get("Team", "")
                         pid = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
                         if p_name in p_set:
+                            continue
+                        if cand["Pick"] == "OVER" and t_code and t_code in teams_over:
                             continue
                         max_u = 2 if (target_slips >= 2 and rank_idx < 2) else 1
                         if prop_uses.get(pid, 0) >= max_u:
@@ -170,6 +173,8 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                             continue
                         cur.append({"Player": p_name, "Stat": cand["Stat"], "Pick": cand["Pick"], "Line": cand["Line"]})
                         p_set.add(p_name)
+                        if cand["Pick"] == "OVER" and t_code:
+                            teams_over.add(t_code)
                         prop_uses[pid] = prop_uses.get(pid, 0) + 1
                         player_uses[p_name] = player_uses.get(p_name, 0) + 1
                     if len(cur) == 6:
