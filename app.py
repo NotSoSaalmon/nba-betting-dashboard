@@ -331,6 +331,14 @@ with tab_nba:
                 st.dataframe(pd.DataFrame(sub_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]], use_container_width=True, hide_index=True)
             else:
                 st.info(f"🛑 Only {len(scored_pool)} plays met the 60%+ long-run profit standard today — sitting out ($0 risked) to protect bankroll.")
+    elif os.path.exists("slate_games.csv"):
+        slate_df = pd.read_csv("slate_games.csv")
+        if not slate_df.empty:
+            s_date = next(iter(slate_df["SLATE_DATE"]))
+            st.info(f"📅 **Upcoming Slate ({s_date}):** Waiting for PrizePicks to open player props — showing scheduled games & L10 model baselines below:")
+            st.dataframe(slate_df, use_container_width=True, hide_index=True)
+        else:
+            st.info("No NBA games scheduled for this date.")
     else:
         st.info("No NBA games scheduled for this date.")
 
