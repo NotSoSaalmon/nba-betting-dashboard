@@ -90,9 +90,10 @@ def fetch_player_map_stats(team_ids):
                 continue
             seen_players.add(pid)
             r_stats = requests.get(f"{BASE_URL}/players/{pid}/stats", headers=HEADERS, timeout=15)
-            sdata = r_stats.json() if r_stats.status_code == 200 else {}
-            overall_kpr = float((sdata.get("stats") or {}).get("kills_per_round") or 0.68)
-            overall_hs = float((sdata.get("stats") or {}).get("headshots_percentage") or 48.0)
+            sdata = r_stats.json() if (r_stats.status_code == 200 and isinstance(r_stats.json(), dict)) else {}
+            st_dict = sdata.get("stats") if isinstance(sdata.get("stats"), dict) else {}
+            overall_kpr = float(st_dict.get("kills_per_round") or 0.68)
+            overall_hs = float(st_dict.get("headshots_percentage") or 48.0)
 
             map_stats = sdata.get("maps", [])
             if map_stats:
