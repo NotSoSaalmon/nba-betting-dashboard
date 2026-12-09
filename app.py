@@ -18,6 +18,8 @@ with tab_nba:
     with st.expander("🚨 Breaking Injury News (Tap to Add Late Scratches & Recalculate Usage)", expanded=False):
         selected_out = st.multiselect("Players Ruled OUT Tonight:", options=all_names, default=default_out)
     out_players_set = set(selected_out)
+    gtd_df = pd.read_csv("injuries_gtd.csv") if os.path.exists("injuries_gtd.csv") else pd.DataFrame(columns=["PLAYER_NAME", "STATUS"])
+    gtd_map = dict(zip(gtd_df["PLAYER_NAME"], gtd_df["STATUS"]))
 
     st.header("🔥 NBA Top 15 Picks (3 PTS • 3 REB • 3 AST • 3 PRA • 3 RA)")
     stat_filter = st.radio(
@@ -99,7 +101,7 @@ with tab_nba:
             edge_rows.append({
                 "Player": p_name, "Team": player_team_abbr, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
                 "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
-                "Usage": usage_note if usage_note else "Normal",
+                "Usage": (f"⚠️ GTD ({gtd_map[p_name]})" if p_name in gtd_map else (usage_note if usage_note else "Normal")),
                 "Matchup / Tracking": fit_label, "DvP": dvp_label,
                 "Opponent": opponent, "Rest": "B2B ⚠️" if is_b2b else "Rested",
                 "Hit Rate": f"{hits}/{len(valid_10)}", "Book": row["BOOK"]
@@ -222,7 +224,7 @@ with tab_nba:
                         ev_profit = ev_return - 25.0
                         ev_roi = (ev_profit / 25.0) * 100.0
                         st.subheader(f"🎟️ Slip #{idx + 1} • +EV: ${ev_profit:+.2f} ({ev_roi:+.1f}% ROI)")
-                        slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]]
+                        slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Usage"]]
                         st.dataframe(slip_df, use_container_width=True, hide_index=True)
         else:
             if len(scored_pool) >= 2:
