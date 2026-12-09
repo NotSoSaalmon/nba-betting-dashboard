@@ -24,6 +24,6 @@ try:
 except Exception as e:
     print("Injury fetch warning:", e)
 
-pd.DataFrame(out_players).drop_duplicates(subset=["PLAYER_NAME"]).to_csv("/Users/rasheedwhiters/nba_project/injuries_out.csv", index=False)
-pd.DataFrame(gtd_players).drop_duplicates(subset=["PLAYER_NAME"]).to_csv("/Users/rasheedwhiters/nba_project/injuries_gtd.csv", index=False)
+pd.DataFrame(out_players, columns=["PLAYER_NAME", "STATUS"]).drop_duplicates(subset=["PLAYER_NAME"]).to_csv("/Users/rasheedwhiters/nba_project/injuries_out.csv", index=False)
+pd.DataFrame(gtd_players, columns=["PLAYER_NAME", "STATUS"]).drop_duplicates(subset=["PLAYER_NAME"]).to_csv("/Users/rasheedwhiters/nba_project/injuries_gtd.csv", index=False)
 print(f"Saved {len(out_players)} OUT players and {len(gtd_players)} GTD/Questionable players!")
