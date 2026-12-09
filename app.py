@@ -495,8 +495,12 @@ with tab_cs2:
     cs2_tmaps = pd.read_csv("cs2_team_maps.csv") if (os.path.exists("cs2_team_maps.csv") and os.path.getsize("cs2_team_maps.csv") > 5) else pd.DataFrame()
     cs2_pmaps = pd.read_csv("cs2_player_maps.csv") if (os.path.exists("cs2_player_maps.csv") and os.path.getsize("cs2_player_maps.csv") > 5) else pd.DataFrame()
 
+    if not cs2_matches.empty and not cs2_pmaps.empty:
+        valid_tids = set(cs2_pmaps["TEAM_ID"].unique())
+        cs2_matches = cs2_matches[cs2_matches["TEAM_1_ID"].isin(valid_tids) | cs2_matches["TEAM_2_ID"].isin(valid_tids)].reset_index(drop=True)
+
     if cs2_matches.empty or cs2_pmaps.empty:
-        st.info("No upcoming CS2 matches loaded yet. Run `fetch_cs2_data.py` in Terminal (with PANDASCORE_KEY set) to pull live CS2 slates.")
+        st.info("No upcoming CS2 matches with active roster data loaded yet. Run `fetch_cs2_data.py` in Terminal to refresh.")
     else:
         # Match selector & Live Pre-Match Veto Lock-In
         match_labels = [f"{r['TEAM_1']} vs {r['TEAM_2']} ({r['TOURNAMENT']})" for _, r in cs2_matches.iterrows()]
