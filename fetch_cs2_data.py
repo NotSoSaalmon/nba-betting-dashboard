@@ -49,7 +49,7 @@ def fetch_team_map_veto_stats(team_ids):
         return pd.DataFrame()
     veto_rows = []
     for tid in set(team_ids):
-        resp = requests.get(f"{BASE_URL}/teams/{tid}/matches", headers=HEADERS, params={"filter[status]": "finished", "per_page": 20}, timeout=15)
+        resp = requests.get(f"{BASE_URL}/matches/past", headers=HEADERS, params={"filter[opponent_id]": tid, "per_page": 20}, timeout=15)
         if resp.status_code != 200:
             continue
         map_counts = {mp: {"played": 0, "wins": 0} for mp in ACTIVE_MAPS}
@@ -70,7 +70,7 @@ def fetch_team_map_veto_stats(team_ids):
                 "TEAM_ID": tid, "MAP": mp, "SERIES_SAMPLE": series_count,
                 "MAPS_PLAYED": st["played"], "PLAY_RATE_PCT": play_rate, "MAP_WIN_PCT": win_rate
             })
-    vdf = pd.DataFrame(veto_rows)
+    vdf = pd.DataFrame(veto_rows, columns=["TEAM_ID", "MAP", "SERIES_SAMPLE", "MAPS_PLAYED", "PLAY_RATE_PCT", "MAP_WIN_PCT"])
     vdf.to_csv("/Users/rasheedwhiters/nba_project/cs2_team_maps.csv", index=False)
     print(f"✅ Saved map veto profiles for {len(set(team_ids))} CS2 teams!")
     return vdf
@@ -119,7 +119,7 @@ def fetch_player_map_stats(team_ids):
                         "MAP_RATING_MULT": 1.0
                     })
 
-    pdf = pd.DataFrame(p_rows)
+    pdf = pd.DataFrame(p_rows, columns=["PLAYER_ID", "PLAYER_NAME", "TEAM_ID", "MAP", "MAPS_PLAYED", "MAP_KPR", "MAP_HS_PCT", "OVERALL_KPR", "OVERALL_HS_PCT", "MAP_RATING_MULT"])
     pdf.to_csv("/Users/rasheedwhiters/nba_project/cs2_player_maps.csv", index=False)
     print(f"✅ Saved map-by-map KPR & Headshot profiles for {len(seen_players)} CS2 players!")
     return pdf

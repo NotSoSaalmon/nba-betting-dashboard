@@ -491,9 +491,9 @@ with tab_cs2:
     st.header("🎮 CS2 Player Props & BO3 Map Veto Engine")
     st.caption("Predicts BO3 Map Vetoes from team pick/ban logs & weights player KPR and Headshot % across likely maps")
 
-    cs2_matches = pd.read_csv("cs2_matches.csv") if os.path.exists("cs2_matches.csv") else pd.DataFrame()
-    cs2_tmaps = pd.read_csv("cs2_team_maps.csv") if os.path.exists("cs2_team_maps.csv") else pd.DataFrame()
-    cs2_pmaps = pd.read_csv("cs2_player_maps.csv") if os.path.exists("cs2_player_maps.csv") else pd.DataFrame()
+    cs2_matches = pd.read_csv("cs2_matches.csv") if (os.path.exists("cs2_matches.csv") and os.path.getsize("cs2_matches.csv") > 5) else pd.DataFrame()
+    cs2_tmaps = pd.read_csv("cs2_team_maps.csv") if (os.path.exists("cs2_team_maps.csv") and os.path.getsize("cs2_team_maps.csv") > 5) else pd.DataFrame()
+    cs2_pmaps = pd.read_csv("cs2_player_maps.csv") if (os.path.exists("cs2_player_maps.csv") and os.path.getsize("cs2_player_maps.csv") > 5) else pd.DataFrame()
 
     if cs2_matches.empty or cs2_pmaps.empty:
         st.info("No upcoming CS2 matches loaded yet. Run `fetch_cs2_data.py` in Terminal (with PANDASCORE_KEY set) to pull live CS2 slates.")
