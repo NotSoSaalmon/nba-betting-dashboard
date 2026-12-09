@@ -9,9 +9,9 @@ import requests
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-def live_refresh_prizepicks():
+@st.cache_data(ttl=180, show_spinner=False)
+def auto_fetch_live_prizepicks(target_date):
     local_tz = ZoneInfo("America/Chicago")
-    target_date = datetime.now(local_tz).strftime("%Y-%m-%d")
     stat_map = {"Points": "PTS", "Rebounds": "REB", "Assists": "AST", "Pts+Rebs+Asts": "PRA", "Rebs+Asts": "RA"}
     nba_teams = {
         "ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets",
@@ -61,12 +61,10 @@ def live_refresh_prizepicks():
                     "HOME_TEAM": h_team, "AWAY_TEAM": a_team, "GAME_TOTAL": 226.0, "SPREAD": 0.0
                 })
         if rows:
-            df_new = pd.DataFrame(rows).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
-            df_new.to_csv("live_odds.csv", index=False)
-            return True, f"Updated {len(df_new)} live standard PrizePicks lines (0 API credits)!"
-        return False, "No standard PrizePicks lines posted for today yet."
-    except Exception as e:
-        return False, f"Refresh note: {e}"
+            return pd.DataFrame(rows).drop_duplicates(subset=["PLAYER_NAME", "STAT"]), datetime.now(local_tz).strftime("%I:%M %p CST")
+        return pd.DataFrame(), ""
+    except Exception:
+        return pd.DataFrame(), ""
 
 st.set_page_config(page_title="Pro Betting Dashboard", layout="wide")
 st.title("🏆 NBA & NFL Pro Betting Dashboard")
@@ -78,15 +76,7 @@ with tab_nba:
     all_names = sorted(all_players_df["PLAYER_NAME"].unique())
     default_out = [p for p in inj_df["PLAYER_NAME"].tolist() if p in all_names]
 
-    c_ref, c_info = st.columns([1, 3])
-    if c_ref.button("🔄 Live Refresh +EV Board (0 Credits)"):
-        ok, msg = live_refresh_prizepicks()
-        if ok:
-            st.success(msg)
-            st.rerun()
-        else:
-            st.warning(msg)
-    c_info.caption("Auto-updates daily at **5:00 AM** & **5:30 PM CST** • Tap button anytime for instant live PrizePicks line updates")
+    st.caption("🟢 **Auto-Live Mode Active:** Automatically checks PrizePicks every 3 minutes on page load (0 API credits) & removes bumped/matched lines")
 
     with st.expander("🚨 Breaking Injury News (Tap to Add Late Scratches & Recalculate Usage)", expanded=False):
         selected_out = st.multiselect("Players Ruled OUT Tonight:", options=all_names, default=default_out)
@@ -102,6 +92,21 @@ with tab_nba:
     )
 
     odds_df = pd.read_csv("live_odds.csv") if os.path.exists("live_odds.csv") else pd.DataFrame()
+    today_cst = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
+    live_pp_df, sync_ts = auto_fetch_live_prizepicks(today_cst)
+    if not live_pp_df.empty:
+        if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) == today_cst:
+            # Preserve morning DraftKings/FanDuel MARKET_LINE & SHARP_OVER_PROB, but overwrite LINE with current live PrizePicks LINE
+            sb_cols = odds_df[["PLAYER_NAME", "STAT", "MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]].drop_duplicates(subset=["PLAYER_NAME", "STAT"])
+            merged_live = pd.merge(live_pp_df.drop(columns=["MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]), sb_cols, on=["PLAYER_NAME", "STAT"], how="left")
+            merged_live["MARKET_LINE"] = merged_live["MARKET_LINE"].fillna(merged_live["LINE"])
+            merged_live["SHARP_OVER_PROB"] = merged_live["SHARP_OVER_PROB"].fillna(50.0)
+            merged_live["GAME_TOTAL"] = merged_live["GAME_TOTAL"].fillna(226.0)
+            merged_live["SPREAD"] = merged_live["SPREAD"].fillna(0.0)
+            odds_df = merged_live
+        else:
+            odds_df = live_pp_df
+        st.caption(f"⚡ **Live PrizePicks Feed Synced:** {sync_ts} ({len(odds_df)} active standard lines • stale/matched lines auto-removed)")
 
     # --- ✏️ ZERO-CREDIT LIVE LINE BUMP OVERRIDE ---
     if not odds_df.empty:
