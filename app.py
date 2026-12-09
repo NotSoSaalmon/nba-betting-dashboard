@@ -171,8 +171,17 @@ with tab_nba:
                 valid_10 = p_df.head(10)
             hits = (valid_10[stat] > line).sum() if lean == "OVER" else (valid_10[stat] < line).sum()
 
+            m_line = float(row.get("MARKET_LINE", line))
+            s_over = float(row.get("SHARP_OVER_PROB", 50.0))
+            s_side = s_over if lean == "OVER" else (100.0 - s_over)
+            line_diff = (m_line - line) if lean == "OVER" else (line - m_line)
+            if line_diff >= 0.5 or s_side >= 55.5:
+                mkt_badge = f"🔥 Book Edge ({m_line} | {s_side:.0f}%)"
+            else:
+                mkt_badge = "📊 Model Edge"
+
             edge_rows.append({
-                "Player": p_name, "Team": player_team_abbr, "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
+                "Player": p_name, "Team": player_team_abbr, "Stat": stat, "Market Edge": mkt_badge, "Pick": lean, "Line": line, "Proj": round(proj, 1),
                 "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
                 "Usage": (f"⚠️ GTD ({gtd_map[p_name]})" if p_name in gtd_map else (usage_note if usage_note else "Normal")),
                 "Matchup / Tracking": fit_label, "DvP": dvp_label,
@@ -345,6 +354,7 @@ with tab_nba:
                 "Proj": r["Proj"],
                 "Win Prob": f"{r['_sort']:.1f}%",
                 "+EV Edge": f"+{ev_edge:.1f}%",
+                "Market Edge": r.get("Market Edge", "📊 Model Edge"),
                 "Cat Win%": f"{c_wr:.1f}%",
                 "Status": r.get("Usage", "Normal"),
                 "DvP": r.get("DvP", ""),
