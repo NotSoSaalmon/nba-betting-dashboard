@@ -201,6 +201,33 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
         adj_pct -= 0.035
     latest_game_date = p_df["GAME_DATE"].max().date()
     is_b2b = ((datetime.now().date() - latest_game_date).days == 1)
+    # --- EDGE #2: Blowout & Garbage-Time Minutes Elasticity (Spread >= 11.5) ---
+    edge_tags = []
+    if abs(spread) >= 11.5 and proj_min >= 30.0:
+        blowout_cut = 0.91 if abs(spread) >= 14.5 else 0.94
+        proj_min *= blowout_cut
+        edge_tags.append(f"🚨 Blowout ({abs(spread):.1f})")
+
+    # --- EDGE #3: Foul-Trouble Risk (High PF/36 vs High-FTA Opponent) ---
+    if "PF" in valid_df.columns and valid_df["MIN"].sum() > 0:
+        pf_per_36 = (valid_df["PF"].sum() / valid_df["MIN"].sum()) * 36.0
+        opp_fta_avg = teams_df["OPP_FTA"].mean() if "OPP_FTA" in teams_df.columns else 22.0
+        opp_fta_val = opp_stats["OPP_FTA"] if ("OPP_FTA" in opp_stats.index) else opp_fta_avg
+        if pf_per_36 >= 3.2 and opp_fta_val >= opp_fta_avg * 1.03:
+            proj_min *= 0.955
+            edge_tags.append("⚠️ Foul Risk")
+
+    # --- EDGE #4: First-Game-Back Minutes Restriction (7+ Day Layoff) ---
+    p_dates = sorted(p_df["GAME_DATE"].dt.date.unique(), reverse=True)
+    days_off = (datetime.now().date() - p_dates[0]).days if p_dates else 0
+    recent_gap = (p_dates[0] - p_dates[1]).days if len(p_dates) >= 2 else 0
+    if days_off >= 7:
+        proj_min = min(proj_min * 0.78, 25.0)
+        edge_tags.append("🩹 1st Game Back")
+    elif recent_gap >= 7:
+        proj_min = min(proj_min * 0.85, 27.0)
+        edge_tags.append("🩹 2nd Game Back")
+
     if is_b2b:
         adj_pct -= 0.025
 
