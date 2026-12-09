@@ -24,11 +24,21 @@ def fetch_upcoming_cs2_matches():
         return pd.DataFrame()
 
     rows = []
+    embedded_players = []
     for m in resp.json():
         opps = m.get("opponents", [])
         if len(opps) < 2:
             continue
         t1, t2 = opps[0]["opponent"], opps[1]["opponent"]
+        for opp_obj in [t1, t2]:
+            for pl in opp_obj.get("players", []):
+                if pl.get("id") and pl.get("name"):
+                    for mp in ACTIVE_MAPS:
+                        embedded_players.append({
+                            "PLAYER_ID": pl["id"], "PLAYER_NAME": pl["name"], "TEAM_ID": opp_obj["id"],
+                            "MAP": mp, "MAPS_PLAYED": 5, "MAP_KPR": 0.68, "MAP_HS_PCT": 48.0,
+                            "OVERALL_KPR": 0.68, "OVERALL_HS_PCT": 48.0, "MAP_RATING_MULT": 1.0
+                        })
         rows.append({
             "MATCH_ID": m["id"],
             "START_TIME": m.get("begin_at", ""),
@@ -41,6 +51,8 @@ def fetch_upcoming_cs2_matches():
         })
     df = pd.DataFrame(rows)
     df.to_csv("/Users/rasheedwhiters/nba_project/cs2_matches.csv", index=False)
+    if embedded_players:
+        pd.DataFrame(embedded_players).drop_duplicates(subset=["PLAYER_ID", "MAP"]).to_csv("/Users/rasheedwhiters/nba_project/cs2_player_maps.csv", index=False)
     print(f"✅ Saved {len(df)} upcoming CS2 matches!")
     return df
 
@@ -120,6 +132,8 @@ def fetch_player_map_stats(team_ids):
                         "MAP_RATING_MULT": 1.0
                     })
 
+    if not p_rows:
+        return pd.DataFrame()
     pdf = pd.DataFrame(p_rows, columns=["PLAYER_ID", "PLAYER_NAME", "TEAM_ID", "MAP", "MAPS_PLAYED", "MAP_KPR", "MAP_HS_PCT", "OVERALL_KPR", "OVERALL_HS_PCT", "MAP_RATING_MULT"])
     pdf.to_csv("/Users/rasheedwhiters/nba_project/cs2_player_maps.csv", index=False)
     print(f"✅ Saved map-by-map KPR & Headshot profiles for {len(seen_players)} CS2 players!")
