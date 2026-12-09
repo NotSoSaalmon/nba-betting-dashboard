@@ -5,6 +5,69 @@ import pandas as pd
 from model_engine import load_all_data, calculate_projection, team_abbr_map
 from nfl_engine import load_nfl_data, calculate_nfl_projection, nfl_abbr_map
 
+import requests
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+def live_refresh_prizepicks():
+    local_tz = ZoneInfo("America/Chicago")
+    target_date = datetime.now(local_tz).strftime("%Y-%m-%d")
+    stat_map = {"Points": "PTS", "Rebounds": "REB", "Assists": "AST", "Pts+Rebs+Asts": "PRA", "Rebs+Asts": "RA"}
+    nba_teams = {
+        "ATL": "Atlanta Hawks", "BOS": "Boston Celtics", "BKN": "Brooklyn Nets",
+        "CHA": "Charlotte Hornets", "CHI": "Chicago Bulls", "CLE": "Cleveland Cavaliers",
+        "DAL": "Dallas Mavericks", "DEN": "Denver Nuggets", "DET": "Detroit Pistons",
+        "GSW": "Golden State Warriors", "HOU": "Houston Rockets", "IND": "Indiana Pacers",
+        "LAC": "Los Angeles Clippers", "LAL": "Los Angeles Lakers", "MEM": "Memphis Grizzlies",
+        "MIA": "Miami Heat", "MIL": "Milwaukee Bucks", "MIN": "Minnesota Timberwolves",
+        "NOP": "New Orleans Pelicans", "NYK": "New York Knicks", "OKC": "Oklahoma City Thunder",
+        "ORL": "Orlando Magic", "PHI": "Philadelphia 76ers", "PHX": "Phoenix Suns",
+        "POR": "Portland Trail Blazers", "SAC": "Sacramento Kings", "SAS": "San Antonio Spurs",
+        "TOR": "Toronto Raptors", "UTA": "Utah Jazz", "WAS": "Washington Wizards"
+    }
+    try:
+        headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)", "Accept": "application/json"}
+        resp = requests.get("https://prizepicks.com", params={"league_id": 7, "per_page": 500, "single_stat": "true"}, headers=headers, timeout=12)
+        if resp.status_code != 200:
+            return False, f"PrizePicks feed returned HTTP {resp.status_code}"
+        payload = resp.json()
+        included = {item["id"]: item for item in payload.get("included", [])}
+        rows = []
+        for proj in payload.get("data", []):
+            attrs = proj.get("attributes", {})
+            if attrs.get("odds_type", "standard") != "standard":
+                continue
+            stat_code = stat_map.get(attrs.get("stat_type", ""))
+            if not stat_code:
+                continue
+            start_str = attrs.get("start_time", "")
+            if start_str and datetime.fromisoformat(start_str).astimezone(local_tz).strftime("%Y-%m-%d") != target_date:
+                continue
+            p_id = proj.get("relationships", {}).get("new_player", {}).get("data", {}).get("id")
+            p_info = included.get(p_id, {}).get("attributes", {})
+            p_name = p_info.get("display_name") or p_info.get("name")
+            t_abbr = p_info.get("team", "")
+            desc = attrs.get("description", "")
+            opp_abbr = desc.replace("@ ", "").replace("vs ", "").strip()
+            h_team = nba_teams.get(t_abbr, t_abbr)
+            a_team = nba_teams.get(opp_abbr, opp_abbr)
+            if "@" in desc:
+                h_team, a_team = a_team, h_team
+            if p_name:
+                rows.append({
+                    "FETCH_DATE": target_date, "PLAYER_NAME": p_name, "STAT": stat_code,
+                    "LINE": float(attrs["line_score"]), "BOOK": "PrizePicks",
+                    "MARKET_LINE": float(attrs["line_score"]), "SHARP_OVER_PROB": 50.0,
+                    "HOME_TEAM": h_team, "AWAY_TEAM": a_team, "GAME_TOTAL": 226.0, "SPREAD": 0.0
+                })
+        if rows:
+            df_new = pd.DataFrame(rows).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
+            df_new.to_csv("live_odds.csv", index=False)
+            return True, f"Updated {len(df_new)} live standard PrizePicks lines (0 API credits)!"
+        return False, "No standard PrizePicks lines posted for today yet."
+    except Exception as e:
+        return False, f"Refresh note: {e}"
+
 st.set_page_config(page_title="Pro Betting Dashboard", layout="wide")
 st.title("🏆 NBA & NFL Pro Betting Dashboard")
 
@@ -14,6 +77,16 @@ with tab_nba:
     all_players_df, teams_df, shot_df, track_df, dvp_table, inj_df = load_all_data()
     all_names = sorted(all_players_df["PLAYER_NAME"].unique())
     default_out = [p for p in inj_df["PLAYER_NAME"].tolist() if p in all_names]
+
+    c_ref, c_info = st.columns([1, 3])
+    if c_ref.button("🔄 Live Refresh +EV Board (0 Credits)"):
+        ok, msg = live_refresh_prizepicks()
+        if ok:
+            st.success(msg)
+            st.rerun()
+        else:
+            st.warning(msg)
+    c_info.caption("Auto-updates daily at **5:00 AM** & **5:30 PM CST** • Tap button anytime for instant live PrizePicks line updates")
 
     with st.expander("🚨 Breaking Injury News (Tap to Add Late Scratches & Recalculate Usage)", expanded=False):
         selected_out = st.multiselect("Players Ruled OUT Tonight:", options=all_names, default=default_out)
@@ -242,6 +315,63 @@ with tab_nba:
                 st.info(f"🛑 Only {len(scored_pool)} plays met the 60%+ long-run profit standard today — sitting out ($0 risked) to protect bankroll.")
     else:
         st.info("No NBA games scheduled for this date.")
+
+    st.divider()
+    # --- ⚡ LIVE +EV PLAYERS BOARD & 5:00 AM SAFE EARLY PARLAY ---
+    if edge_rows:
+        st.divider()
+        st.header("⚡ Live +EV Players Board & 🌅 5:00 AM Early +EV Parlay")
+        st.caption("Every standard PrizePicks prop beating the 54.2% 6-Man Flex break-even threshold • Healthy starters separated from GTD risks")
+
+        w_ev, wr_ev = {}, {}
+        if os.path.exists("model_weights.json"):
+            with open("model_weights.json", "r") as wf:
+                wd_ev = json.load(wf)
+                w_ev, wr_ev = wd_ev, wd_ev.get("win_rates", {})
+
+        ev_list = []
+        for r in edge_rows:
+            ev_edge = round(r["_sort"] - 54.2, 1)
+            if ev_edge <= 0:
+                continue
+            cat_k = f"{r['Stat']}_{r['Pick']}"
+            c_wr = wr_ev.get(cat_k, 56.0)
+            is_gtd = "GTD" in str(r.get("Usage", ""))
+            ev_list.append({
+                "Player": r["Player"],
+                "Stat": r["Stat"],
+                "Pick": r["Pick"],
+                "Line": r["Line"],
+                "Proj": r["Proj"],
+                "Win Prob": f"{r['_sort']:.1f}%",
+                "+EV Edge": f"+{ev_edge:.1f}%",
+                "Cat Win%": f"{c_wr:.1f}%",
+                "Status": r.get("Usage", "Normal"),
+                "DvP": r.get("DvP", ""),
+                "Hit Rate": r.get("Hit Rate", ""),
+                "_ev_num": ev_edge,
+                "_prob": r["_sort"],
+                "_cat_wr": c_wr,
+                "_is_gtd": is_gtd
+            })
+
+        ev_df = pd.DataFrame(ev_list).sort_values(by="_ev_num", ascending=False) if ev_list else pd.DataFrame()
+
+        if not ev_df.empty:
+            # Build 5:00 AM Safe Early +EV Slip (strictly non-GTD healthy players)
+            safe_pool = ev_df[(~ev_df["_is_gtd"]) & (ev_df["_cat_wr"] >= 58.0)].drop_duplicates(subset=["Player"])
+            if len(safe_pool) >= 2:
+                n_early = 6 if len(safe_pool) >= 6 else (5 if len(safe_pool) == 5 else (4 if len(safe_pool) == 4 else 2))
+                lbl_early = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_early]
+                early_slip = safe_pool.head(n_early)
+                avg_early = early_slip["_prob"].mean()
+                st.subheader(f"🌅 5:00 AM Safe Early +EV Parlay ({lbl_early} • No GTD Players • Avg: {avg_early:.1f}%)")
+                st.dataframe(early_slip[["Player", "Stat", "Pick", "Line", "Proj", "Win Prob", "+EV Edge", "Cat Win%", "Status"]], use_container_width=True, hide_index=True)
+
+            st.subheader(f"📋 All Live +EV Players ({len(ev_df)} Plays Beating 54.2% Break-Even)")
+            st.dataframe(ev_df.drop(columns=["_ev_num", "_prob", "_cat_wr", "_is_gtd"]), use_container_width=True, hide_index=True)
+        else:
+            st.info("No positive +EV props currently on the board.")
 
     st.divider()
     st.header("💵 6-Man Flex Bankroll Tracker ($25 / Slip)")
