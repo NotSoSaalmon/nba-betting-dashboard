@@ -524,8 +524,9 @@ with tab_cs2:
 
         if cs2_rows:
             cs2_df = pd.DataFrame(cs2_rows).sort_values(by="_prob", ascending=False)
-            st.subheader(f"🔥 Top CS2 Map-Weighted Projections ({len(cs2_df)} Active Props)")
-            st.dataframe(cs2_df.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
+            top20_cs2 = cs2_df.head(20)
+            st.subheader(f"🔥 Top 20 CS2 Map-Weighted Projections")
+            st.dataframe(top20_cs2.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
 
             elite_cs2 = cs2_df[cs2_df["_prob"] >= 56.0].drop_duplicates(subset=["Player"])
             if len(elite_cs2) >= 2:

@@ -37,9 +37,11 @@ def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
 
     map_scores.sort(key=lambda x: x[1], reverse=True)
     top3 = map_scores[:3]
-    total_s = sum(x[1] for x in top3) or 1.0
-    # Weight Top 2 most likely maps heavily (Map 1 & Map 2) plus slight decider spillover
-    probs = [(mp, round(sc / total_s, 3)) for mp, sc in top3]
+    total_s = sum(x[1] for x in top3)
+    if total_s <= 0:
+        probs = [("Mirage", 0.50), ("Nuke", 0.50)]
+    else:
+        probs = [(mp, round(sc / total_s, 3)) for mp, sc in top3]
     label = " • ".join([f"{mp} ({int(pr * 100)}%)" for mp, pr in probs[:2]])
     return probs, f"🗺️ Likely Veto: {label}"
 
