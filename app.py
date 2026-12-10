@@ -180,7 +180,7 @@ with tab_nba:
             s_over = float(row.get("SHARP_OVER_PROB", 50.0))
             s_side = s_over if lean == "OVER" else (100.0 - s_over)
             line_diff = (m_line - line) if lean == "OVER" else (line - m_line)
-            if line_diff >= 0.5 or s_side >= 55.5:
+            if line_diff >= 0.5 or s_side >= 60.0:
                 mkt_badge = f"🔥 Book Edge ({m_line} | {s_side:.0f}%)"
             else:
                 mkt_badge = "📊 Model Edge"
@@ -246,7 +246,7 @@ with tab_nba:
             pool.sort(key=lambda x: x["_slip_score"], reverse=True)
             return pool
 
-        # Tier A: Strict 60%+ Target (Cat Win% >= 62%, Win Prob >= 59%, L10 Hit >= 7/10)
+        # Tier A: Strict 60%+ Target (Cat Win% >= 62%, Win Prob >= 60.0%, L10 Hit >= 7/10)
         scored_pool = build_parlay_pool(62.0, 59.0, 0.70)
         tier_used = "🎯 60%+ Target Mode (Cat ≥ 62% • Prob ≥ 59% • L10 ≥ 7/10)"
 
@@ -383,7 +383,7 @@ with tab_nba:
 
         if not ev_df.empty:
             # Build 5:00 AM Safe Early +EV Slip (strictly non-GTD healthy players)
-            safe_pool = ev_df[(~ev_df["_is_gtd"]) & (ev_df["_cat_wr"] >= 58.0)].drop_duplicates(subset=["Player"])
+            safe_pool = ev_df[(~ev_df["_is_gtd"]) & (ev_df["_cat_wr"] >= 60.0)].drop_duplicates(subset=["Player"])
             if len(safe_pool) >= 2:
                 n_early = 6 if len(safe_pool) >= 6 else (5 if len(safe_pool) == 5 else (4 if len(safe_pool) == 4 else 2))
                 lbl_early = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_early]
