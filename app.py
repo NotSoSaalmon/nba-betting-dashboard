@@ -97,13 +97,6 @@ with tab_nba:
     today_cst = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
     if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) == today_cst:
             # Preserve morning DraftKings/FanDuel MARKET_LINE & SHARP_OVER_PROB, but overwrite LINE with current live PrizePicks LINE
-            sb_cols = odds_df[["PLAYER_NAME", "STAT", "MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]].drop_duplicates(subset=["PLAYER_NAME", "STAT"])
-            merged_live = pd.merge(live_pp_df.drop(columns=["MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]), sb_cols, on=["PLAYER_NAME", "STAT"], how="left")
-            merged_live["MARKET_LINE"] = merged_live["MARKET_LINE"].fillna(merged_live["LINE"])
-            merged_live["SHARP_OVER_PROB"] = merged_live["SHARP_OVER_PROB"].fillna(50.0)
-            merged_live["GAME_TOTAL"] = merged_live["GAME_TOTAL"].fillna(226.0)
-            merged_live["SPREAD"] = merged_live["SPREAD"].fillna(0.0)
-            odds_df = merged_live
 
     # --- ✏️ ZERO-CREDIT LIVE LINE BUMP OVERRIDE ---
     if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) < today_cst:
