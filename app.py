@@ -495,6 +495,17 @@ with tab_cs2:
     cs2_tmaps = pd.read_csv("cs2_team_maps.csv") if (os.path.exists("cs2_team_maps.csv") and os.path.getsize("cs2_team_maps.csv") > 5) else pd.DataFrame()
     cs2_pmaps = pd.read_csv("cs2_player_maps.csv") if (os.path.exists("cs2_player_maps.csv") and os.path.getsize("cs2_player_maps.csv") > 5) else pd.DataFrame()
 
+    with st.expander("📝 Enter / Update PrizePicks CS2 Lines (Tap to Grade Custom Props)"):
+        c_p1, c_p2, c_p3, c_p4 = st.columns([2, 2, 1, 1])
+        in_pl = c_p1.text_input("CS2 Player Name (e.g. m0NESY)", key="cs2_in_pl")
+        in_st = c_p2.selectbox("Stat", ["MAPS_1_2_KILLS", "MAPS_1_2_HS", "MAPS_1_3_KILLS"], key="cs2_in_st")
+        in_ln = c_p3.number_input("PrizePicks Line", value=28.5, step=0.5, key="cs2_in_ln")
+        if c_p4.button("Add Line", key="cs2_add_btn") and in_pl.strip():
+            ex_o = pd.read_csv("cs2_odds.csv") if (os.path.exists("cs2_odds.csv") and os.path.getsize("cs2_odds.csv") > 5) else pd.DataFrame(columns=["PLAYER_NAME", "TEAM", "STAT", "LINE", "MATCHUP"])
+            new_r = pd.DataFrame([{"PLAYER_NAME": in_pl.strip(), "TEAM": "", "STAT": in_st, "LINE": in_ln, "MATCHUP": "Custom PrizePicks Line"}])
+            pd.concat([ex_o, new_r], ignore_index=True).drop_duplicates(subset=["PLAYER_NAME", "STAT"], keep="last").to_csv("cs2_odds.csv", index=False)
+            st.rerun()
+
     if cs2_matches.empty or cs2_pmaps.empty:
         st.info("No upcoming CS2 matches loaded yet. Run `fetch_cs2_data.py` in Terminal to pull live CS2 slates.")
     else:

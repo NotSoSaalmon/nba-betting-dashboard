@@ -1,11 +1,13 @@
 PLAYER_NAME,TEAM,STAT,LINE,MATCHUP
-r1nkle,G2,MAPS_1_2_KILLS,28.5,Ninjas in Pyjamas MAPS 1-2
+NertZ + HeavyGod,G2,MAPS_1_2_KILLS,60.5,Ninjas in Pyjamas MAPS 1-2
+r1nkle,G2,MAPS_1_2_KILLS,13.5,Ninjas in Pyjamas MAPS 1-2
+stavn + adamb,Ninjas in Pyjamas,MAPS_1_2_KILLS,57.5,G2 MAPS 1-2
+stavn,Ninjas in Pyjamas,MAPS_1_2_KILLS,16.5,G2 MAPS 1-2
 MATYS,G2,MAPS_1_2_KILLS,28.5,Ninjas in Pyjamas MAPS 1-2
 huNter-,G2,MAPS_1_2_KILLS,27.5,Ninjas in Pyjamas MAPS 1-2
 NertZ,G2,MAPS_1_2_KILLS,31.0,Ninjas in Pyjamas MAPS 1-2
 HeavyGod,G2,MAPS_1_2_KILLS,31.0,Ninjas in Pyjamas MAPS 1-2
 sjuush,Ninjas in Pyjamas,MAPS_1_2_KILLS,28.5,G2 MAPS 1-2
-stavn,Ninjas in Pyjamas,MAPS_1_2_KILLS,29.5,G2 MAPS 1-2
 xKacpersky,Ninjas in Pyjamas,MAPS_1_2_KILLS,28.5,G2 MAPS 1-2
 adamb,Ninjas in Pyjamas,MAPS_1_2_KILLS,27.5,G2 MAPS 1-2
 Krimbo,Ninjas in Pyjamas,MAPS_1_2_KILLS,26.5,G2 MAPS 1-2
@@ -35,7 +37,10 @@ Forleks,Abyssal,MAPS_1_2_HS,15.5,Ground Zero MAPS 1-2
 dangeR,Abyssal,MAPS_1_2_HS,13.5,Ground Zero MAPS 1-2
 vinhy,Abyssal,MAPS_1_2_HS,16.5,Ground Zero MAPS 1-2
 blood,Abyssal,MAPS_1_2_HS,11.5,Ground Zero MAPS 1-2
-SunPayus,FUT,MAPS_1_2_KILLS,29.5,Natus Vincere MAPS 1-2
+SunPayus + Dem0N,FUT,MAPS_1_2_KILLS,60.5,Natus Vincere MAPS 1-2
+SunPayus,FUT,MAPS_1_2_KILLS,14.5,Natus Vincere MAPS 1-2
+b1t + w0nderful,Natus Vincere,MAPS_1_2_KILLS,63.5,FUT MAPS 1-2
+w0nderful,Natus Vincere,MAPS_1_2_KILLS,14.5,FUT MAPS 1-2
 xfl0ud,FUT,MAPS_1_2_KILLS,29.0,Natus Vincere MAPS 1-2
 dziugss,FUT,MAPS_1_2_KILLS,27.5,Natus Vincere MAPS 1-2
 Dem0N,FUT,MAPS_1_2_KILLS,31.5,Natus Vincere MAPS 1-2
@@ -43,7 +48,6 @@ krabeni,FUT,MAPS_1_2_KILLS,29.5,Natus Vincere MAPS 1-2
 Aleksib,Natus Vincere,MAPS_1_2_KILLS,22.5,FUT MAPS 1-2
 iM,Natus Vincere,MAPS_1_2_KILLS,28.5,FUT MAPS 1-2
 b1t,Natus Vincere,MAPS_1_2_KILLS,31.5,FUT MAPS 1-2
-w0nderful,Natus Vincere,MAPS_1_2_KILLS,32.5,FUT MAPS 1-2
 makazze,Natus Vincere,MAPS_1_2_KILLS,30.5,FUT MAPS 1-2
 SunPayus,FUT,MAPS_1_2_HS,9.5,Natus Vincere MAPS 1-2
 xfl0ud,FUT,MAPS_1_2_HS,16.0,Natus Vincere MAPS 1-2
@@ -65,13 +69,15 @@ Jee,TYLOO,MAPS_1_2_HS,9.0,Avengers MAPS 1-2
 Mercury,TYLOO,MAPS_1_2_HS,16.5,Avengers MAPS 1-2
 Zero,TYLOO,MAPS_1_2_HS,16.5,Avengers MAPS 1-2
 L1haNg,TYLOO,MAPS_1_2_HS,17.5,Avengers MAPS 1-2
+ZywOo + flameZ,Vitality,MAPS_1_2_KILLS,64.5,1win MAPS 1-2
+ZywOo,Vitality,MAPS_1_2_KILLS,13.5,1win MAPS 1-2
+Ax1le + fame,1win,MAPS_1_2_KILLS,51.0,Vitality MAPS 1-2
+ArtFr0st,1win,MAPS_1_2_KILLS,14.5,Vitality MAPS 1-2
 apEX,Vitality,MAPS_1_2_KILLS,24.5,1win MAPS 1-2
 ropz,Vitality,MAPS_1_2_KILLS,31.0,1win MAPS 1-2
-ZywOo,Vitality,MAPS_1_2_KILLS,35.5,1win MAPS 1-2
 flameZ,Vitality,MAPS_1_2_KILLS,29.5,1win MAPS 1-2
 mezii,Vitality,MAPS_1_2_KILLS,27.5,1win MAPS 1-2
 Ax1le,1win,MAPS_1_2_KILLS,26.0,Vitality MAPS 1-2
-ArtFr0st,1win,MAPS_1_2_KILLS,26.0,Vitality MAPS 1-2
 fame,1win,MAPS_1_2_KILLS,25.0,Vitality MAPS 1-2
 nafany,1win,MAPS_1_2_KILLS,22.5,Vitality MAPS 1-2
 BELCHONOKK,1win,MAPS_1_2_KILLS,24.5,Vitality MAPS 1-2
@@ -85,12 +91,14 @@ ArtFr0st,1win,MAPS_1_2_HS,7.0,Vitality MAPS 1-2
 fame,1win,MAPS_1_2_HS,15.5,Vitality MAPS 1-2
 nafany,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
 BELCHONOKK,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
+molodoy + YEKINDAR,FURIA,MAPS_1_2_KILLS,62.5,Team Spirit MAPS 1-2
+molodoy,FURIA,MAPS_1_2_KILLS,17.5,Team Spirit MAPS 1-2
+donk + sh1ro,Team Spirit,MAPS_1_2_KILLS,66.5,FURIA MAPS 1-2
+sh1ro,Team Spirit,MAPS_1_2_KILLS,13.5,FURIA MAPS 1-2
 FalleN,FURIA,MAPS_1_2_KILLS,24.5,Team Spirit MAPS 1-2
 yuurih,FURIA,MAPS_1_2_KILLS,26.0,Team Spirit MAPS 1-2
 KSCERATO,FURIA,MAPS_1_2_KILLS,32.0,Team Spirit MAPS 1-2
 YEKINDAR,FURIA,MAPS_1_2_KILLS,30.0,Team Spirit MAPS 1-2
-molodoy,FURIA,MAPS_1_2_KILLS,33.0,Team Spirit MAPS 1-2
-sh1ro,Team Spirit,MAPS_1_2_KILLS,30.5,FURIA MAPS 1-2
 magixx,Team Spirit,MAPS_1_2_KILLS,25.0,FURIA MAPS 1-2
 donk,Team Spirit,MAPS_1_2_KILLS,36.0,FURIA MAPS 1-2
 tN1R,Team Spirit,MAPS_1_2_KILLS,27.5,FURIA MAPS 1-2
