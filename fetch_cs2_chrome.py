@@ -43,7 +43,8 @@ for lid, lname in cs2_ids:
         p_id = proj.get("relationships", {}).get("new_player", {}).get("data", {}).get("id")
         p_info = included.get(p_id, {}).get("attributes", {})
         p_name = p_info.get("display_name") or p_info.get("name")
-        if p_name:
+        desc_str = str(attrs.get("description", ""))
+        if p_name and "+" not in p_name and "MAPS 1-2" in desc_str.upper():
             rows.append({
                 "PLAYER_NAME": p_name,
                 "TEAM": p_info.get("team", ""),
