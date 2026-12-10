@@ -513,13 +513,9 @@ with tab_cs2:
                 p_match = pd.DataFrame([{"PLAYER_ID": 0, "PLAYER_NAME": p_name, "TEAM_ID": 0, "MAP": mp, "MAPS_PLAYED": 5, "MAP_KPR": 0.68, "MAP_HS_PCT": 48.5, "OVERALL_KPR": 0.68, "OVERALL_HS_PCT": 48.5, "MAP_RATING_MULT": 1.0} for mp in ACTIVE_MAPS])
                 cs2_pmaps = pd.concat([cs2_pmaps, p_match], ignore_index=True)
 
-            tid = int(next(iter(p_match["TEAM_ID"])))
-            oid = 0
-            if tid != 0 and not cs2_matches.empty:
-                m_sub = cs2_matches[(cs2_matches["TEAM_1_ID"] == tid) | (cs2_matches["TEAM_2_ID"] == tid)]
-                if not m_sub.empty:
-                    mr = m_sub.iloc[0]
-                    oid = int(mr["TEAM_2_ID"] if mr["TEAM_1_ID"] == tid else mr["TEAM_1_ID"])
+            tid = abs(hash(t_name.lower())) % 100000
+            opp_clean = str(orow.get("MATCHUP", "")).replace(" MAPS 1-2", "").strip().lower()
+            oid = abs(hash(opp_clean)) % 100000 if opp_clean else 0
 
             res = calculate_cs2_projection(p_name, tid, oid, st_code, line_val, cs2_tmaps, cs2_pmaps)
             if res:

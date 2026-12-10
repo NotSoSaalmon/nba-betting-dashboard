@@ -1,97 +1,129 @@
-TEAM_ID,MAP,SERIES_SAMPLE,MAPS_PLAYED,PLAY_RATE_PCT,MAP_WIN_PCT
-136786,Mirage,0,0,25.0,50.0
-136786,Inferno,0,0,25.0,50.0
-136786,Nuke,0,0,25.0,50.0
-136786,Ancient,0,0,25.0,50.0
-136786,Anubis,0,0,25.0,50.0
-136786,Dust2,0,0,25.0,50.0
-136786,Vertigo,0,0,25.0,50.0
-136786,Train,0,0,25.0,50.0
-127837,Mirage,0,0,25.0,50.0
-127837,Inferno,0,0,25.0,50.0
-127837,Nuke,0,0,25.0,50.0
-127837,Ancient,0,0,25.0,50.0
-127837,Anubis,0,0,25.0,50.0
-127837,Dust2,0,0,25.0,50.0
-127837,Vertigo,0,0,25.0,50.0
-127837,Train,0,0,25.0,50.0
-137510,Mirage,0,0,25.0,50.0
-137510,Inferno,0,0,25.0,50.0
-137510,Nuke,0,0,25.0,50.0
-137510,Ancient,0,0,25.0,50.0
-137510,Anubis,0,0,25.0,50.0
-137510,Dust2,0,0,25.0,50.0
-137510,Vertigo,0,0,25.0,50.0
-137510,Train,0,0,25.0,50.0
-136318,Mirage,0,0,25.0,50.0
-136318,Inferno,0,0,25.0,50.0
-136318,Nuke,0,0,25.0,50.0
-136318,Ancient,0,0,25.0,50.0
-136318,Anubis,0,0,25.0,50.0
-136318,Dust2,0,0,25.0,50.0
-136318,Vertigo,0,0,25.0,50.0
-136318,Train,0,0,25.0,50.0
-133269,Mirage,0,0,25.0,50.0
-133269,Inferno,0,0,25.0,50.0
-133269,Nuke,0,0,25.0,50.0
-133269,Ancient,0,0,25.0,50.0
-133269,Anubis,0,0,25.0,50.0
-133269,Dust2,0,0,25.0,50.0
-133269,Vertigo,0,0,25.0,50.0
-133269,Train,0,0,25.0,50.0
-135981,Mirage,0,0,25.0,50.0
-135981,Inferno,0,0,25.0,50.0
-135981,Nuke,0,0,25.0,50.0
-135981,Ancient,0,0,25.0,50.0
-135981,Anubis,0,0,25.0,50.0
-135981,Dust2,0,0,25.0,50.0
-135981,Vertigo,0,0,25.0,50.0
-135981,Train,0,0,25.0,50.0
-138660,Mirage,0,0,25.0,50.0
-138660,Inferno,0,0,25.0,50.0
-138660,Nuke,0,0,25.0,50.0
-138660,Ancient,0,0,25.0,50.0
-138660,Anubis,0,0,25.0,50.0
-138660,Dust2,0,0,25.0,50.0
-138660,Vertigo,0,0,25.0,50.0
-138660,Train,0,0,25.0,50.0
-137861,Mirage,0,0,25.0,50.0
-137861,Inferno,0,0,25.0,50.0
-137861,Nuke,0,0,25.0,50.0
-137861,Ancient,0,0,25.0,50.0
-137861,Anubis,0,0,25.0,50.0
-137861,Dust2,0,0,25.0,50.0
-137861,Vertigo,0,0,25.0,50.0
-137861,Train,0,0,25.0,50.0
-137546,Mirage,0,0,25.0,50.0
-137546,Inferno,0,0,25.0,50.0
-137546,Nuke,0,0,25.0,50.0
-137546,Ancient,0,0,25.0,50.0
-137546,Anubis,0,0,25.0,50.0
-137546,Dust2,0,0,25.0,50.0
-137546,Vertigo,0,0,25.0,50.0
-137546,Train,0,0,25.0,50.0
-139200,Mirage,0,0,25.0,50.0
-139200,Inferno,0,0,25.0,50.0
-139200,Nuke,0,0,25.0,50.0
-139200,Ancient,0,0,25.0,50.0
-139200,Anubis,0,0,25.0,50.0
-139200,Dust2,0,0,25.0,50.0
-139200,Vertigo,0,0,25.0,50.0
-139200,Train,0,0,25.0,50.0
-3210,Mirage,0,0,25.0,50.0
-3210,Inferno,0,0,25.0,50.0
-3210,Nuke,0,0,25.0,50.0
-3210,Ancient,0,0,25.0,50.0
-3210,Anubis,0,0,25.0,50.0
-3210,Dust2,0,0,25.0,50.0
-3210,Vertigo,0,0,25.0,50.0
-3210,Train,0,0,25.0,50.0
-3218,Mirage,0,0,25.0,50.0
-3218,Inferno,0,0,25.0,50.0
-3218,Nuke,0,0,25.0,50.0
-3218,Ancient,0,0,25.0,50.0
-3218,Anubis,0,0,25.0,50.0
-3218,Dust2,0,0,25.0,50.0
-3218,Vertigo,0,0,25.0,50.0
-3218,Train,0,0,25.0,50.0
+TEAM_ID,TEAM_NAME,MAP,SERIES_SAMPLE,MAPS_PLAYED,PLAY_RATE_PCT,MAP_WIN_PCT
+71174,1win,Mirage,0,0,25.0,50.0
+71174,1win,Inferno,0,0,25.0,50.0
+71174,1win,Nuke,0,0,25.0,50.0
+71174,1win,Ancient,0,0,25.0,50.0
+71174,1win,Anubis,0,0,25.0,50.0
+71174,1win,Dust2,0,0,25.0,50.0
+71174,1win,Vertigo,0,0,25.0,50.0
+71174,1win,Train,0,0,25.0,50.0
+88719,Abyssal,Mirage,0,0,25.0,50.0
+88719,Abyssal,Inferno,0,0,25.0,50.0
+88719,Abyssal,Nuke,0,0,25.0,50.0
+88719,Abyssal,Ancient,0,0,25.0,50.0
+88719,Abyssal,Anubis,0,0,25.0,50.0
+88719,Abyssal,Dust2,0,0,25.0,50.0
+88719,Abyssal,Vertigo,0,0,25.0,50.0
+88719,Abyssal,Train,0,0,25.0,50.0
+16513,Avengers,Mirage,0,0,25.0,50.0
+16513,Avengers,Inferno,0,0,25.0,50.0
+16513,Avengers,Nuke,0,0,25.0,50.0
+16513,Avengers,Ancient,0,0,25.0,50.0
+16513,Avengers,Anubis,0,0,25.0,50.0
+16513,Avengers,Dust2,0,0,25.0,50.0
+16513,Avengers,Vertigo,0,0,25.0,50.0
+16513,Avengers,Train,0,0,25.0,50.0
+71257,Betclic,Mirage,0,0,25.0,50.0
+71257,Betclic,Inferno,0,0,25.0,50.0
+71257,Betclic,Nuke,0,0,25.0,50.0
+71257,Betclic,Ancient,0,0,25.0,50.0
+71257,Betclic,Anubis,0,0,25.0,50.0
+71257,Betclic,Dust2,0,0,25.0,50.0
+71257,Betclic,Vertigo,0,0,25.0,50.0
+71257,Betclic,Train,0,0,25.0,50.0
+40570,Envy,Mirage,0,0,25.0,50.0
+40570,Envy,Inferno,0,0,25.0,50.0
+40570,Envy,Nuke,0,0,25.0,50.0
+40570,Envy,Ancient,0,0,25.0,50.0
+40570,Envy,Anubis,0,0,25.0,50.0
+40570,Envy,Dust2,0,0,25.0,50.0
+40570,Envy,Vertigo,0,0,25.0,50.0
+40570,Envy,Train,0,0,25.0,50.0
+8587,FURIA,Mirage,0,0,25.0,50.0
+8587,FURIA,Inferno,0,0,25.0,50.0
+8587,FURIA,Nuke,0,0,25.0,50.0
+8587,FURIA,Ancient,0,0,25.0,50.0
+8587,FURIA,Anubis,0,0,25.0,50.0
+8587,FURIA,Dust2,0,0,25.0,50.0
+8587,FURIA,Vertigo,0,0,25.0,50.0
+8587,FURIA,Train,0,0,25.0,50.0
+75745,FUT,Mirage,0,0,25.0,50.0
+75745,FUT,Inferno,0,0,25.0,50.0
+75745,FUT,Nuke,0,0,25.0,50.0
+75745,FUT,Ancient,0,0,25.0,50.0
+75745,FUT,Anubis,0,0,25.0,50.0
+75745,FUT,Dust2,0,0,25.0,50.0
+75745,FUT,Vertigo,0,0,25.0,50.0
+75745,FUT,Train,0,0,25.0,50.0
+56989,G2,Mirage,0,0,25.0,50.0
+56989,G2,Inferno,0,0,25.0,50.0
+56989,G2,Nuke,0,0,25.0,50.0
+56989,G2,Ancient,0,0,25.0,50.0
+56989,G2,Anubis,0,0,25.0,50.0
+56989,G2,Dust2,0,0,25.0,50.0
+56989,G2,Vertigo,0,0,25.0,50.0
+56989,G2,Train,0,0,25.0,50.0
+69187,Ground Zero,Mirage,0,0,25.0,50.0
+69187,Ground Zero,Inferno,0,0,25.0,50.0
+69187,Ground Zero,Nuke,0,0,25.0,50.0
+69187,Ground Zero,Ancient,0,0,25.0,50.0
+69187,Ground Zero,Anubis,0,0,25.0,50.0
+69187,Ground Zero,Dust2,0,0,25.0,50.0
+69187,Ground Zero,Vertigo,0,0,25.0,50.0
+69187,Ground Zero,Train,0,0,25.0,50.0
+32394,Natus Vincere,Mirage,0,0,25.0,50.0
+32394,Natus Vincere,Inferno,0,0,25.0,50.0
+32394,Natus Vincere,Nuke,0,0,25.0,50.0
+32394,Natus Vincere,Ancient,0,0,25.0,50.0
+32394,Natus Vincere,Anubis,0,0,25.0,50.0
+32394,Natus Vincere,Dust2,0,0,25.0,50.0
+32394,Natus Vincere,Vertigo,0,0,25.0,50.0
+32394,Natus Vincere,Train,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Mirage,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Inferno,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Nuke,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Ancient,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Anubis,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Dust2,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Vertigo,0,0,25.0,50.0
+12749,Ninjas in Pyjamas,Train,0,0,25.0,50.0
+13581,TYLOO,Mirage,0,0,25.0,50.0
+13581,TYLOO,Inferno,0,0,25.0,50.0
+13581,TYLOO,Nuke,0,0,25.0,50.0
+13581,TYLOO,Ancient,0,0,25.0,50.0
+13581,TYLOO,Anubis,0,0,25.0,50.0
+13581,TYLOO,Dust2,0,0,25.0,50.0
+13581,TYLOO,Vertigo,0,0,25.0,50.0
+13581,TYLOO,Train,0,0,25.0,50.0
+91835,Team Spirit,Mirage,0,0,25.0,50.0
+91835,Team Spirit,Inferno,0,0,25.0,50.0
+91835,Team Spirit,Nuke,0,0,25.0,50.0
+91835,Team Spirit,Ancient,0,0,25.0,50.0
+91835,Team Spirit,Anubis,0,0,25.0,50.0
+91835,Team Spirit,Dust2,0,0,25.0,50.0
+91835,Team Spirit,Vertigo,0,0,25.0,50.0
+91835,Team Spirit,Train,0,0,25.0,50.0
+30061,Vitality,Mirage,0,0,25.0,50.0
+30061,Vitality,Inferno,0,0,25.0,50.0
+30061,Vitality,Nuke,0,0,25.0,50.0
+30061,Vitality,Ancient,0,0,25.0,50.0
+30061,Vitality,Anubis,0,0,25.0,50.0
+30061,Vitality,Dust2,0,0,25.0,50.0
+30061,Vitality,Vertigo,0,0,25.0,50.0
+30061,Vitality,Train,0,0,25.0,50.0
+14703,ex-ASTRAL,Mirage,0,0,25.0,50.0
+14703,ex-ASTRAL,Inferno,0,0,25.0,50.0
+14703,ex-ASTRAL,Nuke,0,0,25.0,50.0
+14703,ex-ASTRAL,Ancient,0,0,25.0,50.0
+14703,ex-ASTRAL,Anubis,0,0,25.0,50.0
+14703,ex-ASTRAL,Dust2,0,0,25.0,50.0
+14703,ex-ASTRAL,Vertigo,0,0,25.0,50.0
+14703,ex-ASTRAL,Train,0,0,25.0,50.0
+40636,johnny speeds,Mirage,0,0,25.0,50.0
+40636,johnny speeds,Inferno,0,0,25.0,50.0
+40636,johnny speeds,Nuke,0,0,25.0,50.0
+40636,johnny speeds,Ancient,0,0,25.0,50.0
+40636,johnny speeds,Anubis,0,0,25.0,50.0
+40636,johnny speeds,Dust2,0,0,25.0,50.0
+40636,johnny speeds,Vertigo,0,0,25.0,50.0
+40636,johnny speeds,Train,0,0,25.0,50.0

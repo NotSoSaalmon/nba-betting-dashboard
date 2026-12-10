@@ -19,16 +19,14 @@ def chrome_get_json(url):
     return json.loads(raw) if raw.startswith("{") else {}
 
 l_data = chrome_get_json(leagues_url)
-cs2_ids = []
-for item in l_data.get("data", []):
-    name = str(item.get("attributes", {}).get("name", "")).upper()
-    if any(k in name for k in ["CS2", "CSGO", "CS:GO", "COUNTER"]):
-        cs2_ids.append((item["id"], name))
-
-print("Found CS2 League IDs on PrizePicks:", cs2_ids)
+cs2_ids = [
+    (item["id"], str(item.get("attributes", {}).get("name", "")).upper())
+    for item in l_data.get("data", [])
+    if any(k in str(item.get("attributes", {}).get("name", "")).upper() for k in ["CS2", "CSGO", "CS:GO", "COUNTER"])
+]
 
 rows = []
-for lid, lname in cs2_ids:
+for lid, _ in cs2_ids:
     p_url = "https:" + s + s + ".".join(["api", "prizepicks", "com"]) + s + f"projections?league_id={lid}&per_page=500&single_stat=true"
     payload = chrome_get_json(p_url)
     included = {item["id"]: item for item in payload.get("included", [])}
@@ -36,25 +34,31 @@ for lid, lname in cs2_ids:
         attrs = proj.get("attributes", {})
         if attrs.get("odds_type", "standard") != "standard":
             continue
-        st_raw = str(attrs.get("stat_type", ""))
-        sc = "MAPS_1_2_HS" if "headshot" in st_raw.lower() else ("MAPS_1_3_KILLS" if "1-3" in st_raw else ("MAPS_1_2_KILLS" if "kill" in st_raw.lower() else ""))
-        if not sc:
+        st_low = str(attrs.get("stat_type", "")).lower().strip()
+        # Strictly match ONLY Maps 1-2 props (never single-map "map 1" or "maps 1-3")
+        if "maps 1-2" not in st_low:
             continue
+        if "headshot" in st_low:
+            sc = "MAPS_1_2_HS"
+        elif "kill" in st_low:
+            sc = "MAPS_1_2_KILLS"
+        else:
+            continue
+
         p_id = proj.get("relationships", {}).get("new_player", {}).get("data", {}).get("id")
         p_info = included.get(p_id, {}).get("attributes", {})
-        p_name = p_info.get("display_name") or p_info.get("name")
-        desc_str = str(attrs.get("description", ""))
-        if p_name and "+" not in p_name and "MAPS 1-2" in desc_str.upper():
+        p_name = str(p_info.get("display_name") or p_info.get("name") or "").strip()
+        if p_name and "+" not in p_name:
             rows.append({
                 "PLAYER_NAME": p_name,
-                "TEAM": p_info.get("team", ""),
+                "TEAM": str(p_info.get("team", "")).strip(),
                 "STAT": sc,
                 "LINE": float(attrs["line_score"]),
-                "MATCHUP": attrs.get("description", "")
+                "MATCHUP": str(attrs.get("description", "")).strip()
             })
 
 df = pd.DataFrame(rows, columns=["PLAYER_NAME", "TEAM", "STAT", "LINE", "MATCHUP"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
 df.to_csv("/Users/rasheedwhiters/nba_project/cs2_odds.csv", index=False)
-print(f"✅ Saved {len(df)} live CS2 lines to cs2_odds.csv!")
+print(f"✅ Saved {len(df)} verified Maps 1-2 PrizePicks CS2 lines!")
 if not df.empty:
     print(df.head(15).to_string(index=False))
