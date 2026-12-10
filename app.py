@@ -541,13 +541,12 @@ with tab_cs2:
             st.dataframe(top20_cs2.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
 
             cand_cs2 = cs2_df[cs2_df["_prob"] >= 56.5].drop_duplicates(subset=["Player"])
-            filtered_slip, team_over_cnt = [], {}
+            filtered_slip, team_cnt = [], {}
             for _, sr in cand_cs2.iterrows():
-                tm_k = sr["Team"]
-                if sr["Pick"] == "OVER":
-                    if team_over_cnt.get(tm_k, 0) >= 2:
-                        continue
-                    team_over_cnt[tm_k] = team_over_cnt.get(tm_k, 0) + 1
+                tm_k = str(sr["Team"]).strip()
+                if team_cnt.get(tm_k, 0) >= 2:
+                    continue
+                team_cnt[tm_k] = team_cnt.get(tm_k, 0) + 1
                 filtered_slip.append(sr)
             elite_cs2 = pd.DataFrame(filtered_slip)
             if len(elite_cs2) >= 2:
