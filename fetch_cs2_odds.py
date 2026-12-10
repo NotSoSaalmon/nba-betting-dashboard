@@ -1,8 +1,5 @@
 import cloudscraper, pandas as pd
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
-tz = ZoneInfo("America/Chicago")
 s = chr(47)
 pp_url = "https:" + s + s + ".".join(["api", "prizepicks", "com"]) + s + "projections"
 
@@ -13,7 +10,7 @@ headers = {
     "Referer": "https:" + s + s + ".".join(["app", "prizepicks", "com"]) + s
 }
 
-resp = scraper.get(pp_url, params={"league_id": 265, "per_page": 500, "single_stat": "true"}, headers=headers, timeout=15)
+resp = scraper.get(pp_url, params={"per_page": 1000, "single_stat": "true"}, headers=headers, timeout=15)
 stat_map = {
     "MAPS 1-2 Kills": "MAPS_1_2_KILLS",
     "Maps 1-2 Kills": "MAPS_1_2_KILLS",
@@ -30,6 +27,10 @@ if resp.status_code == 200 and resp.text.strip().startswith("{"):
     for proj in payload.get("data", []):
         attrs = proj.get("attributes", {})
         if attrs.get("odds_type", "standard") != "standard":
+            continue
+        l_id = proj.get("relationships", {}).get("league", {}).get("data", {}).get("id")
+        l_name = str(included.get(l_id, {}).get("attributes", {}).get("name", "")).upper()
+        if l_name not in ["CS2", "CSGO", "CS:GO"]:
             continue
         sc = stat_map.get(attrs.get("stat_type", ""))
         if not sc:
@@ -48,4 +49,6 @@ if resp.status_code == 200 and resp.text.strip().startswith("{"):
 
 df = pd.DataFrame(rows, columns=["PLAYER_NAME", "TEAM", "STAT", "LINE", "MATCHUP"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
 df.to_csv("/Users/rasheedwhiters/nba_project/cs2_odds.csv", index=False)
-print(f"✅ Saved {len(df)} live standard PrizePicks CS2 lines to cs2_odds.csv!")
+print(f"✅ Found {len(df)} live standard PrizePicks CS2 lines!")
+if not df.empty:
+    print(df.head(15).to_string(index=False))
