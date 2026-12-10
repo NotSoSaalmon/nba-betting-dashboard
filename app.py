@@ -562,7 +562,7 @@ with tab_cs2:
                     return True
 
             overnight_df = cs2_df[cs2_df["_start"].apply(in_overnight_window)]
-            cand_cs2 = overnight_df[overnight_df["_prob"] >= 56.5].drop_duplicates(subset=["Player"])
+            cand_cs2 = overnight_df[overnight_df["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
             filtered_slip, team_cnt = [], {}
             for _, sr in cand_cs2.iterrows():
                 tm_k = str(sr["Team"]).strip()
@@ -578,4 +578,4 @@ with tab_cs2:
                 st.subheader(f"🎟️ Recommended Overnight CS2 Slip ({fmt_c})")
                 st.dataframe(elite_cs2.head(n_c).drop(columns=["_prob", "_start"]), use_container_width=True, hide_index=True)
             else:
-                st.info("No 56.5%+ CS2 props currently scheduled inside the 5:00 PM ➔ 2:00 PM CST overnight window.")
+                st.info("No 60.0%+ CS2 props currently scheduled inside the 5:00 PM ➔ 2:00 PM CST overnight window.")
