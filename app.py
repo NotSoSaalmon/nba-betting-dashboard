@@ -95,7 +95,6 @@ with tab_nba:
 
     odds_df = pd.read_csv("live_odds.csv") if os.path.exists("live_odds.csv") else pd.DataFrame()
     today_cst = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
-    if not odds_df.empty and "FETCH_DATE" in odds_df.columns and next(iter(odds_df["FETCH_DATE"])) == today_cst:
             # Preserve morning DraftKings/FanDuel MARKET_LINE & SHARP_OVER_PROB, but overwrite LINE with current live PrizePicks LINE
 
     # --- ✏️ ZERO-CREDIT LIVE LINE BUMP OVERRIDE ---
