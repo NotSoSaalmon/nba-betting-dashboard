@@ -1,35 +1,40 @@
 import subprocess, json, pandas as pd
 
 s = chr(47)
-target_url = "https:" + s + s + ".".join(["api", "prizepicks", "com"]) + s + "projections?per_page=1000&single_stat=true"
+leagues_url = "https:" + s + s + ".".join(["api", "prizepicks", "com"]) + s + "leagues"
 
-applescript = f'''
-tell application "Google Chrome"
-    if not (exists window 1) then make new window
-    set newTab to make new tab at end of tabs of window 1 with properties {{URL:"{target_url}"}}
-    delay 4
-    set rawText to execute newTab javascript "document.body.innerText"
-    close newTab
-    return rawText
-end tell
-'''
+def chrome_get_json(url):
+    script = f'''
+    tell application "Google Chrome"
+        if not (exists window 1) then make new window
+        set newTab to make new tab at end of tabs of window 1 with properties {{URL:"{url}"}}
+        delay 3
+        set rawText to execute newTab javascript "document.body.innerText"
+        close newTab
+        return rawText
+    end tell
+    '''
+    res = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=20)
+    raw = res.stdout.strip()
+    return json.loads(raw) if raw.startswith("{") else {}
 
-res = subprocess.run(["osascript", "-e", applescript], capture_output=True, text=True, timeout=25)
-raw = res.stdout.strip()
+l_data = chrome_get_json(leagues_url)
+cs2_ids = []
+for item in l_data.get("data", []):
+    name = str(item.get("attributes", {}).get("name", "")).upper()
+    if any(k in name for k in ["CS2", "CSGO", "CS:GO", "COUNTER"]):
+        cs2_ids.append((item["id"], name))
+
+print("Found CS2 League IDs on PrizePicks:", cs2_ids)
 
 rows = []
-if raw.startswith("{"):
-    payload = json.loads(raw)
+for lid, lname in cs2_ids:
+    p_url = "https:" + s + s + ".".join(["api", "prizepicks", "com"]) + s + f"projections?league_id={lid}&per_page=500&single_stat=true"
+    payload = chrome_get_json(p_url)
     included = {item["id"]: item for item in payload.get("included", [])}
-    leagues_seen = set()
     for proj in payload.get("data", []):
         attrs = proj.get("attributes", {})
         if attrs.get("odds_type", "standard") != "standard":
-            continue
-        l_id = proj.get("relationships", {}).get("league", {}).get("data", {}).get("id")
-        l_name = str(included.get(l_id, {}).get("attributes", {}).get("name", "")).strip()
-        leagues_seen.add(l_name)
-        if not any(tag in l_name.upper() for tag in ["CS2", "CSGO", "CS:GO", "COUNTER"]):
             continue
         st_raw = str(attrs.get("stat_type", ""))
         sc = "MAPS_1_2_HS" if "headshot" in st_raw.lower() else ("MAPS_1_3_KILLS" if "1-3" in st_raw else ("MAPS_1_2_KILLS" if "kill" in st_raw.lower() else ""))
@@ -46,7 +51,6 @@ if raw.startswith("{"):
                 "LINE": float(attrs["line_score"]),
                 "MATCHUP": attrs.get("description", "")
             })
-    print("Leagues live on PrizePicks:", sorted(leagues_seen))
 
 df = pd.DataFrame(rows, columns=["PLAYER_NAME", "TEAM", "STAT", "LINE", "MATCHUP"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
 df.to_csv("/Users/rasheedwhiters/nba_project/cs2_odds.csv", index=False)
