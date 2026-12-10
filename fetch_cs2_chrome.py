@@ -1,5 +1,8 @@
 import subprocess, json, pandas as pd
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
+tz = ZoneInfo("America/Chicago")
 s = chr(47)
 leagues_url = "https:" + s + s + ".".join(["api", "prizepicks", "com"]) + s + "leagues"
 
@@ -35,7 +38,6 @@ for lid, _ in cs2_ids:
         if attrs.get("odds_type", "standard") != "standard":
             continue
         st_low = str(attrs.get("stat_type", "")).lower().strip()
-        # Strictly match ONLY Maps 1-2 props (never single-map "map 1" or "maps 1-3")
         if "maps 1-2" not in st_low:
             continue
         if "headshot" in st_low:
@@ -44,6 +46,14 @@ for lid, _ in cs2_ids:
             sc = "MAPS_1_2_KILLS"
         else:
             continue
+
+        start_raw = str(attrs.get("start_time", "")).strip()
+        start_cst = ""
+        if start_raw:
+            try:
+                start_cst = datetime.fromisoformat(start_raw.replace("Z", "+00:00")).astimezone(tz).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                start_cst = ""
 
         p_id = proj.get("relationships", {}).get("new_player", {}).get("data", {}).get("id")
         p_info = included.get(p_id, {}).get("attributes", {})
@@ -55,12 +65,11 @@ for lid, _ in cs2_ids:
                 "PLAYER_NAME": p_name,
                 "TEAM": str(p_info.get("team", "")).strip(),
                 "STAT": sc,
-                "LINE": float(attrs["line_score"]),
-                "MATCHUP": str(attrs.get("description", "")).strip()
+                "LINE": ln_val,
+                "MATCHUP": str(attrs.get("description", "")).strip(),
+                "START_TIME": start_cst
             })
 
-df = pd.DataFrame(rows, columns=["PLAYER_NAME", "TEAM", "STAT", "LINE", "MATCHUP"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
+df = pd.DataFrame(rows, columns=["PLAYER_NAME", "TEAM", "STAT", "LINE", "MATCHUP", "START_TIME"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
 df.to_csv("/Users/rasheedwhiters/nba_project/cs2_odds.csv", index=False)
-print(f"✅ Saved {len(df)} verified Maps 1-2 PrizePicks CS2 lines!")
-if not df.empty:
-    print(df.head(15).to_string(index=False))
+print(f"✅ Saved {len(df)} verified Maps 1-2 CS2 lines with CST start times!")

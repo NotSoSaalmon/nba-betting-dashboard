@@ -520,10 +520,12 @@ with tab_cs2:
             opp_clean_name = str(orow.get("MATCHUP", "")).replace(" MAPS 1-2", "").strip()
             res = calculate_cs2_projection(p_name, tid, oid, st_code, line_val, cs2_tmaps, cs2_pmaps, all_odds_df=cs2_odds, team_name=t_name, opp_name=opp_clean_name)
             if res:
+                st_cst_str = str(orow.get("START_TIME", "")).strip()
                 cs2_rows.append({
                     "Player": p_name,
                     "Team": t_name,
                     "Matchup": match_lbl,
+                    "Start (CST)": st_cst_str,
                     "Stat": st_code,
                     "Pick": res["Lean"],
                     "PrizePicks Line": line_val,
@@ -531,16 +533,35 @@ with tab_cs2:
                     "Win Prob": f"{res['WinProb']:.1f}%",
                     "Predicted Veto": res["Veto"],
                     "Map Pool Fit": res["MapNote"],
-                    "_prob": res["WinProb"]
+                    "_prob": res["WinProb"],
+                    "_start": st_cst_str
                 })
 
         if cs2_rows:
             cs2_df = pd.DataFrame(cs2_rows).sort_values(by="_prob", ascending=False)
             top20_cs2 = cs2_df.head(20)
             st.subheader(f"🔥 Top 20 CS2 Projections ({len(cs2_df)} Live PrizePicks Lines)")
-            st.dataframe(top20_cs2.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
+            st.dataframe(top20_cs2.drop(columns=["_prob", "_start"]), use_container_width=True, hide_index=True)
 
-            cand_cs2 = cs2_df[cs2_df["_prob"] >= 56.5].drop_duplicates(subset=["Player"])
+            # Overnight CS2 Parlay Window: resets daily at 5:00 PM CST and includes matches from 5:00 PM CST through 2:00 PM CST next day
+            now_c = datetime.now(ZoneInfo("America/Chicago"))
+            if now_c.hour >= 17:
+                win_start = now_c.replace(hour=17, minute=0, second=0, microsecond=0)
+            else:
+                win_start = (now_c - timedelta(days=1)).replace(hour=17, minute=0, second=0, microsecond=0)
+            win_end = (win_start + timedelta(days=1)).replace(hour=14, minute=0, second=0, microsecond=0)
+
+            def in_overnight_window(ts_str):
+                if not ts_str or ts_str == "nan":
+                    return True
+                try:
+                    dt = datetime.strptime(ts_str, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("America/Chicago"))
+                    return win_start <= dt <= win_end
+                except Exception:
+                    return True
+
+            overnight_df = cs2_df[cs2_df["_start"].apply(in_overnight_window)]
+            cand_cs2 = overnight_df[overnight_df["_prob"] >= 56.5].drop_duplicates(subset=["Player"])
             filtered_slip, team_cnt = [], {}
             for _, sr in cand_cs2.iterrows():
                 tm_k = str(sr["Team"]).strip()
@@ -549,8 +570,11 @@ with tab_cs2:
                 team_cnt[tm_k] = team_cnt.get(tm_k, 0) + 1
                 filtered_slip.append(sr)
             elite_cs2 = pd.DataFrame(filtered_slip)
+            st.caption(f"🌙 **Overnight CS2 Slip Window:** `{win_start.strftime('%b %d, 5:00 PM')}` ➔ `{win_end.strftime('%b %d, 2:00 PM CST')}` (Resets daily at 5:00 PM CST)")
             if len(elite_cs2) >= 2:
                 n_c = 6 if len(elite_cs2) >= 6 else (5 if len(elite_cs2) == 5 else (4 if len(elite_cs2) == 4 else 2))
                 fmt_c = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_c]
-                st.subheader(f"🎟️ Recommended CS2 Slip ({fmt_c})")
-                st.dataframe(elite_cs2.head(n_c).drop(columns=["_prob"]), use_container_width=True, hide_index=True)
+                st.subheader(f"🎟️ Recommended Overnight CS2 Slip ({fmt_c})")
+                st.dataframe(elite_cs2.head(n_c).drop(columns=["_prob", "_start"]), use_container_width=True, hide_index=True)
+            else:
+                st.info("No 56.5%+ CS2 props currently scheduled inside the 5:00 PM ➔ 2:00 PM CST overnight window.")

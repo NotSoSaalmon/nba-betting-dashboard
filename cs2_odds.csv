@@ -1,128 +1,155 @@
-PLAYER_NAME,TEAM,STAT,LINE,MATCHUP
-MATYS,G2,MAPS_1_2_KILLS,28.5,Ninjas in Pyjamas MAPS 1-2
-huNter-,G2,MAPS_1_2_KILLS,27.5,Ninjas in Pyjamas MAPS 1-2
-NertZ,G2,MAPS_1_2_KILLS,31.0,Ninjas in Pyjamas MAPS 1-2
-HeavyGod,G2,MAPS_1_2_KILLS,31.0,Ninjas in Pyjamas MAPS 1-2
-sjuush,Ninjas in Pyjamas,MAPS_1_2_KILLS,28.5,G2 MAPS 1-2
-xKacpersky,Ninjas in Pyjamas,MAPS_1_2_KILLS,28.5,G2 MAPS 1-2
-adamb,Ninjas in Pyjamas,MAPS_1_2_KILLS,27.5,G2 MAPS 1-2
-Krimbo,Ninjas in Pyjamas,MAPS_1_2_KILLS,26.5,G2 MAPS 1-2
-r1nkle,G2,MAPS_1_2_HS,9.5,Ninjas in Pyjamas MAPS 1-2
-MATYS,G2,MAPS_1_2_HS,17.0,Ninjas in Pyjamas MAPS 1-2
-huNter-,G2,MAPS_1_2_HS,15.0,Ninjas in Pyjamas MAPS 1-2
-NertZ,G2,MAPS_1_2_HS,16.5,Ninjas in Pyjamas MAPS 1-2
-HeavyGod,G2,MAPS_1_2_HS,17.0,Ninjas in Pyjamas MAPS 1-2
-sjuush,Ninjas in Pyjamas,MAPS_1_2_HS,15.0,G2 MAPS 1-2
-stavn,Ninjas in Pyjamas,MAPS_1_2_HS,9.0,G2 MAPS 1-2
-xKacpersky,Ninjas in Pyjamas,MAPS_1_2_HS,15.5,G2 MAPS 1-2
-adamb,Ninjas in Pyjamas,MAPS_1_2_HS,16.0,G2 MAPS 1-2
-Krimbo,Ninjas in Pyjamas,MAPS_1_2_HS,14.5,G2 MAPS 1-2
-apocdud,Ground Zero,MAPS_1_2_KILLS,28.5,Abyssal MAPS 1-2
-Omichella,Ground Zero,MAPS_1_2_KILLS,27.5,Abyssal MAPS 1-2
-vision,Ground Zero,MAPS_1_2_KILLS,28.5,Abyssal MAPS 1-2
-sliimey,Ground Zero,MAPS_1_2_KILLS,36.0,Abyssal MAPS 1-2
-Forleks,Abyssal,MAPS_1_2_KILLS,27.5,Ground Zero MAPS 1-2
-dangeR,Abyssal,MAPS_1_2_KILLS,25.5,Ground Zero MAPS 1-2
-vinhy,Abyssal,MAPS_1_2_KILLS,28.5,Ground Zero MAPS 1-2
-blood,Abyssal,MAPS_1_2_KILLS,29.5,Ground Zero MAPS 1-2
-apocdud,Ground Zero,MAPS_1_2_HS,9.5,Abyssal MAPS 1-2
-Omichella,Ground Zero,MAPS_1_2_HS,15.5,Abyssal MAPS 1-2
-vision,Ground Zero,MAPS_1_2_HS,17.0,Abyssal MAPS 1-2
-sliimey,Ground Zero,MAPS_1_2_HS,19.5,Abyssal MAPS 1-2
-Forleks,Abyssal,MAPS_1_2_HS,15.5,Ground Zero MAPS 1-2
-dangeR,Abyssal,MAPS_1_2_HS,13.5,Ground Zero MAPS 1-2
-vinhy,Abyssal,MAPS_1_2_HS,16.5,Ground Zero MAPS 1-2
-blood,Abyssal,MAPS_1_2_HS,11.5,Ground Zero MAPS 1-2
-xfl0ud,FUT,MAPS_1_2_KILLS,29.0,Natus Vincere MAPS 1-2
-dziugss,FUT,MAPS_1_2_KILLS,27.5,Natus Vincere MAPS 1-2
-Dem0N,FUT,MAPS_1_2_KILLS,31.5,Natus Vincere MAPS 1-2
-krabeni,FUT,MAPS_1_2_KILLS,29.5,Natus Vincere MAPS 1-2
-Aleksib,Natus Vincere,MAPS_1_2_KILLS,22.5,FUT MAPS 1-2
-iM,Natus Vincere,MAPS_1_2_KILLS,28.5,FUT MAPS 1-2
-b1t,Natus Vincere,MAPS_1_2_KILLS,31.5,FUT MAPS 1-2
-makazze,Natus Vincere,MAPS_1_2_KILLS,30.5,FUT MAPS 1-2
-SunPayus,FUT,MAPS_1_2_HS,9.5,Natus Vincere MAPS 1-2
-xfl0ud,FUT,MAPS_1_2_HS,16.0,Natus Vincere MAPS 1-2
-dziugss,FUT,MAPS_1_2_HS,14.5,Natus Vincere MAPS 1-2
-Dem0N,FUT,MAPS_1_2_HS,20.5,Natus Vincere MAPS 1-2
-krabeni,FUT,MAPS_1_2_HS,16.0,Natus Vincere MAPS 1-2
-Aleksib,Natus Vincere,MAPS_1_2_HS,10.5,FUT MAPS 1-2
-iM,Natus Vincere,MAPS_1_2_HS,13.5,FUT MAPS 1-2
-b1t,Natus Vincere,MAPS_1_2_HS,18.5,FUT MAPS 1-2
-w0nderful,Natus Vincere,MAPS_1_2_HS,12.5,FUT MAPS 1-2
-makazze,Natus Vincere,MAPS_1_2_HS,15.0,FUT MAPS 1-2
-JamYoung,TYLOO,MAPS_1_2_KILLS,31.5,Avengers MAPS 1-2
-Jee,TYLOO,MAPS_1_2_KILLS,29.5,Avengers MAPS 1-2
-Mercury,TYLOO,MAPS_1_2_KILLS,26.5,Avengers MAPS 1-2
-Zero,TYLOO,MAPS_1_2_KILLS,28.5,Avengers MAPS 1-2
-L1haNg,TYLOO,MAPS_1_2_KILLS,32.0,Avengers MAPS 1-2
-JamYoung,TYLOO,MAPS_1_2_HS,19.5,Avengers MAPS 1-2
-Jee,TYLOO,MAPS_1_2_HS,9.0,Avengers MAPS 1-2
-Mercury,TYLOO,MAPS_1_2_HS,16.5,Avengers MAPS 1-2
-Zero,TYLOO,MAPS_1_2_HS,16.5,Avengers MAPS 1-2
-L1haNg,TYLOO,MAPS_1_2_HS,17.5,Avengers MAPS 1-2
-Kursy,Envy,MAPS_1_2_KILLS,30.5,johnny speeds MAPS 1-2
-Kursy,Envy,MAPS_1_2_HS,18.5,johnny speeds MAPS 1-2
-Maka,Envy,MAPS_1_2_KILLS,30.5,johnny speeds MAPS 1-2
-Maka,Envy,MAPS_1_2_HS,12.5,johnny speeds MAPS 1-2
-Lucky,Envy,MAPS_1_2_KILLS,30.5,johnny speeds MAPS 1-2
-Lucky,Envy,MAPS_1_2_HS,14.5,johnny speeds MAPS 1-2
-Graviti,Envy,MAPS_1_2_KILLS,29.5,johnny speeds MAPS 1-2
-Graviti,Envy,MAPS_1_2_HS,19.0,johnny speeds MAPS 1-2
-misutaaa,Envy,MAPS_1_2_KILLS,28.5,johnny speeds MAPS 1-2
-misutaaa,Envy,MAPS_1_2_HS,17.5,johnny speeds MAPS 1-2
-draken,johnny speeds,MAPS_1_2_KILLS,28.5,Envy MAPS 1-2
-draken,johnny speeds,MAPS_1_2_HS,10.5,Envy MAPS 1-2
-bsover,johnny speeds,MAPS_1_2_KILLS,27.5,Envy MAPS 1-2
-bsover,johnny speeds,MAPS_1_2_HS,14.0,Envy MAPS 1-2
-dex,johnny speeds,MAPS_1_2_KILLS,26.5,Envy MAPS 1-2
-dex,johnny speeds,MAPS_1_2_HS,15.0,Envy MAPS 1-2
-Svedjehed,johnny speeds,MAPS_1_2_KILLS,23.5,Envy MAPS 1-2
-Svedjehed,johnny speeds,MAPS_1_2_HS,12.5,Envy MAPS 1-2
-hampus,johnny speeds,MAPS_1_2_KILLS,23.5,Envy MAPS 1-2
-hampus,johnny speeds,MAPS_1_2_HS,9.0,Envy MAPS 1-2
-ex1st,Betclic,MAPS_1_2_KILLS,31.5,ex-ASTRAL MAPS 1-2
-Qlocuu,Betclic,MAPS_1_2_KILLS,30.5,ex-ASTRAL MAPS 1-2
-Prism,Betclic,MAPS_1_2_KILLS,29.5,ex-ASTRAL MAPS 1-2
-Demho,Betclic,MAPS_1_2_KILLS,29.5,ex-ASTRAL MAPS 1-2
-Brain47,Betclic,MAPS_1_2_KILLS,28.5,ex-ASTRAL MAPS 1-2
-ex1st,Betclic,MAPS_1_2_HS,17.0,ex-ASTRAL MAPS 1-2
-Qlocuu,Betclic,MAPS_1_2_HS,16.0,ex-ASTRAL MAPS 1-2
-Prism,Betclic,MAPS_1_2_HS,14.5,ex-ASTRAL MAPS 1-2
-Demho,Betclic,MAPS_1_2_HS,13.0,ex-ASTRAL MAPS 1-2
-Brain47,Betclic,MAPS_1_2_HS,9.0,ex-ASTRAL MAPS 1-2
-apEX,Vitality,MAPS_1_2_KILLS,24.5,1win MAPS 1-2
-ropz,Vitality,MAPS_1_2_KILLS,31.0,1win MAPS 1-2
-flameZ,Vitality,MAPS_1_2_KILLS,29.5,1win MAPS 1-2
-mezii,Vitality,MAPS_1_2_KILLS,27.5,1win MAPS 1-2
-Ax1le,1win,MAPS_1_2_KILLS,26.0,Vitality MAPS 1-2
-fame,1win,MAPS_1_2_KILLS,25.0,Vitality MAPS 1-2
-nafany,1win,MAPS_1_2_KILLS,22.5,Vitality MAPS 1-2
-BELCHONOKK,1win,MAPS_1_2_KILLS,24.5,Vitality MAPS 1-2
-apEX,Vitality,MAPS_1_2_HS,13.5,1win MAPS 1-2
-ropz,Vitality,MAPS_1_2_HS,16.5,1win MAPS 1-2
-ZywOo,Vitality,MAPS_1_2_HS,15.5,1win MAPS 1-2
-flameZ,Vitality,MAPS_1_2_HS,15.5,1win MAPS 1-2
-mezii,Vitality,MAPS_1_2_HS,14.0,1win MAPS 1-2
-Ax1le,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
-fame,1win,MAPS_1_2_HS,15.5,Vitality MAPS 1-2
-nafany,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
-BELCHONOKK,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
-FalleN,FURIA,MAPS_1_2_KILLS,24.5,Team Spirit MAPS 1-2
-yuurih,FURIA,MAPS_1_2_KILLS,26.0,Team Spirit MAPS 1-2
-KSCERATO,FURIA,MAPS_1_2_KILLS,32.0,Team Spirit MAPS 1-2
-YEKINDAR,FURIA,MAPS_1_2_KILLS,30.0,Team Spirit MAPS 1-2
-magixx,Team Spirit,MAPS_1_2_KILLS,25.0,FURIA MAPS 1-2
-donk,Team Spirit,MAPS_1_2_KILLS,36.0,FURIA MAPS 1-2
-tN1R,Team Spirit,MAPS_1_2_KILLS,27.5,FURIA MAPS 1-2
-zont1x,Team Spirit,MAPS_1_2_KILLS,25.5,FURIA MAPS 1-2
-FalleN,FURIA,MAPS_1_2_HS,12.5,Team Spirit MAPS 1-2
-yuurih,FURIA,MAPS_1_2_HS,11.5,Team Spirit MAPS 1-2
-KSCERATO,FURIA,MAPS_1_2_HS,15.5,Team Spirit MAPS 1-2
-YEKINDAR,FURIA,MAPS_1_2_HS,17.5,Team Spirit MAPS 1-2
-molodoy,FURIA,MAPS_1_2_HS,11.0,Team Spirit MAPS 1-2
-sh1ro,Team Spirit,MAPS_1_2_HS,10.0,FURIA MAPS 1-2
-magixx,Team Spirit,MAPS_1_2_HS,13.0,FURIA MAPS 1-2
-donk,Team Spirit,MAPS_1_2_HS,22.5,FURIA MAPS 1-2
-tN1R,Team Spirit,MAPS_1_2_HS,16.0,FURIA MAPS 1-2
-zont1x,Team Spirit,MAPS_1_2_HS,9.5,FURIA MAPS 1-2
+PLAYER_NAME,TEAM,STAT,LINE,MATCHUP,START_TIME
+r1nkle,G2,MAPS_1_2_KILLS,28.5,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+MATYS,G2,MAPS_1_2_KILLS,28.5,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+huNter-,G2,MAPS_1_2_KILLS,27.5,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+NertZ,G2,MAPS_1_2_KILLS,31.0,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+HeavyGod,G2,MAPS_1_2_KILLS,31.0,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+sjuush,Ninjas in Pyjamas,MAPS_1_2_KILLS,28.5,G2 MAPS 1-2,2026-12-10 03:00
+stavn,Ninjas in Pyjamas,MAPS_1_2_KILLS,29.5,G2 MAPS 1-2,2026-12-10 03:00
+xKacpersky,Ninjas in Pyjamas,MAPS_1_2_KILLS,28.5,G2 MAPS 1-2,2026-12-10 03:00
+adamb,Ninjas in Pyjamas,MAPS_1_2_KILLS,27.5,G2 MAPS 1-2,2026-12-10 03:00
+Krimbo,Ninjas in Pyjamas,MAPS_1_2_KILLS,26.5,G2 MAPS 1-2,2026-12-10 03:00
+r1nkle,G2,MAPS_1_2_HS,9.5,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+MATYS,G2,MAPS_1_2_HS,17.0,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+huNter-,G2,MAPS_1_2_HS,15.0,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+NertZ,G2,MAPS_1_2_HS,16.5,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+HeavyGod,G2,MAPS_1_2_HS,17.0,Ninjas in Pyjamas MAPS 1-2,2026-12-10 03:00
+sjuush,Ninjas in Pyjamas,MAPS_1_2_HS,15.0,G2 MAPS 1-2,2026-12-10 03:00
+stavn,Ninjas in Pyjamas,MAPS_1_2_HS,9.0,G2 MAPS 1-2,2026-12-10 03:00
+xKacpersky,Ninjas in Pyjamas,MAPS_1_2_HS,15.5,G2 MAPS 1-2,2026-12-10 03:00
+adamb,Ninjas in Pyjamas,MAPS_1_2_HS,16.0,G2 MAPS 1-2,2026-12-10 03:00
+Krimbo,Ninjas in Pyjamas,MAPS_1_2_HS,14.5,G2 MAPS 1-2,2026-12-10 03:00
+apocdud,Ground Zero,MAPS_1_2_KILLS,28.5,Abyssal MAPS 1-2,2026-12-10 04:00
+Omichella,Ground Zero,MAPS_1_2_KILLS,27.5,Abyssal MAPS 1-2,2026-12-10 04:00
+vision,Ground Zero,MAPS_1_2_KILLS,28.5,Abyssal MAPS 1-2,2026-12-10 04:00
+sliimey,Ground Zero,MAPS_1_2_KILLS,36.0,Abyssal MAPS 1-2,2026-12-10 04:00
+Forleks,Abyssal,MAPS_1_2_KILLS,27.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+dangeR,Abyssal,MAPS_1_2_KILLS,25.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+vinhy,Abyssal,MAPS_1_2_KILLS,28.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+blood,Abyssal,MAPS_1_2_KILLS,29.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+apocdud,Ground Zero,MAPS_1_2_HS,9.5,Abyssal MAPS 1-2,2026-12-10 04:00
+Omichella,Ground Zero,MAPS_1_2_HS,15.5,Abyssal MAPS 1-2,2026-12-10 04:00
+vision,Ground Zero,MAPS_1_2_HS,17.0,Abyssal MAPS 1-2,2026-12-10 04:00
+sliimey,Ground Zero,MAPS_1_2_HS,19.5,Abyssal MAPS 1-2,2026-12-10 04:00
+Forleks,Abyssal,MAPS_1_2_HS,15.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+dangeR,Abyssal,MAPS_1_2_HS,13.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+vinhy,Abyssal,MAPS_1_2_HS,16.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+blood,Abyssal,MAPS_1_2_HS,11.5,Ground Zero MAPS 1-2,2026-12-10 04:00
+SunPayus,FUT,MAPS_1_2_KILLS,29.5,Natus Vincere MAPS 1-2,2026-12-10 06:00
+xfl0ud,FUT,MAPS_1_2_KILLS,29.0,Natus Vincere MAPS 1-2,2026-12-10 06:00
+dziugss,FUT,MAPS_1_2_KILLS,27.5,Natus Vincere MAPS 1-2,2026-12-10 06:00
+Dem0N,FUT,MAPS_1_2_KILLS,31.5,Natus Vincere MAPS 1-2,2026-12-10 06:00
+krabeni,FUT,MAPS_1_2_KILLS,29.5,Natus Vincere MAPS 1-2,2026-12-10 06:00
+Aleksib,Natus Vincere,MAPS_1_2_KILLS,22.5,FUT MAPS 1-2,2026-12-10 06:00
+iM,Natus Vincere,MAPS_1_2_KILLS,28.5,FUT MAPS 1-2,2026-12-10 06:00
+b1t,Natus Vincere,MAPS_1_2_KILLS,31.5,FUT MAPS 1-2,2026-12-10 06:00
+w0nderful,Natus Vincere,MAPS_1_2_KILLS,32.5,FUT MAPS 1-2,2026-12-10 06:00
+makazze,Natus Vincere,MAPS_1_2_KILLS,30.5,FUT MAPS 1-2,2026-12-10 06:00
+SunPayus,FUT,MAPS_1_2_HS,9.5,Natus Vincere MAPS 1-2,2026-12-10 06:00
+xfl0ud,FUT,MAPS_1_2_HS,16.0,Natus Vincere MAPS 1-2,2026-12-10 06:00
+dziugss,FUT,MAPS_1_2_HS,14.5,Natus Vincere MAPS 1-2,2026-12-10 06:00
+Dem0N,FUT,MAPS_1_2_HS,20.5,Natus Vincere MAPS 1-2,2026-12-10 06:00
+krabeni,FUT,MAPS_1_2_HS,16.0,Natus Vincere MAPS 1-2,2026-12-10 06:00
+Aleksib,Natus Vincere,MAPS_1_2_HS,10.5,FUT MAPS 1-2,2026-12-10 06:00
+iM,Natus Vincere,MAPS_1_2_HS,13.5,FUT MAPS 1-2,2026-12-10 06:00
+b1t,Natus Vincere,MAPS_1_2_HS,18.5,FUT MAPS 1-2,2026-12-10 06:00
+w0nderful,Natus Vincere,MAPS_1_2_HS,12.5,FUT MAPS 1-2,2026-12-10 06:00
+makazze,Natus Vincere,MAPS_1_2_HS,15.0,FUT MAPS 1-2,2026-12-10 06:00
+JamYoung,TYLOO,MAPS_1_2_KILLS,31.5,Avengers MAPS 1-2,2026-12-10 08:00
+Jee,TYLOO,MAPS_1_2_KILLS,29.5,Avengers MAPS 1-2,2026-12-10 08:00
+Mercury,TYLOO,MAPS_1_2_KILLS,26.5,Avengers MAPS 1-2,2026-12-10 08:00
+Zero,TYLOO,MAPS_1_2_KILLS,28.5,Avengers MAPS 1-2,2026-12-10 08:00
+L1haNg,TYLOO,MAPS_1_2_KILLS,32.0,Avengers MAPS 1-2,2026-12-10 08:00
+JamYoung,TYLOO,MAPS_1_2_HS,19.5,Avengers MAPS 1-2,2026-12-10 08:00
+Jee,TYLOO,MAPS_1_2_HS,9.0,Avengers MAPS 1-2,2026-12-10 08:00
+Mercury,TYLOO,MAPS_1_2_HS,16.5,Avengers MAPS 1-2,2026-12-10 08:00
+Zero,TYLOO,MAPS_1_2_HS,16.5,Avengers MAPS 1-2,2026-12-10 08:00
+L1haNg,TYLOO,MAPS_1_2_HS,17.5,Avengers MAPS 1-2,2026-12-10 08:00
+Kursy,Envy,MAPS_1_2_KILLS,30.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+Kursy,Envy,MAPS_1_2_HS,18.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+Maka,Envy,MAPS_1_2_KILLS,30.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+Maka,Envy,MAPS_1_2_HS,12.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+Lucky,Envy,MAPS_1_2_KILLS,30.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+Lucky,Envy,MAPS_1_2_HS,14.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+Graviti,Envy,MAPS_1_2_KILLS,29.0,johnny speeds MAPS 1-2,2026-12-10 09:00
+Graviti,Envy,MAPS_1_2_HS,18.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+misutaaa,Envy,MAPS_1_2_KILLS,28.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+misutaaa,Envy,MAPS_1_2_HS,17.5,johnny speeds MAPS 1-2,2026-12-10 09:00
+draken,johnny speeds,MAPS_1_2_KILLS,28.5,Envy MAPS 1-2,2026-12-10 09:00
+draken,johnny speeds,MAPS_1_2_HS,10.5,Envy MAPS 1-2,2026-12-10 09:00
+bsover,johnny speeds,MAPS_1_2_KILLS,27.5,Envy MAPS 1-2,2026-12-10 09:00
+bsover,johnny speeds,MAPS_1_2_HS,14.0,Envy MAPS 1-2,2026-12-10 09:00
+dex,johnny speeds,MAPS_1_2_KILLS,26.5,Envy MAPS 1-2,2026-12-10 09:00
+dex,johnny speeds,MAPS_1_2_HS,15.0,Envy MAPS 1-2,2026-12-10 09:00
+Svedjehed,johnny speeds,MAPS_1_2_KILLS,23.5,Envy MAPS 1-2,2026-12-10 09:00
+Svedjehed,johnny speeds,MAPS_1_2_HS,12.5,Envy MAPS 1-2,2026-12-10 09:00
+hampus,johnny speeds,MAPS_1_2_KILLS,23.5,Envy MAPS 1-2,2026-12-10 09:00
+hampus,johnny speeds,MAPS_1_2_HS,9.0,Envy MAPS 1-2,2026-12-10 09:00
+ex1st,Betclic,MAPS_1_2_KILLS,31.5,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Qlocuu,Betclic,MAPS_1_2_KILLS,30.5,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Prism,Betclic,MAPS_1_2_KILLS,29.5,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Demho,Betclic,MAPS_1_2_KILLS,29.5,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Brain47,Betclic,MAPS_1_2_KILLS,28.5,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+ex1st,Betclic,MAPS_1_2_HS,17.0,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Qlocuu,Betclic,MAPS_1_2_HS,16.0,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Prism,Betclic,MAPS_1_2_HS,14.5,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Demho,Betclic,MAPS_1_2_HS,13.0,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+Brain47,Betclic,MAPS_1_2_HS,9.0,ex-ASTRAL MAPS 1-2,2026-12-10 12:00
+doc,DENDELE,MAPS_1_2_KILLS,33.5,ShindeN MAPS 1-2,2026-12-10 16:00
+doc,DENDELE,MAPS_1_2_HS,17.5,ShindeN MAPS 1-2,2026-12-10 16:00
+koala,DENDELE,MAPS_1_2_KILLS,31.5,ShindeN MAPS 1-2,2026-12-10 16:00
+koala,DENDELE,MAPS_1_2_HS,14.5,ShindeN MAPS 1-2,2026-12-10 16:00
+rdnzao,DENDELE,MAPS_1_2_KILLS,30.5,ShindeN MAPS 1-2,2026-12-10 16:00
+rdnzao,DENDELE,MAPS_1_2_HS,16.5,ShindeN MAPS 1-2,2026-12-10 16:00
+maxxkor,DENDELE,MAPS_1_2_KILLS,26.5,ShindeN MAPS 1-2,2026-12-10 16:00
+gafolo,DENDELE,MAPS_1_2_KILLS,24.5,ShindeN MAPS 1-2,2026-12-10 16:00
+gafolo,DENDELE,MAPS_1_2_HS,11.5,ShindeN MAPS 1-2,2026-12-10 16:00
+ivz,ShindeN,MAPS_1_2_KILLS,29.5,DENDELE MAPS 1-2,2026-12-10 16:00
+ivz,ShindeN,MAPS_1_2_HS,10.5,DENDELE MAPS 1-2,2026-12-10 16:00
+-guty,ShindeN,MAPS_1_2_KILLS,28.5,DENDELE MAPS 1-2,2026-12-10 16:00
+-guty,ShindeN,MAPS_1_2_HS,17.5,DENDELE MAPS 1-2,2026-12-10 16:00
+abizz,ShindeN,MAPS_1_2_KILLS,26.5,DENDELE MAPS 1-2,2026-12-10 16:00
+abizz,ShindeN,MAPS_1_2_HS,15.5,DENDELE MAPS 1-2,2026-12-10 16:00
+Tom1jed,ShindeN,MAPS_1_2_KILLS,25.5,DENDELE MAPS 1-2,2026-12-10 16:00
+Tom1jed,ShindeN,MAPS_1_2_HS,17.0,DENDELE MAPS 1-2,2026-12-10 16:00
+naz,ShindeN,MAPS_1_2_KILLS,25.5,DENDELE MAPS 1-2,2026-12-10 16:00
+naz,ShindeN,MAPS_1_2_HS,16.5,DENDELE MAPS 1-2,2026-12-10 16:00
+apEX,Vitality,MAPS_1_2_KILLS,24.5,1win MAPS 1-2,2026-12-11 03:00
+ropz,Vitality,MAPS_1_2_KILLS,31.0,1win MAPS 1-2,2026-12-11 03:00
+ZywOo,Vitality,MAPS_1_2_KILLS,35.5,1win MAPS 1-2,2026-12-11 03:00
+flameZ,Vitality,MAPS_1_2_KILLS,29.5,1win MAPS 1-2,2026-12-11 03:00
+mezii,Vitality,MAPS_1_2_KILLS,27.5,1win MAPS 1-2,2026-12-11 03:00
+Ax1le,1win,MAPS_1_2_KILLS,26.0,Vitality MAPS 1-2,2026-12-11 03:00
+ArtFr0st,1win,MAPS_1_2_KILLS,26.0,Vitality MAPS 1-2,2026-12-11 03:00
+fame,1win,MAPS_1_2_KILLS,25.0,Vitality MAPS 1-2,2026-12-11 03:00
+nafany,1win,MAPS_1_2_KILLS,22.5,Vitality MAPS 1-2,2026-12-11 03:00
+BELCHONOKK,1win,MAPS_1_2_KILLS,24.5,Vitality MAPS 1-2,2026-12-11 03:00
+apEX,Vitality,MAPS_1_2_HS,13.5,1win MAPS 1-2,2026-12-11 03:00
+ropz,Vitality,MAPS_1_2_HS,16.5,1win MAPS 1-2,2026-12-11 03:00
+ZywOo,Vitality,MAPS_1_2_HS,15.5,1win MAPS 1-2,2026-12-11 03:00
+flameZ,Vitality,MAPS_1_2_HS,15.5,1win MAPS 1-2,2026-12-11 03:00
+mezii,Vitality,MAPS_1_2_HS,14.5,1win MAPS 1-2,2026-12-11 03:00
+Ax1le,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2,2026-12-11 03:00
+fame,1win,MAPS_1_2_HS,15.5,Vitality MAPS 1-2,2026-12-11 03:00
+nafany,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2,2026-12-11 03:00
+BELCHONOKK,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2,2026-12-11 03:00
+FalleN,FURIA,MAPS_1_2_KILLS,24.5,Team Spirit MAPS 1-2,2026-12-11 06:00
+yuurih,FURIA,MAPS_1_2_KILLS,26.0,Team Spirit MAPS 1-2,2026-12-11 06:00
+KSCERATO,FURIA,MAPS_1_2_KILLS,32.0,Team Spirit MAPS 1-2,2026-12-11 06:00
+YEKINDAR,FURIA,MAPS_1_2_KILLS,30.0,Team Spirit MAPS 1-2,2026-12-11 06:00
+molodoy,FURIA,MAPS_1_2_KILLS,33.0,Team Spirit MAPS 1-2,2026-12-11 06:00
+sh1ro,Team Spirit,MAPS_1_2_KILLS,30.5,FURIA MAPS 1-2,2026-12-11 06:00
+magixx,Team Spirit,MAPS_1_2_KILLS,25.0,FURIA MAPS 1-2,2026-12-11 06:00
+donk,Team Spirit,MAPS_1_2_KILLS,36.0,FURIA MAPS 1-2,2026-12-11 06:00
+tN1R,Team Spirit,MAPS_1_2_KILLS,27.5,FURIA MAPS 1-2,2026-12-11 06:00
+zont1x,Team Spirit,MAPS_1_2_KILLS,25.5,FURIA MAPS 1-2,2026-12-11 06:00
+FalleN,FURIA,MAPS_1_2_HS,12.5,Team Spirit MAPS 1-2,2026-12-11 06:00
+yuurih,FURIA,MAPS_1_2_HS,11.5,Team Spirit MAPS 1-2,2026-12-11 06:00
+KSCERATO,FURIA,MAPS_1_2_HS,15.5,Team Spirit MAPS 1-2,2026-12-11 06:00
+YEKINDAR,FURIA,MAPS_1_2_HS,17.5,Team Spirit MAPS 1-2,2026-12-11 06:00
+molodoy,FURIA,MAPS_1_2_HS,11.0,Team Spirit MAPS 1-2,2026-12-11 06:00
+sh1ro,Team Spirit,MAPS_1_2_HS,10.0,FURIA MAPS 1-2,2026-12-11 06:00
+magixx,Team Spirit,MAPS_1_2_HS,13.0,FURIA MAPS 1-2,2026-12-11 06:00
+donk,Team Spirit,MAPS_1_2_HS,22.5,FURIA MAPS 1-2,2026-12-11 06:00
+tN1R,Team Spirit,MAPS_1_2_HS,16.0,FURIA MAPS 1-2,2026-12-11 06:00
+zont1x,Team Spirit,MAPS_1_2_HS,9.5,FURIA MAPS 1-2,2026-12-11 06:00
