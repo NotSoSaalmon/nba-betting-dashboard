@@ -90,15 +90,15 @@ def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team
         if not k_rows.empty:
             k_line = float(next(iter(k_rows["LINE"])))
             overall_kpr = ((k_line * 0.75) + (28.5 * 0.25)) / 42.5
-        if not hs_rows.empty and not k_rows.empty:
+        if not hs_rows.empty:
             hs_line = float(next(iter(hs_rows["LINE"])))
-            k_line = float(next(iter(k_rows["LINE"])))
+            k_line = float(next(iter(k_rows["LINE"]))) if not k_rows.empty else (overall_kpr * 42.5)
             implied_hs = (hs_line / max(15.0, k_line)) * 100.0
-            # Do NOT regress AWPers (<40% HS) toward the 48% rifler mean — keep their true role HS%
-            if implied_hs < 40.0:
-                overall_hs = implied_hs * 0.98
+            # Keep true role HS% for AWPers (<40% HS or hs_line <= 11.5) instead of pulling toward 48.5% rifler mean
+            if implied_hs < 40.0 or hs_line <= 11.5:
+                overall_hs = implied_hs * 0.99
             else:
-                overall_hs = (implied_hs * 0.92) + (48.5 * 0.08)
+                overall_hs = (implied_hs * 0.93) + (48.5 * 0.07)
 
     weighted_total = 0.0
     bad_map_notes = []
