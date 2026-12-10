@@ -22,8 +22,8 @@ def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
         w2 = float(t2.loc[mp, "MAP_WIN_PCT"]) if (not t2.empty and mp in t2.index) else 50.0
 
         # Heavily discount likely perma-bans (<10% play rate), boost strong home picks across all 8 maps
-        if p1 < 10.0 or p2 < 10.0:
-            score = max(1.0, (p1 + p2) * 0.10)
+        if p1 == 0.0 and p2 == 0.0:
+            score = 5.0
         else:
             t1_pick = (p1 * 0.65) + (w1 * 0.35)
             t2_pick = (p2 * 0.65) + (w2 * 0.35)
