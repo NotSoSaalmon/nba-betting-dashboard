@@ -565,7 +565,7 @@ with tab_cs2:
             filtered_slip, team_cnt = [], {}
             for _, sr in cand_cs2.iterrows():
                 tm_k = str(sr["Team"]).strip()
-                if team_cnt.get(tm_k, 0) >= 2:
+                if team_cnt.get(tm_k, 0) >= 1:
                     continue
                 team_cnt[tm_k] = team_cnt.get(tm_k, 0) + 1
                 filtered_slip.append(sr)
