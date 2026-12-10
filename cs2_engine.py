@@ -37,8 +37,10 @@ def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
         probs = [(mp, round(s / total_score, 4)) for mp, s in raw_weights]
 
     probs.sort(key=lambda x: x[1], reverse=True)
+    if probs[0][1] == probs[-1][1]:
+        return probs, "⚖️ Even Pool (No Veto History)"
     top2_str = " • ".join([f"{mp} ({int(round(pr * 100))}%)" for mp, pr in probs[:2]])
-    return probs, f"🗺️ Top Veto: {top2_str}"
+    return probs, f"🗺️ Top Veto: {top2_str}" 
 
 def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team_maps_df, player_maps_df, locked_maps=None):
     """
