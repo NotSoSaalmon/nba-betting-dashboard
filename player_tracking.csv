@@ -4,7 +4,7 @@ AJ Green,2.1,5.7,1.2,1.9
 AJ Johnson,1.5,3.0,0.6,0.7
 Aaron Gordon,4.9,8.7,2.4,4.3
 Aaron Nesmith,3.6,8.6,2.4,4.0
-Aaron Wiggins,3.7,7.2,2.3,4.1
+Aaron Wiggins,3.7,7.2,2.3,4.2
 Ace Bailey,6.0,9.9,2.0,3.3
 Aday Mara,7.5,13.1,1.8,3.3
 Adem Bona,4.6,9.4,0.8,0.8
@@ -34,7 +34,7 @@ Austin Reaves,4.1,7.9,4.5,9.9
 Ayo Dosunmu,4.1,7.3,3.6,7.0
 Baba Miller,3.0,5.5,0.8,1.2
 Bam Adebayo,8.3,13.8,3.6,6.2
-Baylor Scheierman,3.9,6.6,1.4,3.1
+Baylor Scheierman,3.8,6.5,1.4,3.0
 Ben Saraf,1.5,3.5,1.0,2.0
 Ben Sheppard,1.0,3.0,0.0,1.0
 Bennedict Mathurin,2.6,4.8,1.1,2.1
@@ -67,7 +67,7 @@ Caleb Love,1.0,1.7,0.2,0.2
 Caleb Martin,4.1,8.2,2.7,5.0
 Caleb Wilson,6.2,10.4,1.9,3.6
 Cam Christie,1.0,1.7,0.2,0.3
-Cam Spencer,3.5,5.5,5.7,9.8
+Cam Spencer,3.6,5.8,5.7,10.0
 Cam Thomas,1.5,3.5,2.3,4.7
 Cam Whitmore,2.0,2.5,0.3,1.0
 Cameron Boozer,9.2,14.9,5.3,8.3
@@ -77,7 +77,7 @@ Caris LeVert,1.7,3.0,0.8,1.1
 Carson Cooper,2.3,6.0,1.0,0.7
 Carter Bryant,3.1,6.4,0.8,1.6
 Cason Wallace,2.7,6.3,1.3,2.3
-Cedric Coward,8.0,13.0,3.2,6.5
+Cedric Coward,8.0,13.0,3.3,6.5
 Chaney Johnson,2.8,5.9,0.9,2.2
 Charles Bassey,7.4,12.8,0.9,1.7
 Chaz Lanier,1.8,2.8,0.3,0.4
@@ -95,7 +95,7 @@ Collin Gillespie,3.4,8.0,3.8,7.4
 Collin Murray-Boyles,5.3,10.7,1.6,3.0
 Collin Sexton,2.2,4.5,2.2,3.7
 Cooper Flagg,6.5,12.0,6.9,13.2
-Corey Kispert,3.3,5.2,1.1,1.7
+Corey Kispert,3.7,5.5,1.0,1.6
 Craig Porter Jr.,2.4,4.4,1.6,2.8
 DaRon Holmes II,1.0,2.0,0.3,0.3
 Daeqwon Plowden,1.9,4.9,0.3,0.3
@@ -109,10 +109,10 @@ Danny Wolf,5.8,9.9,2.1,3.5
 Darius Acuff Jr.,3.6,6.3,6.9,12.1
 Darius Garland,2.6,5.1,6.7,12.0
 Darryn Peterson,4.2,8.3,3.9,7.4
-David Jones Garcia,1.0,1.0,0.0,0.5
+David Jones Garcia,1.5,2.0,0.0,0.4
 Davion Mitchell,2.7,5.7,8.9,15.2
 Day'Ron Sharpe,7.5,15.9,4.1,5.4
-De'Aaron Fox,4.3,8.0,5.7,11.7
+De'Aaron Fox,4.2,8.0,5.8,12.0
 De'Andre Hunter,4.7,9.9,2.2,3.4
 De'Anthony Melton,3.9,7.6,3.2,6.3
 DeAndre Jordan,6.2,9.7,0.8,1.3
@@ -124,11 +124,11 @@ Deni Avdija,7.2,12.3,6.0,11.7
 Dennis Schröder,3.4,5.9,4.5,9.6
 Derik Queen,7.4,13.6,2.0,3.6
 Derrick Jones Jr.,4.5,7.6,1.1,2.0
-Derrick White,3.3,7.4,5.0,7.9
+Derrick White,3.2,7.4,5.0,7.9
 Desmond Bane,3.7,7.4,3.0,6.2
 Devin Booker,3.1,7.2,5.2,9.5
 Devin Carter,2.0,4.5,0.5,2.5
-Devin Vassell,3.8,7.4,3.0,6.0
+Devin Vassell,3.8,7.3,3.1,6.3
 Dillon Brooks,3.6,7.0,2.4,4.0
 Dillon Mitchell,0.0,0.0,0.0,0.0
 Domantas Sabonis,13.1,22.8,5.2,8.7
@@ -142,8 +142,8 @@ Dru Smith,2.0,3.7,1.1,1.5
 Duncan Robinson,2.0,4.7,2.1,3.6
 Duop Reath,2.0,3.0,0.0,0.0
 Dylan Cardwell,4.8,10.3,0.8,1.1
-Dylan Harper,5.1,8.4,4.5,8.3
-Dyson Daniels,8.4,14.8,5.7,10.5
+Dylan Harper,4.9,8.0,4.3,7.9
+Dyson Daniels,8.5,15.3,5.6,10.6
 Ebuka Okorie,2.0,2.0,0.6,1.4
 Egor Dëmin,2.4,5.4,3.0,5.5
 Elijah Harkless,1.9,3.9,3.0,4.0
@@ -167,10 +167,10 @@ Grant Williams,3.1,7.9,0.6,2.0
 Grayson Allen,3.4,5.8,3.2,6.9
 Gui Santos,4.3,7.6,1.7,3.5
 Hannes Steinbach,5.0,8.6,0.6,1.0
-Harrison Barnes,2.3,3.9,0.8,1.5
+Harrison Barnes,2.3,4.2,0.9,1.6
 Harrison Ingram,0.0,0.0,0.0,0.0
 Herbert Jones,3.1,5.8,1.7,3.6
-Hugo González,3.0,5.2,0.8,1.4
+Hugo González,2.9,5.1,0.8,1.4
 Immanuel Quickley,3.7,7.1,7.2,12.1
 Isaac Jones,3.0,3.0,0.2,0.2
 Isaac Okoro,3.1,6.6,1.8,3.5
@@ -180,7 +180,7 @@ Isaiah Evans,1.0,1.5,0.3,0.1
 Isaiah Hartenstein,11.1,19.3,3.6,5.7
 Isaiah Jackson,4.9,10.6,1.6,2.5
 Isaiah Joe,2.6,6.1,2.2,4.0
-Isaiah Stewart,4.0,9.8,0.8,1.3
+Isaiah Stewart,4.1,9.8,0.7,1.3
 Ivica Zubac,9.7,17.9,1.8,3.5
 Ja Morant,3.0,7.6,5.0,10.1
 Ja'Kobe Walter,3.8,7.7,2.0,3.3
@@ -192,14 +192,14 @@ Jaden Bradley,1.0,1.8,0.9,1.5
 Jaden Hardy,1.3,1.7,0.5,0.6
 Jaden McDaniels,6.6,11.0,3.7,5.7
 Jae'Sean Tate,2.0,3.0,0.3,0.8
-Jahmai Mashack,2.9,5.7,1.2,1.8
+Jahmai Mashack,2.8,5.5,1.3,1.7
 Jaime Jaquez Jr.,5.4,9.6,2.9,5.6
 Jake LaRavia,4.4,8.3,1.9,2.5
 Jakob Poeltl,7.5,14.8,2.1,3.3
 Jalen Brunson,3.1,7.5,6.0,12.1
 Jalen Duren,7.5,11.5,2.0,3.0
 Jalen Green,3.7,7.8,2.9,5.0
-Jalen Johnson,9.4,15.1,6.5,10.7
+Jalen Johnson,9.3,15.1,6.4,10.7
 Jalen Pickett,1.3,2.0,0.8,1.5
 Jalen Slawson,3.6,6.5,1.3,2.3
 Jalen Smith,7.4,14.1,2.4,3.6
@@ -219,7 +219,7 @@ Jaron Pierre Jr.,2.8,5.2,0.1,1.1
 Jarred Vanderbilt,3.5,6.4,0.9,1.7
 Jarrett Allen,8.8,15.3,1.9,3.4
 Jase Richardson,1.8,4.9,1.9,3.4
-Javon Small,2.9,4.7,4.1,6.6
+Javon Small,2.9,4.6,4.1,6.4
 Javonte Green,2.9,5.6,0.4,0.6
 Jaxson Hayes,6.8,13.0,1.7,3.3
 Jay Huff,3.3,6.9,0.7,1.2
@@ -230,7 +230,7 @@ Jaylin Sellers,2.0,4.0,1.9,3.4
 Jaylin Williams,3.8,7.6,1.4,1.9
 Jaylon Tyson,3.8,7.1,2.3,3.6
 Jayson Kent,1.7,3.6,0.3,0.9
-Jayson Tatum,7.1,10.7,6.9,12.8
+Jayson Tatum,7.2,10.8,6.7,12.5
 Jerami Grant,2.4,4.2,1.8,2.7
 Jeremiah Fears,4.9,9.3,5.6,9.5
 Jericho Sims,2.6,5.4,0.4,0.8
@@ -248,7 +248,7 @@ Jonathan Mogbo,3.7,6.3,0.8,1.2
 Jordan Clarkson,1.8,3.7,0.4,1.1
 Jordan Goodwin,4.4,8.9,2.8,4.7
 Jordan Hawkins,2.0,4.7,1.2,2.2
-Jordan McLaughlin,2.1,3.3,1.4,3.8
+Jordan McLaughlin,2.0,3.2,1.3,3.6
 Jordan Poole,2.1,3.6,2.8,5.5
 Jordan Walsh,3.3,5.8,0.4,1.0
 Jose Alvarado,1.7,2.7,1.9,3.8
@@ -260,7 +260,7 @@ Josh Minott,2.4,4.1,0.3,0.8
 Josh Okogie,3.1,7.4,1.0,2.0
 Joshua Jefferson,0.0,0.0,0.0,0.0
 Jrue Holiday,4.0,7.3,4.5,7.9
-Julian Champagnie,4.9,8.2,1.7,3.0
+Julian Champagnie,5.0,8.4,1.7,3.0
 Julian Reese,1.5,3.8,0.2,0.3
 Julian Strawther,3.0,5.6,2.2,2.2
 Julius Randle,6.3,11.9,4.6,9.5
@@ -275,7 +275,7 @@ Kawhi Leonard,7.5,13.5,1.5,6.0
 Keaton Wagler,3.3,5.9,2.6,5.0
 Keegan Murray,4.6,8.2,1.6,2.5
 Kel'el Ware,7.9,13.7,1.2,1.8
-Keldon Johnson,5.3,9.4,2.3,4.1
+Keldon Johnson,5.2,9.2,2.2,4.1
 Kelly Oubre Jr.,3.7,8.2,1.2,1.7
 Kenrich Williams,4.0,7.6,1.4,2.7
 Kentavious Caldwell-Pope,3.0,5.3,1.5,2.5
@@ -297,7 +297,7 @@ Kobe Bufkin,0.0,0.0,0.0,0.0
 Kobe Sanders,3.0,5.8,1.9,3.7
 Kon Knueppel,0.0,0.0,0.0,1.0
 Kris Dunn,4.1,7.7,3.8,7.8
-Kris Murray,3.1,6.2,1.2,2.5
+Kris Murray,2.9,6.5,1.2,2.5
 Kyle Anderson,2.3,3.0,1.5,2.3
 Kyle Filipowski,4.8,7.4,1.0,1.5
 Kyle Kuzma,5.3,9.0,2.3,4.4
@@ -343,7 +343,7 @@ Mike Conley,2.2,3.6,1.6,3.6
 Mikel Brown Jr.,2.3,4.6,3.7,6.8
 Miles Bridges,7.0,11.3,3.1,4.9
 Miles McBride,2.1,4.7,1.1,2.4
-Mitchell Robinson,5.5,11.4,0.8,1.2
+Mitchell Robinson,6.0,11.9,0.7,1.2
 Mo Bamba,6.6,13.9,0.9,1.8
 Mohamed Diawara,2.5,4.7,1.2,1.5
 Morez Johnson Jr.,4.7,10.4,1.5,2.8
@@ -356,11 +356,11 @@ Naji Marshall,2.7,5.7,3.3,5.8
 Nate Ament,3.1,6.8,0.6,1.4
 Nate Bittle,0.0,0.0,0.0,1.0
 Naz Reid,8.2,13.9,2.3,5.4
-Neemias Queta,7.3,16.2,1.9,3.3
+Neemias Queta,7.3,16.1,1.9,3.3
 Nic Claxton,4.2,11.3,1.2,1.8
 Nick Martinelli,2.0,2.8,0.3,0.3
 Nick Richards,1.3,3.0,0.1,0.1
-Nickeil Alexander-Walker,3.3,7.4,2.8,4.4
+Nickeil Alexander-Walker,3.4,7.5,2.9,4.3
 Nikola Jokić,11.2,20.9,9.0,15.3
 Nikola Jović,3.0,5.4,2.2,2.7
 Nikola Topić,4.0,11.0,1.3,3.3
@@ -373,8 +373,8 @@ Norchad Omier,4.4,7.3,1.3,1.9
 Norman Powell,2.8,5.3,2.4,4.7
 OG Anunoby,5.5,10.1,2.2,4.7
 Obi Toppin,3.8,6.2,1.4,2.2
-Olivier-Maxence Prosper,2.7,4.7,0.5,1.2
-Onyeka Okongwu,7.9,13.1,2.4,4.7
+Olivier-Maxence Prosper,2.6,4.9,0.5,1.3
+Onyeka Okongwu,8.1,13.3,2.6,5.0
 Oscar Tshiebwe,4.5,8.6,0.8,0.8
 Oso Ighodaro,5.0,11.9,3.3,4.3
 Ousmane Dieng,3.7,6.9,2.6,4.5
@@ -385,16 +385,16 @@ Paolo Banchero,6.5,14.0,7.5,10.0
 Pascal Siakam,5.8,10.7,3.5,6.1
 Pat Spencer,2.5,3.5,0.8,1.6
 Patrick Williams,3.3,6.9,1.3,2.1
-Paul George,5.3,9.7,3.9,6.6
+Paul George,5.3,9.9,3.9,6.7
 Paul Reed,6.9,13.0,2.1,3.7
-Payton Pritchard,2.9,5.7,4.2,8.6
+Payton Pritchard,2.9,5.8,4.2,8.5
 Pelle Larsson,3.3,7.8,3.3,5.5
 Pete Nance,3.3,6.7,1.7,2.7
 Peyton Watson,4.5,8.2,2.3,2.8
 Precious Achiuwa,5.7,11.8,1.2,1.8
 Quentin Grimes,3.2,6.5,3.0,5.1
 Quenton Jackson,3.2,5.8,2.7,4.3
-Quinten Post,2.4,4.8,0.3,1.1
+Quinten Post,2.3,4.7,0.3,1.1
 RJ Barrett,6.4,10.6,4.3,8.7
 Rasheer Fleming,1.3,3.3,0.1,0.3
 RayJ Dennis,2.5,4.0,2.4,2.4
@@ -415,13 +415,13 @@ Ryan Kalkbrenner,4.9,10.6,1.4,2.5
 Ryan Nembhard,1.4,3.0,2.5,4.3
 Ryan Rollins,4.7,8.7,4.3,9.4
 Saddiq Bey,4.9,8.5,2.7,4.1
-Sam Hauser,3.0,6.1,1.1,2.2
+Sam Hauser,3.0,6.0,1.1,2.1
 Sam Merrill,2.9,6.4,2.1,3.6
 Sandro Mamukelashvili,4.3,7.5,1.5,3.0
 Santi Aldama,3.8,6.2,0.8,1.8
 Scoot Henderson,2.8,6.1,2.0,3.7
 Scottie Barnes,6.6,12.2,5.3,9.3
-Scotty Pippen Jr.,2.8,4.3,2.2,4.2
+Scotty Pippen Jr.,2.4,4.2,2.0,4.5
 Sergio de Larrea,2.7,5.0,1.3,3.5
 Shai Gilgeous-Alexander,4.3,8.4,5.4,10.1
 Sidy Cissoko,3.8,6.7,1.8,3.8
@@ -429,15 +429,15 @@ Simone Fontecchio,3.1,5.0,0.6,0.8
 Sion James,3.7,6.7,2.7,5.1
 Spencer Jones,2.1,4.9,0.7,1.0
 Stephen Curry,3.9,7.8,3.8,7.1
-Stephon Castle,5.6,9.4,6.5,11.6
+Stephon Castle,5.5,9.3,6.4,11.4
 Steven Adams,4.3,9.1,1.0,1.5
 Svi Mykhailiuk,2.9,4.2,1.7,3.3
 T.J. McConnell,2.4,3.8,4.8,9.6
 Tacko Fall,2.3,5.3,0.1,0.4
 Tari Eason,5.9,10.0,1.7,3.0
-Tarris Reed Jr.,3.7,6.5,0.3,0.5
+Tarris Reed Jr.,3.9,6.8,0.3,0.5
 Taurean Prince,2.0,6.0,0.3,0.3
-Taylor Hendricks,3.8,7.2,0.8,1.3
+Taylor Hendricks,4.0,7.4,0.9,1.4
 Terance Mann,1.3,4.1,0.8,1.5
 Terrence Shannon Jr,3.2,6.7,3.0,5.0
 Thomas Bryant,4.7,8.7,0.6,1.1
@@ -470,7 +470,7 @@ Tyrese Maxey,3.4,6.2,5.7,10.1
 Tyrese Proctor,3.0,5.9,2.4,4.7
 Tyus Jones,1.6,2.0,1.9,3.9
 VJ Edgecombe,6.0,10.1,4.6,7.1
-Victor Wembanyama,12.2,21.9,3.1,4.6
+Victor Wembanyama,12.3,21.7,3.0,4.6
 Vít Krejčí,2.8,4.3,1.1,2.3
 Walker Kessler,11.1,21.6,1.9,2.6
 Walter Clayton Jr.,2.9,4.4,3.0,5.1
@@ -483,11 +483,11 @@ Yaxel Lendeborg,7.5,12.1,3.6,7.6
 Yves Missi,8.6,16.8,1.3,1.8
 Zaccharie Risacher,4.8,9.5,1.2,2.1
 Zach Collins,2.5,6.4,1.1,1.2
-Zach Edey,6.9,14.1,0.8,1.2
+Zach Edey,7.1,14.1,0.8,1.3
 Zach LaVine,4.0,6.7,2.6,5.1
 Zack Austin,0.0,0.0,0.5,0.5
 Zeke Nnaji,1.0,2.0,0.2,0.4
 Ziaire Williams,2.8,5.4,1.6,2.5
 Zion Williamson,5.9,10.5,3.0,6.0
-Zuby Ejiofor,3.8,9.5,1.4,2.1
+Zuby Ejiofor,3.6,9.3,1.4,2.1
 Zyon Pullin,1.7,3.3,1.0,2.3
