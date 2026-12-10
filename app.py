@@ -489,61 +489,63 @@ with tab_nfl:
 
 with tab_cs2:
     st.header("🎮 CS2 Player Props & Automatic BO3 Map Veto Engine")
-    st.caption("Automatically predicts BO3 Map Vetoes from team pick/ban histories & weights player KPR and Headshot % across likely maps")
+    st.caption("Auto-synced with live PrizePicks CS2 lines & BO3 Map Veto pool weights")
 
     cs2_matches = pd.read_csv("cs2_matches.csv") if (os.path.exists("cs2_matches.csv") and os.path.getsize("cs2_matches.csv") > 5) else pd.DataFrame()
     cs2_tmaps = pd.read_csv("cs2_team_maps.csv") if (os.path.exists("cs2_team_maps.csv") and os.path.getsize("cs2_team_maps.csv") > 5) else pd.DataFrame()
     cs2_pmaps = pd.read_csv("cs2_player_maps.csv") if (os.path.exists("cs2_player_maps.csv") and os.path.getsize("cs2_player_maps.csv") > 5) else pd.DataFrame()
+    cs2_odds = pd.read_csv("cs2_odds.csv") if (os.path.exists("cs2_odds.csv") and os.path.getsize("cs2_odds.csv") > 5) else pd.DataFrame()
 
-    with st.expander("📝 Enter / Update PrizePicks CS2 Lines (Tap to Grade Custom Props)"):
-        c_p1, c_p2, c_p3, c_p4 = st.columns([2, 2, 1, 1])
-        in_pl = c_p1.text_input("CS2 Player Name (e.g. m0NESY)", key="cs2_in_pl")
-        in_st = c_p2.selectbox("Stat", ["MAPS_1_2_KILLS", "MAPS_1_2_HS", "MAPS_1_3_KILLS"], key="cs2_in_st")
-        in_ln = c_p3.number_input("PrizePicks Line", value=28.5, step=0.5, key="cs2_in_ln")
-        if c_p4.button("Add Line", key="cs2_add_btn") and in_pl.strip():
-            ex_o = pd.read_csv("cs2_odds.csv") if (os.path.exists("cs2_odds.csv") and os.path.getsize("cs2_odds.csv") > 5) else pd.DataFrame(columns=["PLAYER_NAME", "TEAM", "STAT", "LINE", "MATCHUP"])
-            new_r = pd.DataFrame([{"PLAYER_NAME": in_pl.strip(), "TEAM": "", "STAT": in_st, "LINE": in_ln, "MATCHUP": "Custom PrizePicks Line"}])
-            pd.concat([ex_o, new_r], ignore_index=True).drop_duplicates(subset=["PLAYER_NAME", "STAT"], keep="last").to_csv("cs2_odds.csv", index=False)
-            st.rerun()
-
-    if cs2_matches.empty or cs2_pmaps.empty:
-        st.info("No upcoming CS2 matches loaded yet. Run `fetch_cs2_data.py` in Terminal to pull live CS2 slates.")
+    if cs2_odds.empty:
+        st.info("No active PrizePicks CS2 lines loaded yet. Run `fetch_cs2_chrome.py` in Terminal to sync live lines.")
     else:
         cs2_rows = []
-        for _, m_row in cs2_matches.iterrows():
-            for tid, oid in [(m_row["TEAM_1_ID"], m_row["TEAM_2_ID"]), (m_row["TEAM_2_ID"], m_row["TEAM_1_ID"])]:
-                t_players = cs2_pmaps[cs2_pmaps["TEAM_ID"] == tid]["PLAYER_NAME"].unique()
-                for p_name in t_players:
-                    p_sub = cs2_pmaps[cs2_pmaps["PLAYER_NAME"] == p_name]
-                    base_k = round(float(next(iter(p_sub["OVERALL_KPR"]))) * 43.0, 0) - 0.5
-                    base_hs = round(float(next(iter(p_sub["OVERALL_KPR"]))) * (float(next(iter(p_sub["OVERALL_HS_PCT"]))) / 100.0) * 43.0, 0) - 0.5
-                    for st_code, l_val in [("MAPS_1_2_KILLS", base_k), ("MAPS_1_2_HS", base_hs)]:
-                        res = calculate_cs2_projection(p_name, tid, oid, st_code, l_val, cs2_tmaps, cs2_pmaps)
-                        if res:
-                            cs2_rows.append({
-                                "Player": p_name,
-                                "Match": f"{m_row['TEAM_1']} vs {m_row['TEAM_2']}",
-                                "Stat": st_code,
-                                "Pick": res["Lean"],
-                                "Baseline": l_val,
-                                "Proj": res["Proj"],
-                                "Win Prob": f"{res['WinProb']:.1f}%",
-                                "Predicted Veto": res["Veto"],
-                                "Map Pool Fit": res["MapNote"],
-                                "_prob": res["WinProb"]
-                            })
+        for _, orow in cs2_odds.iterrows():
+            p_name = str(orow["PLAYER_NAME"]).strip()
+            t_name = str(orow.get("TEAM", "")).strip()
+            st_code = str(orow["STAT"]).strip()
+            line_val = float(orow["LINE"])
+            match_lbl = f"{t_name} vs {orow.get('MATCHUP', '')}"
+
+            # Match player & team map profiles if available, otherwise use neutral 8-map baseline
+            p_match = cs2_pmaps[cs2_pmaps["PLAYER_NAME"].str.lower() == p_name.lower()] if not cs2_pmaps.empty else pd.DataFrame()
+            if p_match.empty:
+                p_match = pd.DataFrame([{"PLAYER_ID": 0, "PLAYER_NAME": p_name, "TEAM_ID": 0, "MAP": mp, "MAPS_PLAYED": 5, "MAP_KPR": 0.68, "MAP_HS_PCT": 48.5, "OVERALL_KPR": 0.68, "OVERALL_HS_PCT": 48.5, "MAP_RATING_MULT": 1.0} for mp in ACTIVE_MAPS])
+                cs2_pmaps = pd.concat([cs2_pmaps, p_match], ignore_index=True)
+
+            tid = int(next(iter(p_match["TEAM_ID"])))
+            oid = 0
+            if tid != 0 and not cs2_matches.empty:
+                m_sub = cs2_matches[(cs2_matches["TEAM_1_ID"] == tid) | (cs2_matches["TEAM_2_ID"] == tid)]
+                if not m_sub.empty:
+                    mr = m_sub.iloc[0]
+                    oid = int(mr["TEAM_2_ID"] if mr["TEAM_1_ID"] == tid else mr["TEAM_1_ID"])
+
+            res = calculate_cs2_projection(p_name, tid, oid, st_code, line_val, cs2_tmaps, cs2_pmaps)
+            if res:
+                cs2_rows.append({
+                    "Player": p_name,
+                    "Team": t_name,
+                    "Matchup": match_lbl,
+                    "Stat": st_code,
+                    "Pick": res["Lean"],
+                    "PrizePicks Line": line_val,
+                    "Proj": res["Proj"],
+                    "Win Prob": f"{res['WinProb']:.1f}%",
+                    "Predicted Veto": res["Veto"],
+                    "Map Pool Fit": res["MapNote"],
+                    "_prob": res["WinProb"]
+                })
 
         if cs2_rows:
             cs2_df = pd.DataFrame(cs2_rows).sort_values(by="_prob", ascending=False)
             top20_cs2 = cs2_df.head(20)
-            st.subheader(f"🔥 Top 20 CS2 Map-Weighted Projections")
+            st.subheader(f"🔥 Top 20 CS2 Projections ({len(cs2_df)} Live PrizePicks Lines)")
             st.dataframe(top20_cs2.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
 
-            elite_cs2 = cs2_df[cs2_df["_prob"] >= 56.0].drop_duplicates(subset=["Player"])
+            elite_cs2 = cs2_df[cs2_df["_prob"] >= 58.0].drop_duplicates(subset=["Player"])
             if len(elite_cs2) >= 2:
                 n_c = 6 if len(elite_cs2) >= 6 else (5 if len(elite_cs2) == 5 else (4 if len(elite_cs2) == 4 else 2))
                 fmt_c = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_c]
                 st.subheader(f"🎟️ Recommended CS2 Slip ({fmt_c})")
                 st.dataframe(elite_cs2.head(n_c).drop(columns=["_prob"]), use_container_width=True, hide_index=True)
-        else:
-            st.info("Waiting for active CS2 rosters to populate.")
