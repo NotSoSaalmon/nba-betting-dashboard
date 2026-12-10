@@ -94,7 +94,11 @@ def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team
             hs_line = float(next(iter(hs_rows["LINE"])))
             k_line = float(next(iter(k_rows["LINE"])))
             implied_hs = (hs_line / max(15.0, k_line)) * 100.0
-            overall_hs = (implied_hs * 0.80) + (48.0 * 0.20)
+            # Do NOT regress AWPers (<40% HS) toward the 48% rifler mean — keep their true role HS%
+            if implied_hs < 40.0:
+                overall_hs = implied_hs * 0.98
+            else:
+                overall_hs = (implied_hs * 0.92) + (48.5 * 0.08)
 
     weighted_total = 0.0
     bad_map_notes = []
@@ -109,7 +113,8 @@ def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team
             mult, hs_ratio = 1.0, 1.0
 
         m_kpr = overall_kpr * mult
-        m_hs = overall_hs * hs_ratio * env["hs_mult"]
+        effective_hs_mult = 1.0 if overall_hs < 40.0 else env["hs_mult"]
+        m_hs = overall_hs * hs_ratio * effective_hs_mult
         m_rounds = exp_rounds * env["rounds_mult"]
 
         if stat_type == "MAPS_1_2_HS":
