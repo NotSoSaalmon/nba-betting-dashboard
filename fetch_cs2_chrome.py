@@ -48,7 +48,9 @@ for lid, _ in cs2_ids:
         p_id = proj.get("relationships", {}).get("new_player", {}).get("data", {}).get("id")
         p_info = included.get(p_id, {}).get("attributes", {})
         p_name = str(p_info.get("display_name") or p_info.get("name") or "").strip()
-        if p_name and "+" not in p_name:
+        ln_val = float(attrs["line_score"])
+        valid_range = (21.0 <= ln_val <= 42.0) if sc == "MAPS_1_2_KILLS" else (8.5 <= ln_val <= 24.0)
+        if p_name and "+" not in p_name and valid_range:
             rows.append({
                 "PLAYER_NAME": p_name,
                 "TEAM": str(p_info.get("team", "")).strip(),

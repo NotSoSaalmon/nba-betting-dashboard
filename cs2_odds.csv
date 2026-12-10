@@ -1,6 +1,4 @@
 PLAYER_NAME,TEAM,STAT,LINE,MATCHUP
-r1nkle,G2,MAPS_1_2_KILLS,13.5,Ninjas in Pyjamas MAPS 1-2
-stavn,Ninjas in Pyjamas,MAPS_1_2_KILLS,16.5,G2 MAPS 1-2
 MATYS,G2,MAPS_1_2_KILLS,28.5,Ninjas in Pyjamas MAPS 1-2
 huNter-,G2,MAPS_1_2_KILLS,27.5,Ninjas in Pyjamas MAPS 1-2
 NertZ,G2,MAPS_1_2_KILLS,31.0,Ninjas in Pyjamas MAPS 1-2
@@ -35,8 +33,6 @@ Forleks,Abyssal,MAPS_1_2_HS,15.5,Ground Zero MAPS 1-2
 dangeR,Abyssal,MAPS_1_2_HS,13.5,Ground Zero MAPS 1-2
 vinhy,Abyssal,MAPS_1_2_HS,16.5,Ground Zero MAPS 1-2
 blood,Abyssal,MAPS_1_2_HS,11.5,Ground Zero MAPS 1-2
-SunPayus,FUT,MAPS_1_2_KILLS,14.5,Natus Vincere MAPS 1-2
-w0nderful,Natus Vincere,MAPS_1_2_KILLS,14.5,FUT MAPS 1-2
 xfl0ud,FUT,MAPS_1_2_KILLS,29.0,Natus Vincere MAPS 1-2
 dziugss,FUT,MAPS_1_2_KILLS,27.5,Natus Vincere MAPS 1-2
 Dem0N,FUT,MAPS_1_2_KILLS,31.5,Natus Vincere MAPS 1-2
@@ -95,8 +91,6 @@ Qlocuu,Betclic,MAPS_1_2_HS,16.0,ex-ASTRAL MAPS 1-2
 Prism,Betclic,MAPS_1_2_HS,14.5,ex-ASTRAL MAPS 1-2
 Demho,Betclic,MAPS_1_2_HS,13.0,ex-ASTRAL MAPS 1-2
 Brain47,Betclic,MAPS_1_2_HS,9.0,ex-ASTRAL MAPS 1-2
-ZywOo,Vitality,MAPS_1_2_KILLS,13.5,1win MAPS 1-2
-ArtFr0st,1win,MAPS_1_2_KILLS,14.5,Vitality MAPS 1-2
 apEX,Vitality,MAPS_1_2_KILLS,24.5,1win MAPS 1-2
 ropz,Vitality,MAPS_1_2_KILLS,31.0,1win MAPS 1-2
 flameZ,Vitality,MAPS_1_2_KILLS,29.5,1win MAPS 1-2
@@ -111,12 +105,9 @@ ZywOo,Vitality,MAPS_1_2_HS,15.5,1win MAPS 1-2
 flameZ,Vitality,MAPS_1_2_HS,15.5,1win MAPS 1-2
 mezii,Vitality,MAPS_1_2_HS,14.0,1win MAPS 1-2
 Ax1le,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
-ArtFr0st,1win,MAPS_1_2_HS,7.0,Vitality MAPS 1-2
 fame,1win,MAPS_1_2_HS,15.5,Vitality MAPS 1-2
 nafany,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
 BELCHONOKK,1win,MAPS_1_2_HS,12.5,Vitality MAPS 1-2
-molodoy,FURIA,MAPS_1_2_KILLS,17.5,Team Spirit MAPS 1-2
-sh1ro,Team Spirit,MAPS_1_2_KILLS,13.5,FURIA MAPS 1-2
 FalleN,FURIA,MAPS_1_2_KILLS,24.5,Team Spirit MAPS 1-2
 yuurih,FURIA,MAPS_1_2_KILLS,26.0,Team Spirit MAPS 1-2
 KSCERATO,FURIA,MAPS_1_2_KILLS,32.0,Team Spirit MAPS 1-2
