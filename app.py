@@ -517,7 +517,8 @@ with tab_cs2:
             opp_clean = str(orow.get("MATCHUP", "")).replace(" MAPS 1-2", "").strip().lower()
             oid = abs(hash(opp_clean)) % 100000 if opp_clean else 0
 
-            res = calculate_cs2_projection(p_name, tid, oid, st_code, line_val, cs2_tmaps, cs2_pmaps, all_odds_df=cs2_odds)
+            opp_clean_name = str(orow.get("MATCHUP", "")).replace(" MAPS 1-2", "").strip()
+            res = calculate_cs2_projection(p_name, tid, oid, st_code, line_val, cs2_tmaps, cs2_pmaps, all_odds_df=cs2_odds, team_name=t_name, opp_name=opp_clean_name)
             if res:
                 cs2_rows.append({
                     "Player": p_name,
@@ -539,7 +540,16 @@ with tab_cs2:
             st.subheader(f"🔥 Top 20 CS2 Projections ({len(cs2_df)} Live PrizePicks Lines)")
             st.dataframe(top20_cs2.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
 
-            elite_cs2 = cs2_df[cs2_df["_prob"] >= 58.0].drop_duplicates(subset=["Player"])
+            cand_cs2 = cs2_df[cs2_df["_prob"] >= 56.5].drop_duplicates(subset=["Player"])
+            filtered_slip, team_over_cnt = [], {}
+            for _, sr in cand_cs2.iterrows():
+                tm_k = sr["Team"]
+                if sr["Pick"] == "OVER":
+                    if team_over_cnt.get(tm_k, 0) >= 2:
+                        continue
+                    team_over_cnt[tm_k] = team_over_cnt.get(tm_k, 0) + 1
+                filtered_slip.append(sr)
+            elite_cs2 = pd.DataFrame(filtered_slip)
             if len(elite_cs2) >= 2:
                 n_c = 6 if len(elite_cs2) >= 6 else (5 if len(elite_cs2) == 5 else (4 if len(elite_cs2) == 4 else 2))
                 fmt_c = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_c]

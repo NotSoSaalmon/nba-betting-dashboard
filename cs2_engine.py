@@ -3,9 +3,21 @@ import pandas as pd
 
 ACTIVE_MAPS = ["Mirage", "Inferno", "Nuke", "Ancient", "Anubis", "Dust2", "Vertigo", "Train"]
 
+# Empirical CS2 map pace & headshot environment multipliers (based on pro round lengths & rifle vs AWP geometry)
+MAP_ENV = {
+    "Mirage":  {"rounds_mult": 1.02, "hs_mult": 1.04},
+    "Dust2":   {"rounds_mult": 1.01, "hs_mult": 1.05},
+    "Ancient": {"rounds_mult": 1.01, "hs_mult": 1.02},
+    "Anubis":  {"rounds_mult": 1.00, "hs_mult": 1.01},
+    "Inferno": {"rounds_mult": 1.03, "hs_mult": 0.96},
+    "Nuke":    {"rounds_mult": 0.97, "hs_mult": 0.94},
+    "Vertigo": {"rounds_mult": 0.98, "hs_mult": 0.98},
+    "Train":   {"rounds_mult": 0.98, "hs_mult": 0.95},
+}
+
 def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
     if locked_maps and len(locked_maps) >= 2:
-        return [(locked_maps[0], 0.50), (locked_maps[1], 0.50)], f"🔒 Confirmed Maps: {locked_maps[0]} & {locked_maps[1]}"
+        return [(locked_maps[0], 0.50), (locked_maps[1], 0.50)], f"🔒 Confirmed: {locked_maps[0]} & {locked_maps[1]}"
 
     t1 = team_maps_df[team_maps_df["TEAM_ID"] == team1_id].set_index("MAP") if (not team_maps_df.empty and "TEAM_ID" in team_maps_df.columns) else pd.DataFrame()
     t2 = team_maps_df[team_maps_df["TEAM_ID"] == team2_id].set_index("MAP") if (not team_maps_df.empty and "TEAM_ID" in team_maps_df.columns) else pd.DataFrame()
@@ -36,65 +48,92 @@ def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
     top2_str = " • ".join([f"{mp} ({int(round(pr * 100))}%)" for mp, pr in probs[:2]])
     return probs, f"🗺️ Top Veto: {top2_str}"
 
-def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team_maps_df, player_maps_df, locked_maps=None, all_odds_df=None):
+def estimate_expected_rounds(team_name, opp_name, all_odds_df):
+    """
+    Estimates 2-map total rounds (38.0 to 45.5) by comparing team vs opponent average Kills lines.
+    A big gap in team kill lines signals a lopsided stomp (~38.5 rounds); even lines signal a close 44.5-round slugfest.
+    """
+    if all_odds_df is None or all_odds_df.empty:
+        return 42.5, "Avg Pace (42.5 Rds)"
+
+    k_df = all_odds_df[all_odds_df["STAT"] == "MAPS_1_2_KILLS"]
+    t_kills = k_df[k_df["TEAM"].str.lower() == team_name.lower()]["LINE"].mean()
+    o_kills = k_df[k_df["TEAM"].str.lower() == opp_name.lower()]["LINE"].mean()
+
+    if pd.isna(t_kills) or pd.isna(o_kills):
+        return 42.5, "Avg Pace (42.5 Rds)"
+
+    skill_gap = abs(t_kills - o_kills)
+    if skill_gap >= 3.5:
+        return 38.5, f"🚨 Sweep/Stomp Risk (~38.5 Rds)"
+    elif skill_gap >= 2.0:
+        return 40.5, f"⚡ Favored Edge (~40.5 Rds)"
+    elif skill_gap <= 0.8:
+        return 44.8, f"🔥 Close Matchup (~44.8 Rds)"
+    return 42.5, "⚖️ Balanced Match (~42.5 Rds)"
+
+def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team_maps_df, player_maps_df, locked_maps=None, all_odds_df=None, team_name="", opp_name=""):
     veto_probs, veto_label = predict_bo3_veto(team_id, opp_id, team_maps_df, locked_maps)
+    exp_rounds, pace_note = estimate_expected_rounds(team_name, opp_name, all_odds_df)
 
     p_sub = player_maps_df[player_maps_df["PLAYER_NAME"].str.lower() == player_name.lower()] if not player_maps_df.empty else pd.DataFrame()
     p_by_map = p_sub.set_index("MAP") if not p_sub.empty else pd.DataFrame()
 
-    # Anchor player's baseline KPR & HS% using their cross-stat PrizePicks lines if available (differentiates AWPers vs Riflers & stars vs support)
     overall_kpr = float(next(iter(p_sub["OVERALL_KPR"]))) if not p_sub.empty else 0.68
     overall_hs = float(next(iter(p_sub["OVERALL_HS_PCT"]))) if not p_sub.empty else 48.5
 
+    # Anchor player baseline using cross-stat market lines (75% player market skill + 25% regression to mean)
     if all_odds_df is not None and not all_odds_df.empty:
         pl_odds = all_odds_df[all_odds_df["PLAYER_NAME"].str.lower() == player_name.lower()]
         k_rows = pl_odds[pl_odds["STAT"] == "MAPS_1_2_KILLS"]
         hs_rows = pl_odds[pl_odds["STAT"] == "MAPS_1_2_HS"]
         if not k_rows.empty:
             k_line = float(next(iter(k_rows["LINE"])))
-            # Regress slightly toward 28.5 mean (85% player skill + 15% regression)
-            overall_kpr = ((k_line * 0.85) + (28.5 * 0.15)) / 43.0
+            overall_kpr = ((k_line * 0.75) + (28.5 * 0.25)) / 42.5
         if not hs_rows.empty and not k_rows.empty:
             hs_line = float(next(iter(hs_rows["LINE"])))
             k_line = float(next(iter(k_rows["LINE"])))
             implied_hs = (hs_line / max(15.0, k_line)) * 100.0
-            overall_hs = (implied_hs * 0.85) + (48.0 * 0.15)
+            overall_hs = (implied_hs * 0.80) + (48.0 * 0.20)
 
-    expected_rounds_2maps = 43.0
-    weighted_rate = 0.0
+    weighted_total = 0.0
     bad_map_notes = []
 
     for mp, prob in veto_probs:
+        env = MAP_ENV.get(mp, {"rounds_mult": 1.0, "hs_mult": 1.0})
         if not p_by_map.empty and mp in p_by_map.index:
             mult = float(p_by_map.loc[mp, "MAP_RATING_MULT"]) if "MAP_RATING_MULT" in p_by_map.columns else 1.0
+            stored_hs = float(p_by_map.loc[mp, "MAP_HS_PCT"]) if "MAP_HS_PCT" in p_by_map.columns else overall_hs
+            hs_ratio = (stored_hs / max(25.0, float(next(iter(p_sub["OVERALL_HS_PCT"]))))) if not p_sub.empty else 1.0
         else:
-            mult = 1.0
+            mult, hs_ratio = 1.0, 1.0
 
         m_kpr = overall_kpr * mult
-        m_hs = overall_hs
+        m_hs = overall_hs * hs_ratio * env["hs_mult"]
+        m_rounds = exp_rounds * env["rounds_mult"]
 
         if stat_type == "MAPS_1_2_HS":
-            map_per_round = m_kpr * (m_hs / 100.0)
-            base_per_round = overall_kpr * (overall_hs / 100.0)
+            map_proj = m_kpr * (m_hs / 100.0) * m_rounds
+            base_proj = overall_kpr * (overall_hs / 100.0) * 42.5
         else:
-            map_per_round = m_kpr
-            base_per_round = overall_kpr
+            map_proj = m_kpr * m_rounds
+            base_proj = overall_kpr * 42.5
 
-        weighted_rate += prob * map_per_round
-        if prob >= 0.16 and map_per_round <= base_per_round * 0.92:
+        weighted_total += prob * map_proj
+        if prob >= 0.16 and map_proj <= base_proj * 0.91:
             bad_map_notes.append(f"⚠️ Weak on {mp}")
 
-    proj = round(weighted_rate * expected_rounds_2maps, 1)
+    proj = round(weighted_total, 1)
     diff = proj - line
     lean = "OVER" if diff > 0 else "UNDER"
 
-    # Realistic 2-map CS2 standard deviation (prevents artificial 74% ceiling)
     std_dev = 5.4 if stat_type == "MAPS_1_2_HS" else 7.6
     z_score = abs(diff) / std_dev
     raw_prob = 50.0 + (math.erf(z_score / math.sqrt(2.0)) * 50.0)
     win_prob = min(68.5, max(50.5, round(raw_prob, 1)))
 
-    note = " | ".join(bad_map_notes) if bad_map_notes else "✅ Neutral/Strong Map Pool"
+    fit_parts = [pace_note] + bad_map_notes
+    note = " | ".join(fit_parts)
     return {
         "Proj": proj,
         "Lean": lean,
