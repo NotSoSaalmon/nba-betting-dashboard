@@ -517,7 +517,7 @@ with tab_cs2:
             opp_clean = str(orow.get("MATCHUP", "")).replace(" MAPS 1-2", "").strip().lower()
             oid = abs(hash(opp_clean)) % 100000 if opp_clean else 0
 
-            res = calculate_cs2_projection(p_name, tid, oid, st_code, line_val, cs2_tmaps, cs2_pmaps)
+            res = calculate_cs2_projection(p_name, tid, oid, st_code, line_val, cs2_tmaps, cs2_pmaps, all_odds_df=cs2_odds)
             if res:
                 cs2_rows.append({
                     "Player": p_name,
