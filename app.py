@@ -532,7 +532,16 @@ with tab_cs2:
 
         if cs2_rows:
             cs2_df = pd.DataFrame(cs2_rows).sort_values(by="_prob", ascending=False)
-            top20_cs2 = cs2_df.head(20)
+            t20_rows, t20_team_cnt = [], {}
+            for _, r20 in cs2_df.iterrows():
+                tm20 = str(r20["Team"]).strip()
+                if t20_team_cnt.get(tm20, 0) >= 2:
+                    continue
+                t20_team_cnt[tm20] = t20_team_cnt.get(tm20, 0) + 1
+                t20_rows.append(r20)
+                if len(t20_rows) >= 20:
+                    break
+            top20_cs2 = pd.DataFrame(t20_rows) if t20_rows else cs2_df.head(20)
             st.subheader(f"🔥 Top 20 CS2 Projections ({len(cs2_df)} Live PrizePicks Lines)")
             st.dataframe(top20_cs2.drop(columns=["_prob", "_start"]), use_container_width=True, hide_index=True)
 
