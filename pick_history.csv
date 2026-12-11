@@ -1,79 +1,110 @@
 Date,Player,Opponent,Stat,Pick,Book Line,Model Proj,Win Prob %,Actual,Result
-2026-12-10,Giannis Antetokounmpo,Cleveland Cavaliers,PTS,OVER,28.5,31.6,66.5,,PENDING
-2026-12-10,Austin Reaves,Utah Jazz,AST,UNDER,6.5,5.4,66.5,,PENDING
-2026-12-10,Andrew Nembhard,Washington Wizards,AST,OVER,5.5,7.3,66.5,,PENDING
+2026-12-11,De'Aaron Fox,Boston Celtics,PTS,UNDER,13.5,11.4,64.8,,PENDING
+2026-12-11,Devin Vassell,Boston Celtics,AST,OVER,2.5,3.1,62.0,,PENDING
+2026-12-11,Julian Champagnie,Boston Celtics,REB,OVER,4.5,5.2,60.8,,PENDING
+2026-12-11,De'Aaron Fox,Boston Celtics,PRA,UNDER,23.0,20.7,60.0,,PENDING
+2026-12-11,Baylor Scheierman,San Antonio Spurs,REB,OVER,2.5,3.3,59.6,,PENDING
+2026-12-11,Jayson Tatum,San Antonio Spurs,AST,OVER,6.5,7.0,59.1,,PENDING
+2026-12-11,Mitchell Robinson,San Antonio Spurs,REB,UNDER,7.5,6.8,59.0,,PENDING
+2026-12-11,Paul George,San Antonio Spurs,PTS,UNDER,17.0,15.0,58.7,,PENDING
+2026-12-11,Mitchell Robinson,San Antonio Spurs,PRA,UNDER,14.5,12.5,58.4,,PENDING
+2026-12-11,Mitchell Robinson,San Antonio Spurs,RA,UNDER,8.5,7.6,57.6,,PENDING
+2026-12-11,Neemias Queta,San Antonio Spurs,PTS,OVER,9.5,10.7,57.0,,PENDING
+2026-12-11,Paul George,San Antonio Spurs,PRA,UNDER,25.5,23.6,56.4,,PENDING
+2026-12-11,Jordan Walsh,San Antonio Spurs,REB,OVER,2.5,3.0,55.7,,PENDING
+2026-12-11,Jayson Tatum,San Antonio Spurs,PTS,UNDER,25.5,24.7,54.4,,PENDING
+2026-12-11,Victor Wembanyama,Boston Celtics,AST,UNDER,3.0,2.8,54.4,,PENDING
+2026-12-11,Jayson Tatum,San Antonio Spurs,RA,OVER,14.0,14.4,54.0,,PENDING
+2026-12-11,Mitchell Robinson,San Antonio Spurs,PTS,UNDER,5.5,4.8,53.9,,PENDING
+2026-12-11,Neemias Queta,San Antonio Spurs,PRA,OVER,18.5,19.3,53.8,,PENDING
+2026-12-11,Devin Vassell,Boston Celtics,RA,OVER,6.5,6.9,53.8,,PENDING
+2026-12-11,Derrick White,San Antonio Spurs,REB,OVER,3.5,3.7,53.3,,PENDING
+2026-12-11,Dylan Harper,Boston Celtics,RA,UNDER,9.5,9.2,53.0,,PENDING
+2026-12-11,Paul George,San Antonio Spurs,REB,UNDER,5.0,4.8,52.6,,PENDING
+2026-12-11,Devin Vassell,Boston Celtics,PRA,OVER,18.0,18.4,52.4,,PENDING
+2026-12-11,Devin Vassell,Boston Celtics,PTS,UNDER,12.0,11.6,52.4,,PENDING
+2026-12-11,Stephon Castle,Boston Celtics,REB,UNDER,5.5,5.4,52.0,,PENDING
+2026-12-11,De'Aaron Fox,Boston Celtics,AST,UNDER,5.5,5.4,52.0,,PENDING
+2026-12-11,De'Aaron Fox,Boston Celtics,RA,UNDER,9.0,8.9,51.3,,PENDING
+2026-12-11,Neemias Queta,San Antonio Spurs,AST,UNDER,1.5,1.4,51.2,,PENDING
+2026-12-11,Paul George,San Antonio Spurs,RA,UNDER,8.5,8.4,50.7,,PENDING
+2026-12-11,De'Aaron Fox,Boston Celtics,REB,UNDER,3.5,3.5,50.5,,PENDING
+2026-12-11,Victor Wembanyama,Boston Celtics,REB,OVER,12.0,12.0,50.5,,PENDING
+2026-12-10,Giannis Antetokounmpo,Cleveland Cavaliers,PTS,OVER,28.5,31.6,66.5,21.0,LOSS
+2026-12-10,Austin Reaves,Utah Jazz,AST,UNDER,6.5,5.4,66.5,7.0,LOSS
+2026-12-10,Andrew Nembhard,Washington Wizards,AST,OVER,5.5,7.3,66.5,4.0,LOSS
 2026-12-10,De'Anthony Melton,Denver Nuggets,AST,OVER,2.5,3.5,66.5,,PENDING
-2026-12-10,Aday Mara,Phoenix Suns,PRA,OVER,20.5,23.7,66.2,,PENDING
-2026-12-10,Kyshawn George,Indiana Pacers,PTS,OVER,15.5,18.2,66.1,,PENDING
-2026-12-10,Donovan Mitchell,Miami Heat,PTS,OVER,25.0,27.8,65.5,,PENDING
-2026-12-10,Lauri Markkanen,Los Angeles Lakers,REB,OVER,5.5,6.8,65.4,,PENDING
-2026-12-10,Zion Williamson,Brooklyn Nets,PTS,OVER,22.5,24.7,65.3,,PENDING
-2026-12-10,Kelly Oubre Jr.,Washington Wizards,PTS,OVER,12.5,14.6,64.6,,PENDING
-2026-12-10,Jakob Poeltl,Milwaukee Bucks,REB,OVER,8.0,8.9,64.3,,PENDING
-2026-12-10,Franz Wagner,Chicago Bulls,AST,OVER,6.5,7.6,64.0,,PENDING
-2026-12-10,Kelly Oubre Jr.,Washington Wizards,PRA,OVER,17.5,19.9,63.8,,PENDING
-2026-12-10,Donovan Mitchell,Miami Heat,AST,OVER,4.5,5.3,63.8,,PENDING
+2026-12-10,Aday Mara,Phoenix Suns,PRA,OVER,20.5,23.7,66.2,24.0,WIN
+2026-12-10,Kyshawn George,Indiana Pacers,PTS,OVER,15.5,18.2,66.1,17.0,WIN
+2026-12-10,Donovan Mitchell,Miami Heat,PTS,OVER,25.0,27.8,65.5,20.0,LOSS
+2026-12-10,Lauri Markkanen,Los Angeles Lakers,REB,OVER,5.5,6.8,65.4,5.0,LOSS
+2026-12-10,Zion Williamson,Brooklyn Nets,PTS,OVER,22.5,24.7,65.3,31.0,WIN
+2026-12-10,Kelly Oubre Jr.,Washington Wizards,PTS,OVER,12.5,14.6,64.6,14.0,WIN
+2026-12-10,Jakob Poeltl,Milwaukee Bucks,REB,OVER,8.0,8.9,64.3,9.0,WIN
+2026-12-10,Franz Wagner,Chicago Bulls,AST,OVER,6.5,7.6,64.0,7.0,WIN
+2026-12-10,Kelly Oubre Jr.,Washington Wizards,PRA,OVER,17.5,19.9,63.8,21.0,WIN
+2026-12-10,Donovan Mitchell,Miami Heat,AST,OVER,4.5,5.3,63.8,3.0,LOSS
 2026-12-10,De'Anthony Melton,Denver Nuggets,RA,OVER,6.0,7.4,63.7,,PENDING
-2026-12-10,Saddiq Bey,Brooklyn Nets,AST,OVER,1.5,2.2,63.6,,PENDING
-2026-12-10,Jalen Smith,Orlando Magic,AST,OVER,1.5,2.2,63.5,,PENDING
-2026-12-10,Kenrich Williams,Phoenix Suns,REB,OVER,3.5,4.6,63.5,,PENDING
-2026-12-10,Aaron Nesmith,Washington Wizards,AST,OVER,1.5,2.2,63.3,,PENDING
-2026-12-10,Jalen Green,Brooklyn Nets,REB,OVER,2.5,3.3,63.2,,PENDING
-2026-12-10,Scottie Barnes,Milwaukee Bucks,PTS,OVER,27.0,31.1,63.2,,PENDING
-2026-12-10,James Harden,Miami Heat,PRA,OVER,29.5,32.7,63.1,,PENDING
-2026-12-10,Oso Ighodaro,Oklahoma City Thunder,RA,OVER,6.5,7.8,62.9,,PENDING
-2026-12-10,Aday Mara,Phoenix Suns,PTS,OVER,10.5,12.3,62.7,,PENDING
-2026-12-10,Isaiah Hartenstein,Phoenix Suns,REB,OVER,11.5,12.6,62.6,,PENDING
-2026-12-10,Toumani Camara,Dallas Mavericks,REB,OVER,4.5,5.3,62.5,,PENDING
-2026-12-10,Kyshawn George,Indiana Pacers,PRA,OVER,25.5,28.0,62.5,,PENDING
-2026-12-10,Jakob Poeltl,Milwaukee Bucks,PRA,OVER,21.5,24.1,62.3,,PENDING
-2026-12-10,James Harden,Miami Heat,PTS,OVER,18.5,21.4,62.1,,PENDING
-2026-12-10,Jalen Suggs,Chicago Bulls,REB,OVER,4.0,4.8,61.9,,PENDING
-2026-12-10,Scottie Barnes,Milwaukee Bucks,PRA,OVER,40.5,44.6,61.9,,PENDING
-2026-12-10,Andrew Nembhard,Washington Wizards,RA,OVER,8.5,9.7,61.7,,PENDING
-2026-12-10,Tristan da Silva,Chicago Bulls,PRA,OVER,17.5,19.6,61.7,,PENDING
-2026-12-10,Giannis Antetokounmpo,Cleveland Cavaliers,PRA,OVER,45.5,48.6,61.6,,PENDING
-2026-12-10,Jalen Brunson,Charlotte Hornets,PTS,UNDER,27.5,25.6,61.5,,PENDING
-2026-12-10,John Collins,Philadelphia 76ers,RA,UNDER,7.5,6.4,61.4,,PENDING
-2026-12-10,Jakob Poeltl,Milwaukee Bucks,PTS,OVER,10.5,12.1,61.4,,PENDING
-2026-12-10,Karl-Anthony Towns,Charlotte Hornets,REB,UNDER,12.5,11.7,61.4,,PENDING
-2026-12-10,Franz Wagner,Chicago Bulls,RA,OVER,13.5,14.6,61.2,,PENDING
-2026-12-10,Derik Queen,Brooklyn Nets,PTS,OVER,9.5,11.5,61.2,,PENDING
-2026-12-10,Collin Murray-Boyles,Milwaukee Bucks,REB,OVER,4.5,5.4,61.0,,PENDING
-2026-12-10,Alex Sarr,Indiana Pacers,REB,OVER,5.5,6.3,60.9,,PENDING
-2026-12-10,Joel Embiid,Detroit Pistons,PTS,UNDER,23.5,21.4,60.9,,PENDING
-2026-12-10,Miles Bridges,Oklahoma City Thunder,RA,OVER,8.5,9.6,60.8,,PENDING
-2026-12-10,Tyrese Haliburton,Washington Wizards,AST,OVER,7.0,8.0,60.7,,PENDING
-2026-12-10,Aday Mara,Phoenix Suns,RA,OVER,10.0,11.1,60.7,,PENDING
-2026-12-10,Aday Mara,Phoenix Suns,REB,OVER,7.5,8.5,60.6,,PENDING
-2026-12-10,Pelle Larsson,Cleveland Cavaliers,AST,OVER,2.5,3.0,60.6,,PENDING
-2026-12-10,John Collins,Philadelphia 76ers,AST,UNDER,1.5,1.0,60.5,,PENDING
-2026-12-10,Davion Mitchell,Cleveland Cavaliers,AST,OVER,8.5,9.3,60.5,,PENDING
-2026-12-10,Aday Mara,Phoenix Suns,AST,OVER,1.5,2.0,60.3,,PENDING
-2026-12-10,Kel'el Ware,Toronto Raptors,REB,UNDER,9.5,8.6,60.3,,PENDING
-2026-12-10,Donovan Mitchell,Miami Heat,PRA,OVER,35.5,37.7,60.2,,PENDING
-2026-12-10,Kyshawn George,Indiana Pacers,REB,OVER,4.5,5.1,60.2,,PENDING
-2026-12-10,Isaiah Hartenstein,Phoenix Suns,RA,OVER,14.5,15.6,60.1,,PENDING
-2026-12-10,Jaylon Tyson,Miami Heat,AST,OVER,1.5,2.0,60.0,,PENDING
-2026-12-10,Jakob Poeltl,Milwaukee Bucks,RA,OVER,10.5,11.5,60.0,,PENDING
-2026-12-10,James Harden,Miami Heat,AST,OVER,6.5,7.0,59.9,,PENDING
-2026-12-10,Scoot Henderson,Dallas Mavericks,REB,OVER,2.5,3.1,59.8,,PENDING
-2026-12-10,Oso Ighodaro,Oklahoma City Thunder,REB,OVER,4.5,5.1,59.8,,PENDING
-2026-12-10,Karl-Anthony Towns,Charlotte Hornets,RA,UNDER,16.5,15.6,59.7,,PENDING
-2026-12-10,Keegan Murray,Minnesota Timberwolves,PTS,UNDER,12.5,10.9,59.5,,PENDING
-2026-12-10,Keegan Murray,Minnesota Timberwolves,PRA,UNDER,19.5,17.2,59.4,,PENDING
-2026-12-10,Jalen Green,Brooklyn Nets,RA,OVER,5.5,6.4,59.1,,PENDING
-2026-12-10,Tyrese Haliburton,Washington Wizards,RA,OVER,10.5,11.6,59.0,,PENDING
-2026-12-10,Alex Caruso,Phoenix Suns,PTS,OVER,9.5,10.7,58.9,,PENDING
-2026-12-10,Pascal Siakam,Washington Wizards,PTS,OVER,22.5,24.2,58.6,,PENDING
-2026-12-10,Jalen Green,Brooklyn Nets,PRA,OVER,19.5,21.0,58.3,,PENDING
-2026-12-10,Davion Mitchell,Cleveland Cavaliers,PRA,OVER,27.0,28.4,58.2,,PENDING
-2026-12-10,Joel Embiid,Detroit Pistons,PRA,UNDER,38.5,36.4,58.1,,PENDING
-2026-12-10,DeMar DeRozan,Golden State Warriors,PRA,OVER,13.5,15.3,57.9,,PENDING
-2026-12-10,Miles Bridges,Oklahoma City Thunder,PRA,OVER,22.5,23.9,57.8,,PENDING
+2026-12-10,Saddiq Bey,Brooklyn Nets,AST,OVER,1.5,2.2,63.6,2.0,WIN
+2026-12-10,Jalen Smith,Orlando Magic,AST,OVER,1.5,2.2,63.5,1.0,LOSS
+2026-12-10,Kenrich Williams,Phoenix Suns,REB,OVER,3.5,4.6,63.5,5.0,WIN
+2026-12-10,Aaron Nesmith,Washington Wizards,AST,OVER,1.5,2.2,63.3,4.0,WIN
+2026-12-10,Jalen Green,Brooklyn Nets,REB,OVER,2.5,3.3,63.2,4.0,WIN
+2026-12-10,Scottie Barnes,Milwaukee Bucks,PTS,OVER,27.0,31.1,63.2,27.0,PUSH
+2026-12-10,James Harden,Miami Heat,PRA,OVER,29.5,32.7,63.1,29.0,LOSS
+2026-12-10,Oso Ighodaro,Oklahoma City Thunder,RA,OVER,6.5,7.8,62.9,6.0,LOSS
+2026-12-10,Aday Mara,Phoenix Suns,PTS,OVER,10.5,12.3,62.7,10.0,LOSS
+2026-12-10,Isaiah Hartenstein,Phoenix Suns,REB,OVER,11.5,12.6,62.6,12.0,WIN
+2026-12-10,Toumani Camara,Dallas Mavericks,REB,OVER,4.5,5.3,62.5,4.0,LOSS
+2026-12-10,Kyshawn George,Indiana Pacers,PRA,OVER,25.5,28.0,62.5,27.0,WIN
+2026-12-10,Jakob Poeltl,Milwaukee Bucks,PRA,OVER,21.5,24.1,62.3,19.0,LOSS
+2026-12-10,James Harden,Miami Heat,PTS,OVER,18.5,21.4,62.1,20.0,WIN
+2026-12-10,Jalen Suggs,Chicago Bulls,REB,OVER,4.0,4.8,61.9,6.0,WIN
+2026-12-10,Scottie Barnes,Milwaukee Bucks,PRA,OVER,40.5,44.6,61.9,44.0,WIN
+2026-12-10,Andrew Nembhard,Washington Wizards,RA,OVER,8.5,9.7,61.7,8.0,LOSS
+2026-12-10,Tristan da Silva,Chicago Bulls,PRA,OVER,17.5,19.6,61.7,6.0,LOSS
+2026-12-10,Giannis Antetokounmpo,Cleveland Cavaliers,PRA,OVER,45.5,48.6,61.6,32.0,LOSS
+2026-12-10,Jalen Brunson,Charlotte Hornets,PTS,UNDER,27.5,25.6,61.5,22.0,WIN
+2026-12-10,John Collins,Philadelphia 76ers,RA,UNDER,7.5,6.4,61.4,5.0,WIN
+2026-12-10,Jakob Poeltl,Milwaukee Bucks,PTS,OVER,10.5,12.1,61.4,10.0,LOSS
+2026-12-10,Karl-Anthony Towns,Charlotte Hornets,REB,UNDER,12.5,11.7,61.4,10.0,WIN
+2026-12-10,Franz Wagner,Chicago Bulls,RA,OVER,13.5,14.6,61.2,12.0,LOSS
+2026-12-10,Derik Queen,Brooklyn Nets,PTS,OVER,9.5,11.5,61.2,14.0,WIN
+2026-12-10,Collin Murray-Boyles,Milwaukee Bucks,REB,OVER,4.5,5.4,61.0,5.0,WIN
+2026-12-10,Alex Sarr,Indiana Pacers,REB,OVER,5.5,6.3,60.9,5.0,LOSS
+2026-12-10,Joel Embiid,Detroit Pistons,PTS,UNDER,23.5,21.4,60.9,14.0,WIN
+2026-12-10,Miles Bridges,Oklahoma City Thunder,RA,OVER,8.5,9.6,60.8,5.0,LOSS
+2026-12-10,Tyrese Haliburton,Washington Wizards,AST,OVER,7.0,8.0,60.7,8.0,WIN
+2026-12-10,Aday Mara,Phoenix Suns,RA,OVER,10.0,11.1,60.7,14.0,WIN
+2026-12-10,Aday Mara,Phoenix Suns,REB,OVER,7.5,8.5,60.6,12.0,WIN
+2026-12-10,Pelle Larsson,Cleveland Cavaliers,AST,OVER,2.5,3.0,60.6,1.0,LOSS
+2026-12-10,John Collins,Philadelphia 76ers,AST,UNDER,1.5,1.0,60.5,1.0,WIN
+2026-12-10,Davion Mitchell,Cleveland Cavaliers,AST,OVER,8.5,9.3,60.5,5.0,LOSS
+2026-12-10,Aday Mara,Phoenix Suns,AST,OVER,1.5,2.0,60.3,2.0,WIN
+2026-12-10,Kel'el Ware,Toronto Raptors,REB,UNDER,9.5,8.6,60.3,10.0,LOSS
+2026-12-10,Donovan Mitchell,Miami Heat,PRA,OVER,35.5,37.7,60.2,28.0,LOSS
+2026-12-10,Kyshawn George,Indiana Pacers,REB,OVER,4.5,5.1,60.2,8.0,WIN
+2026-12-10,Isaiah Hartenstein,Phoenix Suns,RA,OVER,14.5,15.6,60.1,14.0,LOSS
+2026-12-10,Jaylon Tyson,Miami Heat,AST,OVER,1.5,2.0,60.0,2.0,WIN
+2026-12-10,Jakob Poeltl,Milwaukee Bucks,RA,OVER,10.5,11.5,60.0,9.0,LOSS
+2026-12-10,James Harden,Miami Heat,AST,OVER,6.5,7.0,59.9,4.0,LOSS
+2026-12-10,Scoot Henderson,Dallas Mavericks,REB,OVER,2.5,3.1,59.8,3.0,WIN
+2026-12-10,Oso Ighodaro,Oklahoma City Thunder,REB,OVER,4.5,5.1,59.8,4.0,LOSS
+2026-12-10,Karl-Anthony Towns,Charlotte Hornets,RA,UNDER,16.5,15.6,59.7,16.0,WIN
+2026-12-10,Keegan Murray,Minnesota Timberwolves,PTS,UNDER,12.5,10.9,59.5,15.0,LOSS
+2026-12-10,Keegan Murray,Minnesota Timberwolves,PRA,UNDER,19.5,17.2,59.4,26.0,LOSS
+2026-12-10,Jalen Green,Brooklyn Nets,RA,OVER,5.5,6.4,59.1,8.0,WIN
+2026-12-10,Tyrese Haliburton,Washington Wizards,RA,OVER,10.5,11.6,59.0,10.0,LOSS
+2026-12-10,Alex Caruso,Phoenix Suns,PTS,OVER,9.5,10.7,58.9,5.0,LOSS
+2026-12-10,Pascal Siakam,Washington Wizards,PTS,OVER,22.5,24.2,58.6,20.0,LOSS
+2026-12-10,Jalen Green,Brooklyn Nets,PRA,OVER,19.5,21.0,58.3,20.0,WIN
+2026-12-10,Davion Mitchell,Cleveland Cavaliers,PRA,OVER,27.0,28.4,58.2,15.0,LOSS
+2026-12-10,Joel Embiid,Detroit Pistons,PRA,UNDER,38.5,36.4,58.1,24.0,WIN
+2026-12-10,DeMar DeRozan,Golden State Warriors,PRA,OVER,13.5,15.3,57.9,20.0,WIN
+2026-12-10,Miles Bridges,Oklahoma City Thunder,PRA,OVER,22.5,23.9,57.8,16.0,LOSS
 2026-12-10,Draymond Green,Denver Nuggets,RA,UNDER,11.0,10.2,56.8,,PENDING
-2026-12-10,Keegan Murray,Minnesota Timberwolves,RA,UNDER,6.5,5.9,56.4,,PENDING
-2026-12-10,Danny Wolf,New Orleans Pelicans,RA,OVER,8.0,8.6,56.2,,PENDING
+2026-12-10,Keegan Murray,Minnesota Timberwolves,RA,UNDER,6.5,5.9,56.4,11.0,LOSS
+2026-12-10,Danny Wolf,New Orleans Pelicans,RA,OVER,8.0,8.6,56.2,17.0,WIN
 2026-12-08,Neemias Queta,Atlanta Hawks,PRA,OVER,17.5,21.2,66.1,17.0,LOSS
 2026-12-08,Nickeil Alexander-Walker,Boston Celtics,PTS,UNDER,20.5,18.7,61.9,20.0,WIN
 2026-12-08,Ty Jerome,San Antonio Spurs,REB,OVER,2.5,3.2,61.5,,PENDING
@@ -130,16 +161,16 @@ Date,Player,Opponent,Stat,Pick,Book Line,Model Proj,Win Prob %,Actual,Result
 2026-12-07,Tyrese Haliburton,Miami Heat,PTS,OVER,12.5,21.7,78.0,33.0,WIN
 2026-12-07,Kelly Oubre Jr.,Miami Heat,PTS,OVER,11.5,14.5,66.5,16.0,WIN
 2026-12-07,De'Anthony Melton,New Orleans Pelicans,PRA,OVER,15.5,20.0,66.5,14.0,LOSS
-2026-12-07,Josh Giddey,Brooklyn Nets,PRA,OVER,28.5,34.1,66.5,,PENDING
+2026-12-07,Josh Giddey,Brooklyn Nets,PRA,OVER,28.5,34.1,66.5,30.0,WIN
 2026-12-07,Tre Jones,Brooklyn Nets,PRA,OVER,20.5,24.3,66.5,21.0,WIN
 2026-12-07,Matas Buzelis,Brooklyn Nets,PRA,OVER,26.5,30.1,66.5,15.0,LOSS
 2026-12-07,Tyrese Haliburton,Miami Heat,PRA,OVER,23.5,29.7,66.5,40.0,WIN
 2026-12-07,Tre Jones,Brooklyn Nets,AST,OVER,5.0,6.4,66.5,6.0,WIN
-2026-12-07,Josh Giddey,Brooklyn Nets,AST,OVER,9.0,11.2,66.5,,PENDING
+2026-12-07,Josh Giddey,Brooklyn Nets,AST,OVER,9.0,11.2,66.5,4.0,LOSS
 2026-12-07,De'Anthony Melton,New Orleans Pelicans,AST,OVER,2.5,3.8,66.5,3.0,WIN
 2026-12-07,Tyrese Haliburton,Miami Heat,AST,OVER,7.0,8.3,66.5,4.0,LOSS
 2026-12-07,Matas Buzelis,Brooklyn Nets,PTS,OVER,19.5,23.2,66.5,8.0,LOSS
-2026-12-07,Josh Giddey,Brooklyn Nets,REB,OVER,6.5,7.9,65.2,,PENDING
+2026-12-07,Josh Giddey,Brooklyn Nets,REB,OVER,6.5,7.9,65.2,8.0,WIN
 2026-12-07,Andrew Nembhard,Miami Heat,AST,OVER,6.5,7.6,64.3,6.0,LOSS
 2026-12-07,Noa Essengue,Brooklyn Nets,PRA,OVER,9.5,12.6,63.7,10.0,WIN
 2026-12-07,Kelly Oubre Jr.,Miami Heat,PRA,OVER,17.5,19.9,63.6,22.0,WIN
