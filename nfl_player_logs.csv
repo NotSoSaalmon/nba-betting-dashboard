@@ -120,7 +120,7 @@ J.K. Scott,P,LAC,ARI,1,0,0,0,0,0,0,0
 Jacob Martin,DE,TEN,NYJ,1,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,LA,1,0,0,0,0,0,0,0
 Elijah Campbell,DB,NYG,DAL,1,0,0,0,0,0,0,0
-Foley Fatukasi,DT,LV,MIA,1,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,MIA,1,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,BUF,1,0,0,0,0,0,0,0
 Zach Sieler,DE,MIA,LV,1,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,PHI,1,0,0,0,0,0,0,0
@@ -220,7 +220,7 @@ Drue Tranquill,LB,KC,DEN,1,0,0,0,0,0,0,0
 Matt Gay,K,LV,MIA,1,0,0,0,0,0,0,0
 Andrew Van Ginkel,OLB,MIN,GB,1,0,0,0,0,0,0,0
 Blake Cashman,LB,MIN,GB,1,0,0,0,0,0,0,0
-Mike Jackson,CB,CAR,CHI,1,0,0,0,0,0,0,0
+Michael Jackson,CB,CAR,CHI,1,0,0,0,0,0,0,0
 Charles Omenihu,DE,WAS,PHI,1,0,0,0,0,0,0,0
 Jake Bailey,P,ATL,PIT,1,0,0,0,0,0,0,0
 Cole Holcomb,LB,PIT,ATL,1,0,0,0,0,0,0,0
@@ -1245,7 +1245,7 @@ Jacob Martin,DE,TEN,PHI,2,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,MIA,2,0,0,0,0,0,0,0
 Poona Ford,DT,LA,NYG,2,0,0,0,0,0,0,0
 Elijah Campbell,DB,NYG,LA,2,0,0,0,0,0,0,0
-Foley Fatukasi,DT,LV,LAC,2,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,LAC,2,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,CIN,2,0,0,0,0,0,0,0
 Zach Sieler,DE,MIA,SF,2,0,0,0,0,0,0,0
 Kentavius Street,DE,CHI,MIN,2,0,0,0,0,0,0,0
@@ -1338,7 +1338,7 @@ Drue Tranquill,LB,KC,IND,2,0,0,0,0,0,0,0
 Matt Gay,K,LV,LAC,2,0,0,0,0,0,0,0
 Andrew Van Ginkel,OLB,MIN,CHI,2,0,0,0,0,0,0,0
 Blake Cashman,LB,MIN,CHI,2,0,0,0,0,0,0,0
-Mike Jackson,CB,CAR,ATL,2,0,0,0,0,0,0,0
+Michael Jackson,CB,CAR,ATL,2,0,0,0,0,0,0,0
 Charles Omenihu,DE,WAS,DAL,2,0,0,0,0,0,0,0
 Jake Bailey,P,ATL,CAR,2,0,0,0,0,0,0,0
 Cole Holcomb,LB,PIT,NE,2,0,0,0,0,0,0,0
@@ -2357,7 +2357,7 @@ Eddy Pineiro,K,SF,ARI,3,0,0,0,0,0,0,0
 Poona Ford,DT,LA,DEN,3,0,0,0,0,0,0,0
 Elijah Campbell,DB,NYG,TEN,3,0,0,0,0,0,0,0
 Marquez Valdes-Scantling,WR,LAC,BUF,3,0,0,0,0,1,0,0
-Foley Fatukasi,DT,LV,NO,3,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,NO,3,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,IND,3,0,0,0,0,0,0,0
 Zach Sieler,DE,MIA,KC,3,0,0,0,0,0,0,0
 Daron Payne,NT,WAS,SEA,3,0,0,0,0,0,0,0
@@ -2448,7 +2448,7 @@ Drue Tranquill,LB,KC,MIA,3,0,0,0,0,0,0,0
 Matt Gay,K,LV,NO,3,0,0,0,0,0,0,0
 Andrew Van Ginkel,OLB,MIN,TB,3,0,0,0,0,0,0,0
 Blake Cashman,LB,MIN,TB,3,0,0,0,0,0,0,0
-Mike Jackson,CB,CAR,CLE,3,0,0,0,0,0,0,0
+Michael Jackson,CB,CAR,CLE,3,0,0,0,0,0,0,0
 Charles Omenihu,DE,WAS,SEA,3,0,0,0,0,0,0,0
 Jake Bailey,P,ATL,GB,3,0,0,0,0,0,0,0
 Cole Holcomb,LB,PIT,CIN,3,0,0,0,0,0,0,0
@@ -3469,7 +3469,7 @@ Jacob Martin,DE,TEN,BAL,4,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,DEN,4,0,0,0,0,0,0,0
 Poona Ford,DT,LA,PHI,4,0,0,0,0,0,0,0
 Marquez Valdes-Scantling,WR,LAC,SEA,4,0,0,0,0,1,0,0
-Foley Fatukasi,DT,LV,KC,4,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,KC,4,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,DAL,4,0,0,0,0,0,0,0
 Zach Sieler,DE,MIA,MIN,4,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,IND,4,0,0,0,0,0,0,0
@@ -4563,7 +4563,7 @@ Jacob Martin,DE,TEN,HOU,5,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,SEA,5,0,0,0,0,0,0,0
 Poona Ford,DT,LA,BUF,5,0,0,0,0,0,0,0
 Marquez Valdes-Scantling,WR,LAC,DEN,5,0,0,22,0,3,0,0
-Foley Fatukasi,DT,LV,NE,5,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,NE,5,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,TEN,5,0,0,0,0,0,0,0
 Zach Sieler,DE,MIA,CIN,5,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,NYG,5,0,0,0,0,0,0,0
@@ -5623,7 +5623,7 @@ Jacob Martin,DE,TEN,IND,6,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,WAS,6,0,0,0,0,0,0,0
 Poona Ford,DT,LA,ARI,6,0,0,0,0,0,0,0
 Elijah Campbell,DB,NYG,NO,6,0,0,0,0,0,0,0
-Foley Fatukasi,DT,LV,BUF,6,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,BUF,6,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,JAX,6,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,SF,6,0,0,0,0,0,0,0
 Kentavius Street,DE,CHI,ATL,6,0,0,0,0,0,0,0
@@ -7549,7 +7549,7 @@ Michael Dickson,P,SEA,CHI,8,0,0,0,0,0,0,0
 J.K. Scott,P,LAC,LA,8,0,0,0,0,0,0,0
 Jacob Martin,DE,TEN,CIN,8,0,0,0,0,0,0,0
 Tyler Conklin,TE,DET,MIN,8,0,0,7,0,1,0,0
-Foley Fatukasi,DT,LV,NYJ,8,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,NYJ,8,0,0,0,0,0,0,0
 DeShon Elliott,SAF,PIT,CLE,8,0,0,0,0,0,0,0
 Zach Sieler,DE,MIA,NE,8,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,PHI,8,0,0,0,0,0,0,0
@@ -8539,7 +8539,7 @@ J.K. Scott,P,LAC,HOU,9,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,LV,9,0,0,0,0,0,0,0
 Elijah Campbell,DB,NYG,PHI,9,0,0,0,0,0,0,0
 Tyler Conklin,TE,DET,MIA,9,0,0,0,0,1,0,0
-Foley Fatukasi,DT,LV,SF,9,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,SF,9,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,LAC,9,0,0,0,0,0,0,0
 Zach Sieler,DE,MIA,DET,9,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,LA,9,0,0,0,0,0,0,0
@@ -9566,7 +9566,7 @@ J.K. Scott,P,LAC,BAL,10,0,0,0,0,0,0,0
 Jacob Martin,DE,TEN,JAX,10,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,DAL,10,0,0,0,0,0,0,0
 Elijah Campbell,DB,NYG,WAS,10,0,0,0,0,0,0,0
-Foley Fatukasi,DT,LV,SEA,10,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,SEA,10,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,CLE,10,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,NYG,10,0,0,0,0,0,0,0
 Uchenna Nwosu,LB,SEA,LV,10,0,0,0,0,0,0,0
@@ -10543,7 +10543,7 @@ Jacob Martin,DE,TEN,DAL,11,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,MIN,11,0,0,0,0,0,0,0
 Elijah Campbell,DB,NYG,JAX,11,0,0,0,0,0,0,0
 Tyler Conklin,TE,DET,TB,11,0,0,18,0,1,0,0
-Foley Fatukasi,DT,LV,DEN,11,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,DEN,11,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,IND,11,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,CIN,11,0,0,0,0,0,0,0
 Courtland Sutton,WR,DEN,LV,11,0,0,0,0,2,0,0
@@ -10609,7 +10609,7 @@ Drue Tranquill,LB,KC,ARI,11,0,0,0,0,0,0,0
 Matt Gay,K,LV,DEN,11,0,0,0,0,0,0,0
 Andrew Van Ginkel,OLB,MIN,SF,11,0,0,0,0,0,0,0
 Blake Cashman,LB,MIN,SF,11,0,0,0,0,0,0,0
-Mike Jackson,CB,CAR,BAL,11,0,0,0,0,0,0,0
+Michael Jackson,CB,CAR,BAL,11,0,0,0,0,0,0,0
 Charles Omenihu,DE,WAS,CIN,11,0,0,0,0,0,0,0
 Cole Holcomb,LB,PIT,PHI,11,0,0,0,0,0,0,0
 Kaden Elliss,LB,NO,CHI,11,0,0,0,0,0,0,0
@@ -11458,7 +11458,7 @@ J.K. Scott,P,LAC,NE,12,0,0,0,0,0,0,0
 Jacob Martin,DE,TEN,JAX,12,0,0,0,0,0,0,0
 Eddy Pineiro,K,SF,SEA,12,0,0,0,0,0,0,0
 Tyler Conklin,TE,DET,CHI,12,0,0,9,0,1,0,0
-Foley Fatukasi,DT,LV,CLE,12,0,0,0,0,0,0,0
+Folorunso Fatukasi,DT,LV,CLE,12,0,0,0,0,0,0,0
 Tremon Smith,CB,HOU,BAL,12,0,0,0,0,0,0,0
 Frankie Luvu,LB,WAS,ARI,12,0,0,0,0,0,0,0
 Courtland Sutton,WR,DEN,PIT,12,0,0,4,0,8,0,0
@@ -11541,7 +11541,7 @@ Tony Pollard,RB,TEN,JAX,12,0,75,17,20,5,0,0
 Drue Tranquill,LB,KC,BUF,12,0,0,0,0,0,0,0
 Matt Gay,K,LV,CLE,12,0,0,0,0,0,0,0
 Andrew Van Ginkel,OLB,MIN,ATL,12,0,0,0,0,0,0,0
-Mike Jackson,CB,CAR,TB,12,0,0,0,0,0,0,0
+Michael Jackson,CB,CAR,TB,12,0,0,0,0,0,0,0
 Charles Omenihu,DE,WAS,ARI,12,0,0,0,0,0,0,0
 Jake Bailey,P,ATL,MIN,12,0,0,0,0,0,0,0
 Kaden Elliss,LB,NO,CIN,12,0,0,0,0,0,0,0
@@ -12617,7 +12617,7 @@ Devin Singletary,RB,NYG,SF,13,0,21,11,8,2,0,0
 Tony Pollard,RB,TEN,WAS,13,0,105,2,37,2,0,0
 Drue Tranquill,LB,KC,LA,13,0,0,0,0,0,0,0
 Jarrett Stidham,QB,DEN,MIA,13,14,-2,0,2,0,1,2
-Mike Jackson,CB,CAR,MIN,13,0,0,0,0,0,0,0
+Michael Jackson,CB,CAR,MIN,13,0,0,0,0,0,0,0
 Charles Omenihu,DE,WAS,TEN,13,0,0,0,0,0,0,0
 Jake Bailey,P,ATL,DET,13,0,0,0,0,0,0,0
 Kaden Elliss,LB,NO,GB,13,0,0,0,0,0,0,0
