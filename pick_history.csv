@@ -1,4 +1,79 @@
 Date,Player,Opponent,Stat,Pick,Book Line,Model Proj,Win Prob %,Actual,Result
+2026-12-12,Stephen Curry,Cleveland Cavaliers,PTS,OVER,24.5,35.2,78.0,,PENDING
+2026-12-12,Jalen Suggs,Philadelphia 76ers,REB,OVER,4.0,5.3,66.5,,PENDING
+2026-12-12,Evan Mobley,Golden State Warriors,AST,OVER,2.5,3.3,66.3,,PENDING
+2026-12-12,Anthony Black,Philadelphia 76ers,RA,OVER,7.0,8.5,64.9,,PENDING
+2026-12-12,Christian Braun,Utah Jazz,PRA,OVER,18.5,21.1,64.7,,PENDING
+2026-12-12,Brandin Podziemski,Cleveland Cavaliers,PTS,OVER,14.5,16.5,64.4,,PENDING
+2026-12-12,Stephen Curry,Cleveland Cavaliers,PRA,OVER,33.5,38.4,63.4,,PENDING
+2026-12-12,Jamal Murray,Utah Jazz,AST,UNDER,5.5,4.8,63.4,,PENDING
+2026-12-12,Tristan da Silva,Philadelphia 76ers,PTS,OVER,10.5,12.5,63.3,,PENDING
+2026-12-12,Goga Bitadze,Philadelphia 76ers,REB,UNDER,7.5,6.5,63.1,,PENDING
+2026-12-12,Landry Shamet,Miami Heat,PRA,OVER,14.5,16.8,63.0,,PENDING
+2026-12-12,Goga Bitadze,Philadelphia 76ers,RA,UNDER,8.5,7.4,61.3,,PENDING
+2026-12-12,Mikal Bridges,Miami Heat,AST,OVER,2.5,3.1,61.1,,PENDING
+2026-12-12,Franz Wagner,Philadelphia 76ers,PRA,OVER,37.5,40.0,61.0,,PENDING
+2026-12-12,Bones Hyland,Phoenix Suns,PTS,OVER,13.5,16.0,61.0,,PENDING
+2026-12-12,Jalen Suggs,Philadelphia 76ers,RA,OVER,8.5,9.6,60.9,,PENDING
+2026-12-12,Christian Braun,Utah Jazz,REB,OVER,4.5,5.2,60.8,,PENDING
+2026-12-12,Jarrett Allen,Golden State Warriors,AST,OVER,1.5,2.0,60.8,,PENDING
+2026-12-12,Jalen Suggs,Philadelphia 76ers,PRA,OVER,17.5,19.3,60.2,,PENDING
+2026-12-12,Franz Wagner,Philadelphia 76ers,AST,OVER,6.5,7.3,60.2,,PENDING
+2026-12-12,Landry Shamet,Miami Heat,PTS,OVER,10.5,11.9,60.1,,PENDING
+2026-12-12,Kyshawn George,Charlotte Hornets,AST,UNDER,4.5,4.0,59.9,,PENDING
+2026-12-12,Anthony Black,Philadelphia 76ers,REB,OVER,3.5,4.1,59.4,,PENDING
+2026-12-12,Ja Morant,Atlanta Hawks,PRA,UNDER,28.5,26.3,59.2,,PENDING
+2026-12-12,Tristan da Silva,Philadelphia 76ers,PRA,OVER,15.5,17.3,59.2,,PENDING
+2026-12-12,Donovan Mitchell,Golden State Warriors,AST,OVER,4.5,5.0,59.2,,PENDING
+2026-12-12,Gui Santos,Cleveland Cavaliers,PRA,OVER,15.5,17.5,58.9,,PENDING
+2026-12-12,LeBron James,Orlando Magic,PTS,OVER,17.5,18.7,58.9,,PENDING
+2026-12-12,Christian Braun,Utah Jazz,PTS,OVER,11.5,13.2,58.9,,PENDING
+2026-12-12,Kel'el Ware,Memphis Grizzlies,RA,UNDER,11.5,10.7,58.8,,PENDING
+2026-12-12,Bones Hyland,Phoenix Suns,PRA,OVER,20.5,22.9,58.5,,PENDING
+2026-12-12,Josh Hart,Miami Heat,AST,OVER,4.5,5.0,58.4,,PENDING
+2026-12-12,Klay Thompson,New York Knicks,AST,OVER,2.5,2.9,58.3,,PENDING
+2026-12-12,Aaron Wiggins,Portland Trail Blazers,RA,UNDER,6.5,5.7,58.1,,PENDING
+2026-12-12,Bam Adebayo,New York Knicks,REB,UNDER,8.5,7.9,58.0,,PENDING
+2026-12-12,Ace Bailey,Denver Nuggets,PTS,OVER,14.5,15.7,57.8,,PENDING
+2026-12-12,Brayden Burries,Memphis Grizzlies,PTS,OVER,10.5,11.8,57.8,,PENDING
+2026-12-12,Ayo Dosunmu,Phoenix Suns,RA,UNDER,8.5,7.8,57.7,,PENDING
+2026-12-12,Yaxel Lendeborg,Cleveland Cavaliers,AST,OVER,3.5,3.9,57.7,,PENDING
+2026-12-12,Gui Santos,Cleveland Cavaliers,PTS,OVER,9.5,11.1,57.5,,PENDING
+2026-12-12,Goga Bitadze,Philadelphia 76ers,PRA,UNDER,15.5,14.2,57.2,,PENDING
+2026-12-12,Ja Morant,Atlanta Hawks,RA,UNDER,9.5,8.6,57.1,,PENDING
+2026-12-12,Khaman Maluach,Minnesota Timberwolves,PRA,UNDER,17.5,15.9,57.1,,PENDING
+2026-12-12,Donovan Clingan,Atlanta Hawks,RA,OVER,13.5,14.2,57.0,,PENDING
+2026-12-12,Karl-Anthony Towns,Miami Heat,REB,UNDER,12.0,11.6,56.9,,PENDING
+2026-12-12,LeBron James,Orlando Magic,REB,UNDER,6.5,6.1,56.8,,PENDING
+2026-12-12,Cedric Coward,Milwaukee Bucks,REB,OVER,7.5,8.0,56.8,,PENDING
+2026-12-12,Collin Gillespie,Minnesota Timberwolves,REB,OVER,3.5,3.9,56.8,,PENDING
+2026-12-12,Jarrett Allen,Golden State Warriors,RA,OVER,10.5,11.2,56.8,,PENDING
+2026-12-12,Anthony Black,Philadelphia 76ers,PRA,OVER,17.5,19.0,56.8,,PENDING
+2026-12-12,Sam Merrill,Golden State Warriors,AST,OVER,1.5,1.9,56.7,,PENDING
+2026-12-12,Kyshawn George,Charlotte Hornets,RA,UNDER,9.0,8.4,56.7,,PENDING
+2026-12-12,Ja Morant,Atlanta Hawks,PTS,UNDER,19.5,18.2,56.7,,PENDING
+2026-12-12,Brandin Podziemski,Cleveland Cavaliers,PRA,OVER,24.5,25.7,56.7,,PENDING
+2026-12-12,Franz Wagner,Philadelphia 76ers,PTS,OVER,24.5,26.0,56.6,,PENDING
+2026-12-12,Julian Strawther,Utah Jazz,PTS,OVER,7.5,9.0,56.6,,PENDING
+2026-12-12,Anthony Davis,Charlotte Hornets,REB,UNDER,10.5,10.0,56.5,,PENDING
+2026-12-12,Naz Reid,Washington Wizards,REB,OVER,8.0,8.5,56.5,,PENDING
+2026-12-12,Dyson Daniels,Portland Trail Blazers,AST,UNDER,5.5,5.1,56.5,,PENDING
+2026-12-12,Grant Williams,Washington Wizards,PTS,OVER,7.0,8.1,56.4,,PENDING
+2026-12-12,Kel'el Ware,Memphis Grizzlies,REB,UNDER,9.5,9.0,56.4,,PENDING
+2026-12-12,Aaron Wiggins,Portland Trail Blazers,AST,UNDER,2.5,2.2,56.3,,PENDING
+2026-12-12,Karl-Anthony Towns,Miami Heat,AST,OVER,4.0,4.3,56.3,,PENDING
+2026-12-12,Alex Sarr,Charlotte Hornets,PRA,UNDER,15.5,14.1,56.1,,PENDING
+2026-12-12,Ayo Dosunmu,Phoenix Suns,AST,UNDER,4.0,3.6,56.1,,PENDING
+2026-12-12,Onyeka Okongwu,Portland Trail Blazers,REB,OVER,7.5,8.0,56.0,,PENDING
+2026-12-12,Khaman Maluach,Minnesota Timberwolves,REB,UNDER,7.5,7.1,55.9,,PENDING
+2026-12-12,Toumani Camara,Atlanta Hawks,PRA,OVER,19.5,20.5,55.9,,PENDING
+2026-12-12,Jamal Murray,Utah Jazz,PTS,OVER,24.5,26.5,55.8,,PENDING
+2026-12-12,Naz Reid,Washington Wizards,RA,OVER,10.5,11.1,55.8,,PENDING
+2026-12-12,Klay Thompson,New York Knicks,RA,OVER,4.5,5.1,55.6,,PENDING
+2026-12-12,Khaman Maluach,Minnesota Timberwolves,RA,UNDER,8.5,7.8,55.5,,PENDING
+2026-12-12,Mikal Bridges,Miami Heat,RA,OVER,6.5,7.0,55.4,,PENDING
+2026-12-12,Keyonte George,Denver Nuggets,REB,OVER,3.5,3.8,55.1,,PENDING
+2026-12-12,Evan Mobley,Golden State Warriors,RA,OVER,10.5,11.0,55.0,,PENDING
 2026-12-11,De'Aaron Fox,Boston Celtics,PTS,UNDER,13.5,11.4,64.8,,PENDING
 2026-12-11,Devin Vassell,Boston Celtics,AST,OVER,2.5,3.1,62.0,,PENDING
 2026-12-11,Julian Champagnie,Boston Celtics,REB,OVER,4.5,5.2,60.8,,PENDING
