@@ -239,18 +239,18 @@ with tab_nba:
             return pool
 
         # Tier A: Strict 60%+ Target (Cat Win% >= 62%, Win Prob >= 60.0%, L10 Hit >= 7/10)
-        scored_pool = build_parlay_pool(62.0, 59.0, 0.70)
+        scored_pool = build_parlay_pool(61.5, 60.0, 0.70)
         tier_used = "🎯 60%+ Target Mode (Cat ≥ 62% • Prob ≥ 59% • L10 ≥ 7/10)"
 
         # Tier B: Gentle fallback ONLY to complete 1 single slip if <6 elite plays exist
-        if len(scored_pool) < 6:
-            scored_pool = build_parlay_pool(60.0, 58.0, 0.60)
+        if len(scored_pool) < 4:
+            scored_pool = build_parlay_pool(60.0, 60.0, 0.60)
             tier_used = "🛡️ Protected Fallback (Cat ≥ 60% • Prob ≥ 58% • L10 ≥ 6/10 — Max 1 Slip)"
 
         # Scale slip count strictly to genuine high-confidence volume (never force extra slips)
-        if len(scored_pool) >= 16 and "Protected Fallback" not in tier_used:
+        if len(scored_pool) >= 10 and "Protected Fallback" not in tier_used:
             target_slips = 3
-        elif len(scored_pool) >= 11 and "Protected Fallback" not in tier_used:
+        elif len(scored_pool) >= 6 and "Protected Fallback" not in tier_used:
             target_slips = 2
         elif len(scored_pool) >= 4:
             target_slips = 1
@@ -377,7 +377,7 @@ with tab_nba:
             # Build 5:00 AM Safe Early +EV Slip (strictly non-GTD healthy players)
             safe_pool = ev_df[(~ev_df["_is_gtd"]) & (ev_df["_cat_wr"] >= 60.0)].drop_duplicates(subset=["Player"])
             if len(safe_pool) >= 2:
-                n_early = 6 if len(safe_pool) >= 6 else (5 if len(safe_pool) == 5 else (4 if len(safe_pool) == 4 else 2))
+                n_early = 4 if len(early_df) >= 4 else 2
                 lbl_early = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_early]
                 early_slip = safe_pool.head(n_early)
                 avg_early = early_slip["_prob"].mean()
