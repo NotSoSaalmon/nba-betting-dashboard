@@ -252,7 +252,7 @@ with tab_nba:
             target_slips = 3
         elif len(scored_pool) >= 11 and "Protected Fallback" not in tier_used:
             target_slips = 2
-        elif len(scored_pool) >= 6:
+        elif len(scored_pool) >= 4:
             target_slips = 1
         else:
             target_slips = 0
