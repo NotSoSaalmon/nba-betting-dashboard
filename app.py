@@ -196,7 +196,7 @@ with tab_nba:
         st.dataframe(disp.drop(columns=["_sort"]), use_container_width=True, hide_index=True)
 
         st.divider()
-        st.header("🎯 Top 3 Recommended 6-Man Flex Slips (History-Weighted)")
+        st.header("🎯 Top 3 Recommended Slips (60%+ Sniper Mode)")
         st.caption("Prioritizes highest-confidence plays weighted by your learned category win rates • Strict quality floor • Max 2 slip appearances per pick")
 
         w_map, wr_map = {}, {}
