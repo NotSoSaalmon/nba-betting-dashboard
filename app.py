@@ -377,7 +377,7 @@ with tab_nba:
             # Build 5:00 AM Safe Early +EV Slip (strictly non-GTD healthy players)
             safe_pool = ev_df[(~ev_df["_is_gtd"]) & (ev_df["_cat_wr"] >= 60.0)].drop_duplicates(subset=["Player"])
             if len(safe_pool) >= 2:
-                n_early = 4 if len(early_df) >= 4 else 2
+                n_early = 4 if len(safe_pool) >= 4 else 2
                 lbl_early = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_early]
                 early_slip = safe_pool.head(n_early)
                 avg_early = early_slip["_prob"].mean()
