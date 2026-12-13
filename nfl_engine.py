@@ -382,7 +382,10 @@ def normalize_nfl_logs_columns(df):
         "receiving_tds": "REC_TDS",
         "fg_made": "FG_MADE",
     }
-    return df.rename(columns={k: v for k, v in rename_map.items() if k in df.columns})
+    for k, v in rename_map.items():
+        if k in df.columns and v not in df.columns:
+            df[v] = df[k]
+    return df
 
 def load_nfl_data():
     import os
