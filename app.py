@@ -78,17 +78,17 @@ def render_sport_wl_banner(sport_code, icon_title):
     _ph = pd.read_csv("pick_history.csv")
     if "SPORT" not in _ph.columns:
         _ph["SPORT"] = "NBA"
-    _sub = _ph[(_ph["SPORT"] == sport_code) & (_ph["RESULT"].isin(["WIN", "LOSS"]))] if "RESULT" in _ph.columns else pd.DataFrame()
+    _sub = _ph[(_ph["SPORT"] == sport_code) & (_ph["Result"].astype(str).str.upper().isin(["WIN", "LOSS"]))] if "Result" in _ph.columns else pd.DataFrame()
     if _sub.empty:
         st.caption(f"{icon_title} **Track Record:** 0W - 0L (Tracking starts with next graded slate)")
         return
-    w = int((_sub["RESULT"] == "WIN").sum())
-    l = int((_sub["RESULT"] == "LOSS").sum())
+    w = int((_sub["Result"].astype(str).str.upper() == "WIN").sum())
+    l = int((_sub["Result"].astype(str).str.upper() == "LOSS").sum())
     wr = round((w / max(1, w + l)) * 100.0, 1)
     st.markdown(f"### {icon_title} Track Record: **{w}W - {l}L ({wr}%)** • `{w + l}` Graded Legs")
     with st.expander(f"📊 View {sport_code} W/L Breakdown by Stat Category"):
         st_rows = []
-        for st_name, grp in _sub.groupby("STAT"):
+        for st_name, grp in _sub.groupby("Stat"):
             sw = int((grp["RESULT"] == "WIN").sum())
             sl = int((grp["RESULT"] == "LOSS").sum())
             st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
@@ -419,7 +419,7 @@ with tab_nba:
         _ph = pd.read_csv("pick_history.csv")
         if "SPORT" not in _ph.columns:
             _ph["SPORT"] = "NBA"
-        _graded_ph = _ph[_ph["RESULT"].isin(["WIN", "LOSS"])].copy() if "RESULT" in _ph.columns else pd.DataFrame()
+        _graded_ph = _ph[_ph["Result"].astype(str).str.upper().isin(["WIN", "LOSS"])].copy() if "Result" in _ph.columns else pd.DataFrame()
         if not _graded_ph.empty:
             split_rows = []
             for sp_name, grp in _graded_ph.groupby("SPORT"):
