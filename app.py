@@ -264,6 +264,8 @@ with tab_nba:
                     continue
 
                 dvp_str = str(r.get("DvP", ""))
+                if "Tough" in dvp_str:
+                    continue
                 if (r["Pick"] == "OVER" and "Soft" in dvp_str) or (r["Pick"] == "UNDER" and "Tough" in dvp_str):
                     dvp_bonus = 4.0
                 elif "Neutral" in dvp_str:
@@ -582,7 +584,7 @@ with tab_nfl:
 
             # 1. Recommended NFL Consistency Slip (2-Man / 3-Man Power, >= 61.5% Win Prob, proven 60%+ core stats or Sharp Book Edge, max 1 per team)
             noisy_stats = {"REC_YDS", "PASS_ATT", "PASS_COMP"}
-            verified_ndf = ndf[(~ndf["Stat"].isin(noisy_stats)) | (ndf["_has_book"] == 1)]
+            verified_ndf = ndf[((~ndf["Stat"].isin(noisy_stats)) | (ndf["_has_book"] == 1)) & (~ndf["Matchup Context"].str.contains("Tough", case=False, na=False))]
             cand_nfl = verified_ndf[verified_ndf["_prob"] >= 61.5].drop_duplicates(subset=["Player"])
             if len(cand_nfl) < 2:
                 cand_nfl = verified_ndf[verified_ndf["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
