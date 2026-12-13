@@ -17,8 +17,8 @@
     "RA_OVER": 66.2,
     "RA_UNDER": 72.5
   },
-  "global_bias_adj": 0.0122,
-  "sample_size": 1767,
+  "global_bias_adj": 0.0019,
+  "sample_size": 3343,
   "PRA_OVER": 1.0182,
   "PRA_UNDER": 0.9783,
   "RA_OVER": 1.0698,
