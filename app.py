@@ -622,3 +622,4 @@ with tab_cs2:
                 st.dataframe(elite_cs2.head(n_c).drop(columns=["_prob", "_start"]), use_container_width=True, hide_index=True)
             else:
                 st.info("No 60.0%+ CS2 props currently scheduled inside the 5:00 PM ➔ 2:00 PM CST overnight window.")
+# redeploy Sun Dec 13 00:38:38 CST 2026
