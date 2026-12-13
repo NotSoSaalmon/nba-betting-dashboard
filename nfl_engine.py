@@ -79,10 +79,10 @@ def build_active_nfl_depth_chart(logs_df, out_players_set=None):
         p_stats = []
         for pname, psub in recent.groupby(p_col):
             pos = str(next(iter(psub[pos_col]))).upper().strip() if pos_col else ""
-            p_att = pd.to_numeric(psub.get(cols.get("PASS_ATT", ""), 0), errors="coerce").fillna(0).mean()
-            r_att = pd.to_numeric(psub.get(cols.get("RUSH_ATT", ""), 0), errors="coerce").fillna(0).mean()
-            tgts = pd.to_numeric(psub.get(cols.get("REC_TARGETS", cols.get("TARGETS", "")), 0), errors="coerce").fillna(0).mean()
-            fg_att = pd.to_numeric(psub.get(cols.get("FG_MADE", ""), 0), errors="coerce").fillna(0).mean()
+            p_att = float(pd.to_numeric(psub[cols["PASS_ATT"]], errors="coerce").fillna(0).mean()) if "PASS_ATT" in cols else 0.0
+            r_att = float(pd.to_numeric(psub[cols["RUSH_ATT"]], errors="coerce").fillna(0).mean()) if "RUSH_ATT" in cols else 0.0
+            tgts = float(pd.to_numeric(psub[cols["REC_TARGETS"]], errors="coerce").fillna(0).mean()) if "REC_TARGETS" in cols else 0.0
+            fg_att = float(pd.to_numeric(psub[cols["FG_MADE"]], errors="coerce").fillna(0).mean()) if "FG_MADE" in cols else 0.0
             is_out = pname.strip().lower() in out_set
             p_stats.append({"name": pname.strip(), "pos": pos, "p_att": p_att, "r_att": r_att, "tgts": tgts, "fg": fg_att, "is_out": is_out})
         sdf = pd.DataFrame(p_stats)
@@ -126,8 +126,8 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
         df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
         cols["FANTASY_PP"] = "FANTASY_PP"
     if "ANYTIME_TD" not in cols:
-        r_td = pd.to_numeric(df.get(cols.get("RUSH_TDS", ""), 0), errors="coerce").fillna(0)
-        c_td = pd.to_numeric(df.get(cols.get("REC_TDS", ""), 0), errors="coerce").fillna(0)
+        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else 0
+        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else 0
         df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
         cols["ANYTIME_TD"] = "ANYTIME_TD"
 
@@ -203,8 +203,8 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
         df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
         cols["FANTASY_PP"] = "FANTASY_PP"
     if "ANYTIME_TD" not in cols:
-        r_td = pd.to_numeric(df.get(cols.get("RUSH_TDS", ""), 0), errors="coerce").fillna(0)
-        c_td = pd.to_numeric(df.get(cols.get("REC_TDS", ""), 0), errors="coerce").fillna(0)
+        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else 0
+        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else 0
         df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
         cols["ANYTIME_TD"] = "ANYTIME_TD"
 
@@ -280,8 +280,8 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
         df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
         cols["FANTASY_PP"] = "FANTASY_PP"
     if "ANYTIME_TD" not in cols:
-        r_td = pd.to_numeric(df.get(cols.get("RUSH_TDS", ""), 0), errors="coerce").fillna(0)
-        c_td = pd.to_numeric(df.get(cols.get("REC_TDS", ""), 0), errors="coerce").fillna(0)
+        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else 0
+        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else 0
         df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
         cols["ANYTIME_TD"] = "ANYTIME_TD"
 
