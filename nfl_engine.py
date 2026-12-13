@@ -134,7 +134,7 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     scol = cols.get(stat_code)
     if not scol:
         return None
-    vals = pd.to_numeric(df[scol], errors="coerce").dropna().tail(10)
+    vals = pd.to_numeric(df[scol], errors="coerce").dropna().tail(6)
     if len(vals) < 3:
         return None
 
@@ -168,7 +168,7 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     stat_proj = base_proj * raw_mult
     # Anchor 72% statistical projection + 28% PrizePicks/Vegas line (prevents outlier 4-game spikes from overshooting)
     if stat_code != "ANYTIME_TD" and float(line_val or 0) > 0:
-        stat_proj = (stat_proj * 0.72) + (float(line_val) * 0.28)
+        stat_proj = (stat_proj * 0.55) + (float(line_val) * 0.45)
     proj = round(stat_proj, 2 if stat_code == "ANYTIME_TD" else 1)
 
     if stat_code == "ANYTIME_TD":
@@ -397,8 +397,7 @@ def load_nfl_data():
     logs = normalize_nfl_logs_columns(pd.read_csv("nfl_player_logs.csv"))
     if not logs.empty and "season" in logs.columns:
         logs = logs[logs["season"] == logs["season"].max()]
-    if not logs.empty and "week" in logs.columns:
-        logs = logs.sort_values(by="week") if (os.path.exists("nfl_player_logs.csv") and os.path.getsize("nfl_player_logs.csv") > 5) else pd.DataFrame()
+ if (os.path.exists("nfl_player_logs.csv") and os.path.getsize("nfl_player_logs.csv") > 5) else pd.DataFrame()
     odds = pd.read_csv("nfl_live_odds.csv") if (os.path.exists("nfl_live_odds.csv") and os.path.getsize("nfl_live_odds.csv") > 5) else pd.DataFrame()
     return logs, odds
 
