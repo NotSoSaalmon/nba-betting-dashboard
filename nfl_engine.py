@@ -164,7 +164,12 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     usage_mult = float(role_info.get("usage_boost", 1.0))
     qb2_mult = 0.93 if (role_info.get("backup_qb_active") and pos_key in ["WR", "TE"] and stat_code in ["REC_YDS", "ANYTIME_TD", "LONGEST_COMP"]) else 1.0
 
-    proj = round(base_proj * pace_mult * script_mult * dvp_mult * weather_mult * usage_mult * qb2_mult, 2 if stat_code == "ANYTIME_TD" else 1)
+    raw_mult = max(0.86, min(1.14, pace_mult * script_mult * dvp_mult * weather_mult * usage_mult * qb2_mult))
+    stat_proj = base_proj * raw_mult
+    # Anchor 72% statistical projection + 28% PrizePicks/Vegas line (prevents outlier 4-game spikes from overshooting)
+    if stat_code != "ANYTIME_TD" and float(line_val or 0) > 0:
+        stat_proj = (stat_proj * 0.72) + (float(line_val) * 0.28)
+    proj = round(stat_proj, 2 if stat_code == "ANYTIME_TD" else 1)
 
     if stat_code == "ANYTIME_TD":
         hist_td_pct = min(75.0, max(12.0, proj * 100.0))
