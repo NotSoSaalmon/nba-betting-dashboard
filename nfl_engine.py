@@ -35,6 +35,7 @@ def compute_prizepicks_nfl_fantasy(row):
     )
 
 def build_nfl_dvp_multipliers(logs_df):
+    logs_df = normalize_nfl_logs_columns(logs_df)
     if logs_df.empty:
         return {}
     cols = {c.upper(): c for c in logs_df.columns}
@@ -60,6 +61,7 @@ def build_nfl_dvp_multipliers(logs_df):
     return dvp
 
 def build_active_nfl_depth_chart(logs_df, out_players_set=None):
+    logs_df = normalize_nfl_logs_columns(logs_df)
     out_set = {x.strip().lower() for x in (out_players_set or set())}
     if logs_df.empty:
         return {}
@@ -115,6 +117,7 @@ def build_active_nfl_depth_chart(logs_df, out_players_set=None):
     return active_roles
 
 def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=45.5, spread=0.0, sharp_over_prob=50.0, opp_team="", home_team="", dvp_map=None):
+    p_logs = normalize_nfl_logs_columns(p_logs)
     if p_logs.empty or stat_code not in NFL_13_STATS:
         return None
     cols = {c.upper(): c for c in p_logs.columns}
@@ -359,9 +362,31 @@ nfl_abbr_map = {
     "Tennessee Titans": "TEN", "Washington Commanders": "WAS"
 }
 
+
+def normalize_nfl_logs_columns(df):
+    if df.empty:
+        return df
+    rename_map = {
+        "player_display_name": "PLAYER_NAME",
+        "recent_team": "TEAM",
+        "opponent_team": "OPPONENT",
+        "passing_yards": "PASS_YDS",
+        "rushing_yards": "RUSH_YDS",
+        "receiving_yards": "REC_YDS",
+        "carries": "RUSH_ATT",
+        "targets": "REC_TARGETS",
+        "completions": "PASS_COMP",
+        "attempts": "PASS_ATT",
+        "passing_tds": "PASS_TDS",
+        "rushing_tds": "RUSH_TDS",
+        "receiving_tds": "REC_TDS",
+        "fg_made": "FG_MADE",
+    }
+    return df.rename(columns={k: v for k, v in rename_map.items() if k in df.columns})
+
 def load_nfl_data():
     import os
-    logs = pd.read_csv("nfl_player_logs.csv") if (os.path.exists("nfl_player_logs.csv") and os.path.getsize("nfl_player_logs.csv") > 5) else pd.DataFrame()
+    logs = normalize_nfl_logs_columns(pd.read_csv("nfl_player_logs.csv")) if (os.path.exists("nfl_player_logs.csv") and os.path.getsize("nfl_player_logs.csv") > 5) else pd.DataFrame()
     odds = pd.read_csv("nfl_live_odds.csv") if (os.path.exists("nfl_live_odds.csv") and os.path.getsize("nfl_live_odds.csv") > 5) else pd.DataFrame()
     return logs, odds
 
