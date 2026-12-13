@@ -69,7 +69,7 @@ for wk in weeks:
                 continue
 
             avg_v = float(vals.mean())
-            if st_code == "ANYTIME_TD":
+            if st_code == "ANYTIME_TD" and ("RUSH_TDS" in df.columns or "REC_TDS" in df.columns):
                 sim_line = 0.5
             else:
                 if avg_v <= 0.5:
@@ -82,7 +82,7 @@ for wk in weeks:
                 p_prior, st_code, sim_line, r_info,
                 opp_team=opp_tm, home_team=r_info.get("team", ""), dvp_map=dvp_map
             )
-            if not res or res["WinProb"] < 60.0:
+            if not res or res["WinProb"] < 61.5:
                 continue
 
             actual = float(crow[st_code])

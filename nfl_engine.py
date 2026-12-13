@@ -138,7 +138,22 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     if len(vals) < 3:
         return None
 
-    base_proj = (float(vals.tail(4).mean()) * 0.58) + (float(vals.mean()) * 0.42)
+    l3_m = float(vals.tail(3).mean())
+    sea_m = float(vals.mean())
+    base_proj = (l3_m * 0.62) + (sea_m * 0.38)
+    # Volume Trend Confirmation: check underlying carries or targets momentum
+    opp_vol_boost = 1.0
+    if stat_code in ["RUSH_YDS", "FANTASY_PP"] and "RUSH_ATT" in cols:
+        c_v = pd.to_numeric(df[cols["RUSH_ATT"]], errors="coerce").dropna().tail(6)
+        if len(c_v) >= 3:
+            if c_v.tail(3).mean() >= c_v.mean() * 1.06: opp_vol_boost = 1.03
+            elif c_v.tail(3).mean() <= c_v.mean() * 0.88: opp_vol_boost = 0.96
+    elif stat_code in ["REC_YDS", "RECEPTIONS", "FANTASY_PP"] and "REC_TARGETS" in cols:
+        t_v = pd.to_numeric(df[cols["REC_TARGETS"]], errors="coerce").dropna().tail(6)
+        if len(t_v) >= 3:
+            if t_v.tail(3).mean() >= t_v.mean() * 1.06: opp_vol_boost = 1.03
+            elif t_v.tail(3).mean() <= t_v.mean() * 0.88: opp_vol_boost = 0.96
+    base_proj *= opp_vol_boost
     role_str = role_info.get("role", "")
     pos_key = next((p for p in ["QB", "RB", "WR", "TE", "K"] if role_str.startswith(p)), "")
 
@@ -168,7 +183,7 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     stat_proj = base_proj * raw_mult
     # Anchor 72% statistical projection + 28% PrizePicks/Vegas line (prevents outlier 4-game spikes from overshooting)
     if stat_code != "ANYTIME_TD" and float(line_val or 0) > 0:
-        stat_proj = (stat_proj * 0.55) + (float(line_val) * 0.45)
+        stat_proj = (stat_proj * 0.68) + (float(line_val) * 0.32)
     proj = round(stat_proj, 2 if stat_code == "ANYTIME_TD" else 1)
 
     if stat_code == "ANYTIME_TD":
@@ -178,8 +193,11 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
             r_att_col = cols.get("RUSH_ATT")
             if r_att_col and pd.to_numeric(df[r_att_col], errors="coerce").fillna(0).mean() >= 4.5:
                 td_prob = min(74.0, round(td_prob + 3.5, 1))
-        lean = "OVER" if td_prob >= 57.5 else "UNDER"
-        win_prob = min(72.0, max(50.5, td_prob if lean == "OVER" else round(100.0 - td_prob, 1)))
+        # Anytime TD on PrizePicks is an OVER-only square — never recommend UNDER 0.5 TD
+        if td_prob < 58.5:
+            return None
+        lean = "OVER"
+        win_prob = min(72.0, round(td_prob, 1))
     else:
         diff = proj - float(line_val)
         lean = "OVER" if diff > 0 else "UNDER"
