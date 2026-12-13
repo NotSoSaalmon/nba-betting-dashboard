@@ -113,28 +113,23 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
         tr = t_row.squeeze()
         if stat == "REB" and tr["REB_CHANCES"] > 0:
             expected_reb = tr["REB_CHANCES"] * 0.56
-            baseline = (baseline * 0.70) + (expected_reb * 0.30)
             opp_volume_note = f"{tr['REB_CHANCES']:.1f} Reb Ch/g"
         elif stat == "AST" and tr["POTENTIAL_AST"] > 0:
             expected_ast = tr["POTENTIAL_AST"] * 0.52
-            baseline = (baseline * 0.70) + (expected_ast * 0.30)
             opp_volume_note = f"{tr['POTENTIAL_AST']:.1f} Pot Ast/g"
         elif stat == "PRA" and (tr["REB_CHANCES"] > 0 or tr["POTENTIAL_AST"] > 0):
             opp_volume_note = f"{tr['REB_CHANCES']:.1f} RebCh / {tr['POTENTIAL_AST']:.1f} PotAst"
         elif stat == "RA" and (tr["REB_CHANCES"] > 0 or tr["POTENTIAL_AST"] > 0):
             expected_ra = (tr["REB_CHANCES"] * 0.56) + (tr["POTENTIAL_AST"] * 0.52)
-            baseline = (baseline * 0.70) + (expected_ra * 0.30)
             opp_volume_note = f"{tr['REB_CHANCES']:.1f} RebCh / {tr['POTENTIAL_AST']:.1f} PotAst"
 
     split_df = valid_df[valid_df["MATCHUP"].str.contains("vs." if is_home else "@", na=False)]
     if len(split_df) >= 3:
-        baseline = (baseline * 0.80) + (split_df[stat].mean() * 0.20)
 
     opp_abbr = full_to_abbr.get(opp_name, "")
     if opp_abbr:
         h2h_df = valid_df[valid_df["MATCHUP"].str.contains(opp_abbr, na=False)]
         if len(h2h_df) >= 1:
-            baseline = (baseline * 0.85) + (h2h_df[stat].mean() * 0.15)
 
     adj_pct = 0.0
     opp_row = teams_df[teams_df["TEAM_NAME"] == opp_name]
