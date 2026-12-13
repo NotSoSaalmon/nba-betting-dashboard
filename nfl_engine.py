@@ -129,7 +129,7 @@ def build_active_nfl_depth_chart(logs_df, out_players_set=None):
 
     return active_roles
 
-def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=45.5, spread=0.0):
+def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=45.5, spread=0.0, sharp_over_prob=50.0):
     """
     Projects any of the 13 NFL categories using L4/Season weighted form, Game Script (spread/total),
     and QB2 backup adjustment when starting QB1 is injured.
@@ -180,10 +180,19 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     proj = round(base_proj * pace_mult * script_mult * qb2_mult, 2 if stat_code == "ANYTIME_TD" else 1)
 
     if stat_code == "ANYTIME_TD":
-        # Anytime TD line on PrizePicks is 0.5; compare true TD probability vs 54.3% breakeven
-        td_prob = min(74.0, max(25.0, round(proj * 100.0, 1)))
-        lean = "OVER" if td_prob >= 58.0 else "UNDER"
-        win_prob = td_prob if lean == "OVER" else round(100.0 - td_prob, 1)
+        # Blend historical TD hit rate (including QB rushing/goal-line TDs) with sharp sportsbook Anytime TD implied probability
+        hist_td_pct = min(75.0, max(12.0, proj * 100.0))
+        if sharp_over_prob and float(sharp_over_prob) != 50.0:
+            td_prob = round((hist_td_pct * 0.55) + (float(sharp_over_prob) * 0.45), 1)
+        else:
+            td_prob = round(hist_td_pct, 1)
+        # Mobile QB goal-line sneak/scramble boost when QB averages >= 4.5 rush attempts/game
+        if "QB" in role_str:
+            r_att_col = cols.get("RUSH_ATT")
+            if r_att_col and pd.to_numeric(df[r_att_col], errors="coerce").fillna(0).mean() >= 4.5:
+                td_prob = min(74.0, round(td_prob + 3.5, 1))
+        lean = "OVER" if td_prob >= 57.5 else "UNDER"
+        win_prob = min(72.0, max(50.5, td_prob if lean == "OVER" else round(100.0 - td_prob, 1)))
     else:
         diff = proj - float(line_val)
         lean = "OVER" if diff > 0 else "UNDER"
