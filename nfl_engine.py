@@ -134,7 +134,7 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     scol = cols.get(stat_code)
     if not scol:
         return None
-    vals = pd.to_numeric(df[scol], errors="coerce").dropna()
+    vals = pd.to_numeric(df[scol], errors="coerce").dropna().tail(10)
     if len(vals) < 3:
         return None
 
@@ -394,7 +394,11 @@ def normalize_nfl_logs_columns(df):
 
 def load_nfl_data():
     import os
-    logs = normalize_nfl_logs_columns(pd.read_csv("nfl_player_logs.csv")) if (os.path.exists("nfl_player_logs.csv") and os.path.getsize("nfl_player_logs.csv") > 5) else pd.DataFrame()
+    logs = normalize_nfl_logs_columns(pd.read_csv("nfl_player_logs.csv"))
+    if not logs.empty and "season" in logs.columns:
+        logs = logs[logs["season"] == logs["season"].max()]
+    if not logs.empty and "week" in logs.columns:
+        logs = logs.sort_values(by="week") if (os.path.exists("nfl_player_logs.csv") and os.path.getsize("nfl_player_logs.csv") > 5) else pd.DataFrame()
     odds = pd.read_csv("nfl_live_odds.csv") if (os.path.exists("nfl_live_odds.csv") and os.path.getsize("nfl_live_odds.csv") > 5) else pd.DataFrame()
     return logs, odds
 
