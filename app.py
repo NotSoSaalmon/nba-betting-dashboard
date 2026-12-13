@@ -239,8 +239,8 @@ with tab_nba:
         st.dataframe(disp.drop(columns=["_sort"]), use_container_width=True, hide_index=True)
 
         st.divider()
-        st.header("🎯 Top 3 Recommended Slips (60%+ Sniper Mode)")
-        st.caption("Prioritizes highest-confidence plays weighted by your learned category win rates • Strict quality floor • Max 2 slip appearances per pick")
+        st.header("🎯 Top 2 Recommended NBA 2-Man Power Slips ($50 / 2u Each)")
+        st.caption("Prioritizes highest-confidence 60.0%+ plays • No Tough DvP • Strictly 1 player per game (preserves full 3x payout) • Zero duplicate players")
 
         w_map, wr_map = {}, {}
         if os.path.exists("model_weights.json"):
@@ -266,173 +266,65 @@ with tab_nba:
                 dvp_str = str(r.get("DvP", ""))
                 if "Tough" in dvp_str:
                     continue
-                if (r["Pick"] == "OVER" and "Soft" in dvp_str) or (r["Pick"] == "UNDER" and "Tough" in dvp_str):
-                    dvp_bonus = 4.0
-                elif "Neutral" in dvp_str:
-                    dvp_bonus = 0.0
-                else:
-                    dvp_bonus = -3.0
-
+                dvp_bonus = 4.0 if (r["Pick"] == "OVER" and "Soft" in dvp_str) else 0.0
                 hist_bonus = (cat_wr - 54.2) * 1.25
-                book_bonus = 2.5 if "Book Edge" in str(r.get("Market Edge", "")) else 0.0
+                has_book = 1 if "Book Edge" in str(r.get("Market Edge", "")) else 0
+                book_bonus = 3.5 if has_book else 0.0
                 slip_score = (r["_sort"] * cat_mult) + hist_bonus + dvp_bonus + book_bonus
+
                 r_copy = dict(r)
                 r_copy["_slip_score"] = slip_score
+                r_copy["_has_book"] = has_book
                 r_copy["Cat Win%"] = f"{cat_wr:.1f}%"
                 pool.append(r_copy)
-            pool.sort(key=lambda x: x["_slip_score"], reverse=True)
+            pool.sort(key=lambda x: (x["_has_book"], x["_slip_score"]), reverse=True)
             return pool
 
-        # Tier A: Strict 60%+ Target (Cat Win% >= 62%, Win Prob >= 60.0%, L10 Hit >= 7/10)
-        scored_pool = build_parlay_pool(61.5, 60.0, 0.70)
-        tier_used = "🎯 60%+ Target Mode (Cat ≥ 62% • Prob ≥ 59% • L10 ≥ 7/10)"
+        scored_pool = build_parlay_pool(60.0, 60.0, 0.60)
+        tier_used = "🎯 60.0%+ Core Target Mode"
+        if len(scored_pool) < 2:
+            scored_pool = build_parlay_pool(56.5, 58.5, 0.50)
+            tier_used = "🛡️ Protected Light-Slate Mode (58.5%+ Sharp Consensus)"
 
-        # Tier B: Gentle fallback ONLY to complete 1 single slip if <6 elite plays exist
-        if len(scored_pool) < 4:
-            scored_pool = build_parlay_pool(57.5, 59.5, 0.55)
-            tier_used = "🛡️ Protected Fallback (Cat ≥ 60% • Prob ≥ 58% • L10 ≥ 6/10 — Max 1 Slip)"
-
-        # Scale slip count strictly to genuine high-confidence volume (never force extra slips)
-        if len(scored_pool) >= 10 and "Protected Fallback" not in tier_used:
-            target_slips = 3
-        elif len(scored_pool) >= 6 and "Protected Fallback" not in tier_used:
-            target_slips = 2
-        elif len(scored_pool) >= 4:
-            target_slips = 1
-        else:
-            target_slips = 0
-
-        st.caption(f"{tier_used} → **{target_slips} High-Conviction Slip(s)** (${target_slips * 25} staked)")
-
-        if target_slips >= 1:
-            prop_uses = {}
-            player_uses = {}
-            slips = []
-            for _ in range(target_slips):
-                current_slip = []
-                players_in_this_slip = set()
-                teams_over_in_slip = set()
-                for rank_idx, cand in enumerate(scored_pool):
-                    if len(current_slip) == 6:
-                        break
-                    p_name = cand["Player"]
-                    t_code = cand.get("Team", "")
-                    prop_id = f"{p_name}_{cand['Stat']}_{cand['Pick']}"
-                    if p_name in players_in_this_slip:
-                        continue
-                    # Block stacking two teammates on the OVER inside the same slip
-                    if cand["Pick"] == "OVER" and t_code and t_code in teams_over_in_slip:
-                        continue
-                    max_u = 2 if (target_slips >= 2 and rank_idx < 2) else 1
-                    if prop_uses.get(prop_id, 0) >= max_u:
-                        continue
-                    if max_u == 1 and player_uses.get(p_name, 0) >= 1:
-                        continue
-                    current_slip.append(cand)
-                    players_in_this_slip.add(p_name)
-                    if cand["Pick"] == "OVER" and t_code:
-                        teams_over_in_slip.add(t_code)
-                    prop_uses[prop_id] = prop_uses.get(prop_id, 0) + 1
-                    player_uses[p_name] = player_uses.get(p_name, 0) + 1
-                if len(current_slip) == 6:
-                    slips.append(current_slip)
-
-            if slips:
-                cols = st.columns(len(slips))
-                for idx, slip_picks in enumerate(slips):
-                    with cols[idx]:
-                        avg_prob = sum(x["_sort"] for x in slip_picks) / 6.0
-                        # Compute exact Expected Value (+EV $) for $25 6-Man Flex based on average leg probability
-                        p_leg = avg_prob / 100.0
-                        from math import comb
-                        ev_return = 25.0 * (comb(6,6)*(p_leg**6)*25.0 + comb(6,5)*(p_leg**5)*(1-p_leg)*2.0 + comb(6,4)*(p_leg**4)*((1-p_leg)**2)*0.4)
-                        ev_profit = ev_return - 25.0
-                        ev_roi = (ev_profit / 25.0) * 100.0
-                        st.subheader(f"🎟️ Slip #{idx + 1} • +EV: ${ev_profit:+.2f} ({ev_roi:+.1f}% ROI)")
-                        slip_df = pd.DataFrame(slip_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Usage"]]
-                        st.dataframe(slip_df, use_container_width=True, hide_index=True)
-        else:
-            if len(scored_pool) >= 2:
-                if len(scored_pool) == 5:
-                    n_legs, fmt_name = 5, "5-Man Flex (54.3% BE)"
-                elif len(scored_pool) == 4:
-                    n_legs, fmt_name = 4, "4-Man Power (56.2% BE)"
-                else:
-                    n_legs, fmt_name = 2, "2-Man Power (57.7% BE)"
-                sub_picks = scored_pool[:n_legs]
-                avg_prob = sum(x["_sort"] for x in sub_picks) / n_legs
-                st.subheader(f"🎟️ Quiet-Slate Play: {fmt_name} — Avg: {avg_prob:.1f}%")
-                st.dataframe(pd.DataFrame(sub_picks)[["Player", "Stat", "Pick", "Line", "Win Prob", "Cat Win%"]], use_container_width=True, hide_index=True)
-            else:
-                st.info(f"🛑 Only {len(scored_pool)} plays met the 60%+ long-run profit standard today — sitting out ($0 risked) to protect bankroll.")
-    elif os.path.exists("slate_games.csv"):
-        slate_df = pd.read_csv("slate_games.csv")
-        if not slate_df.empty:
-            s_date = next(iter(slate_df["SLATE_DATE"]))
-            st.info(f"📅 **Upcoming Slate ({s_date}):** Waiting for PrizePicks to open player props — showing scheduled games & L10 model baselines below:")
-            st.dataframe(slate_df, use_container_width=True, hide_index=True)
-        else:
-            st.info("No NBA games scheduled for this date.")
-    else:
-        st.info("No NBA games scheduled for this date.")
-
-    st.divider()
-    # --- ⚡ LIVE +EV PLAYERS BOARD & 5:00 AM SAFE EARLY PARLAY ---
-    if edge_rows:
-        st.divider()
-        st.header("⚡ Live +EV Players Board & 🌅 5:00 AM Early +EV Parlay")
-        st.caption("Every standard PrizePicks prop beating the 54.2% 6-Man Flex break-even threshold • Healthy starters separated from GTD risks")
-
-        w_ev, wr_ev = {}, {}
-        if os.path.exists("model_weights.json"):
-            with open("model_weights.json", "r") as wf:
-                wd_ev = json.load(wf)
-                w_ev, wr_ev = wd_ev, wd_ev.get("win_rates", {})
-
-        ev_list = []
-        for r in edge_rows:
-            ev_edge = round(r["_sort"] - 54.2, 1)
-            if ev_edge <= 0:
+        selected_legs, used_players = [], set()
+        for cand in scored_pool:
+            p_nm = cand["Player"]
+            if p_nm in used_players:
                 continue
-            cat_k = f"{r['Stat']}_{r['Pick']}"
-            c_wr = wr_ev.get(cat_k, 56.0)
-            is_gtd = "GTD" in str(r.get("Usage", ""))
-            ev_list.append({
-                "Player": r["Player"],
-                "Stat": r["Stat"],
-                "Pick": r["Pick"],
-                "Line": r["Line"],
-                "Proj": r["Proj"],
-                "Win Prob": f"{r['_sort']:.1f}%",
-                "+EV Edge": f"+{ev_edge:.1f}%",
-                "Market Edge": r.get("Market Edge", "📊 Model Edge"),
-                "Cat Win%": f"{c_wr:.1f}%",
-                "Status": r.get("Usage", "Normal"),
-                "DvP": r.get("DvP", ""),
-                "Hit Rate": r.get("Hit Rate", ""),
-                "_ev_num": ev_edge,
-                "_prob": r["_sort"],
-                "_cat_wr": c_wr,
-                "_is_gtd": is_gtd
-            })
+            tm_a = str(cand.get("Team", "")).strip()
+            opp_a = str(cand.get("Opponent", "")).strip()
+            game_pair = "-".join(sorted([tm_a, opp_a])) if (tm_a and opp_a) else p_nm
+            cand["_game_pair"] = game_pair
+            used_players.add(p_nm)
+            selected_legs.append(cand)
 
-        ev_df = pd.DataFrame(ev_list).sort_values(by="_ev_num", ascending=False) if ev_list else pd.DataFrame()
+        slip1, slip2 = [], []
+        s1_games, s2_games = set(), set()
+        for leg in selected_legs:
+            gp = leg["_game_pair"]
+            if len(slip1) < 2 and gp not in s1_games:
+                slip1.append(leg)
+                s1_games.add(gp)
+            elif len(slip2) < 2 and gp not in s2_games:
+                slip2.append(leg)
+                s2_games.add(gp)
 
-        if not ev_df.empty:
-            # Build 5:00 AM Safe Early +EV Slip (strictly non-GTD healthy players)
-            safe_pool = ev_df[(~ev_df["_is_gtd"]) & (ev_df["_cat_wr"] >= 60.0)].drop_duplicates(subset=["Player"])
-            if len(safe_pool) >= 2:
-                n_early = 4 if len(safe_pool) >= 4 else 2
-                lbl_early = {6: "6-Man Flex", 5: "5-Man Flex", 4: "4-Power", 2: "2-Power"}[n_early]
-                early_slip = safe_pool.head(n_early)
-                avg_early = early_slip["_prob"].mean()
-                st.subheader(f"🌅 5:00 AM Safe Early +EV Parlay ({lbl_early} • No GTD Players • Avg: {avg_early:.1f}%)")
-                st.dataframe(early_slip[["Player", "Stat", "Pick", "Line", "Proj", "Win Prob", "+EV Edge", "Cat Win%", "Status"]], use_container_width=True, hide_index=True)
+        st.caption(f"{tier_used} • **{int(len(slip1)==2) + int(len(slip2)==2)} Active 2-Man Power Slip(s)**")
 
-            st.subheader(f"📋 All Live +EV Players ({len(ev_df)} Plays Beating 54.2% Break-Even)")
-            st.dataframe(ev_df.drop(columns=["_ev_num", "_prob", "_cat_wr", "_is_gtd"]), use_container_width=True, hide_index=True)
-        else:
-            st.info("No positive +EV props currently on the board.")
+        if len(slip1) == 2:
+            p1_hit = calc_slip_hit_summary([x["_sort"] for x in slip1], 2)
+            st.markdown(f"**1️⃣ NBA 2-Man Power #1 (3x • $50 / 2u -> $150)** — {p1_hit}")
+            disp1 = pd.DataFrame(slip1).drop(columns=["_sort", "_slip_score", "_has_book", "_game_pair"], errors="ignore")
+            st.dataframe(disp1, use_container_width=True, hide_index=True)
+
+        if len(slip2) == 2:
+            p2_hit = calc_slip_hit_summary([x["_sort"] for x in slip2], 2)
+            st.markdown(f"**2️⃣ NBA 2-Man Power #2 (3x • $50 / 2u -> $150)** — {p2_hit}")
+            disp2 = pd.DataFrame(slip2).drop(columns=["_sort", "_slip_score", "_has_book", "_game_pair"], errors="ignore")
+            st.dataframe(disp2, use_container_width=True, hide_index=True)
+
+        if len(slip1) < 2:
+            st.info("🛑 Fewer than 2 separate NBA games met the strict non-Tough DvP threshold today — sitting out ($0 risked) to protect bankroll.")
 
     st.divider()
     st.header("💵 Multi-Sport Bankroll & W/L Tracker ($25 / Slip)")
