@@ -596,15 +596,15 @@ with tab_nfl:
             if len(nfl_slip) >= 2:
                 st.subheader("🎟️ Recommended NFL Slips (Choose Your Format)")
                 _p2 = calc_slip_hit_summary(nfl_slip.head(2)["_prob"].tolist(), 2)
-                st.markdown(f"**1️⃣ 2-Man Power (3x • Highest Consistency)** — {_p2}")
+                st.markdown(f"**1️⃣ 2-Man Power (3x • $50 / 2u -> $150)** — {_p2}")
                 st.dataframe(nfl_slip.head(2).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
                 if len(nfl_slip) >= 4:
                     _p4 = calc_slip_hit_summary(nfl_slip.head(4)["_prob"].tolist(), 4)
-                    st.markdown(f"**2️⃣ 4-Man Power (10x • High-Payout Sniper)** — {_p4}")
+                    st.markdown(f"**2️⃣ 4-Man Power (10x • $25 / 1u -> $250)** — {_p4}")
                     st.dataframe(nfl_slip.head(4).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
                 if len(nfl_slip) >= 6:
                     _p6 = calc_slip_hit_summary(nfl_slip.head(6)["_prob"].tolist(), 6)
-                    st.markdown(f"**3️⃣ 6-Man Flex (25x • Max +EV Ceiling)** — {_p6}")
+                    st.markdown(f"**3️⃣ 6-Man Flex (25x • $25 / 1u -> $625)** — {_p6}")
                     st.dataframe(nfl_slip.head(6).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
 
             # 2. 🔥 Book Edge Discrepancies (Sorted Top-Down by Biggest Discrepancy)
