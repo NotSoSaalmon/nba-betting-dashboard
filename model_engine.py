@@ -87,6 +87,28 @@ def get_usage_boost(all_players_df, p_df, player_name, team_abbr, stat, out_play
     last_name = star_out.split(" ")[-1]
     return boost_factor, f"⚡ +{pct_bump:.0f}% ({last_name} OUT)"
 
+
+def build_opponent_shot_zone_vulnerabilities(all_players_df, shot_df):
+    """Computes how much each NBA defense leaks PTS/FG3M/REB to specific player archetypes (Rim, 3PT, Pull-Up)."""
+    if all_players_df.empty or shot_df.empty or "OPP_ABBR" not in all_players_df.columns:
+        return {}
+    p_col = "PLAYER_NAME" if "PLAYER_NAME" in all_players_df.columns else "PLAYER"
+    sp_col = "PLAYER_NAME" if "PLAYER_NAME" in shot_df.columns else "PLAYER"
+    arch_col = next((c for c in shot_df.columns if "ARCH" in c.upper() or "STYLE" in c.upper() or "ZONE" in c.upper()), None)
+    if not arch_col:
+        return {}
+    merged = pd.merge(all_players_df[[p_col, "OPP_ABBR", "PTS", "FG3M"]].tail(4500), shot_df[[sp_col, arch_col]].drop_duplicates(), left_on=p_col, right_on=sp_col, how="inner")
+    if merged.empty:
+        return {}
+    vuln = {}
+    for arch, agrp in merged.groupby(arch_col):
+        lg_pts = max(1.0, float(agrp["PTS"].mean()))
+        for opp, ogrp in agrp.groupby("OPP_ABBR"):
+            if len(ogrp) >= 6:
+                ratio = round(max(0.90, min(1.12, float(ogrp["PTS"].mean()) / lg_pts)), 3)
+                vuln[(str(opp).upper().strip(), str(arch))] = ratio
+    return vuln
+
 def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line, teams_df, shot_df, track_df, dvp_table, out_players_set=None, is_home=True, game_total=226.0, spread=0.0, market_line=None, sharp_over_prob=50.0, **kwargs):
     if out_players_set is None:
         out_players_set = set()

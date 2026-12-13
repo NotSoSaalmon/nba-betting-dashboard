@@ -209,7 +209,7 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
         win_prob = min(70.5, max(50.5, round(raw_prob, 1)))
 
     note_parts = [f"Role: {role_str}"]
-    if dvp_mult >= 1.05: note_parts.append(f"🟢 Soft {pos_key} DvP")
+    if dvp_mult >= 1.05: note_parts.append(f"🎯 {pos_key} Target/Yard Funnel (+{int(round((dvp_mult-1)*100))}%)")
     elif dvp_mult <= 0.94: note_parts.append(f"🔴 Tough {pos_key} DvP")
     if usage_mult > 1.0: note_parts.append("📈 Injury Usage Boost")
     if weather_tag: note_parts.append(weather_tag)
