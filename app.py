@@ -71,9 +71,33 @@ def auto_fetch_live_prizepicks(target_date):
 st.set_page_config(page_title="Pro Betting Dashboard", layout="wide")
 st.title("🏆 NBA & NFL Pro Betting Dashboard")
 
+
+def render_sport_wl_banner(sport_code, icon_title):
+    if not os.path.exists("pick_history.csv") or os.path.getsize("pick_history.csv") <= 5:
+        return
+    _ph = pd.read_csv("pick_history.csv")
+    if "SPORT" not in _ph.columns:
+        _ph["SPORT"] = "NBA"
+    _sub = _ph[(_ph["SPORT"] == sport_code) & (_ph["RESULT"].isin(["WIN", "LOSS"]))] if "RESULT" in _ph.columns else pd.DataFrame()
+    if _sub.empty:
+        st.caption(f"{icon_title} **Track Record:** 0W - 0L (Tracking starts with next graded slate)")
+        return
+    w = int((_sub["RESULT"] == "WIN").sum())
+    l = int((_sub["RESULT"] == "LOSS").sum())
+    wr = round((w / max(1, w + l)) * 100.0, 1)
+    st.markdown(f"### {icon_title} Track Record: **{w}W - {l}L ({wr}%)** • `{w + l}` Graded Legs")
+    with st.expander(f"📊 View {sport_code} W/L Breakdown by Stat Category"):
+        st_rows = []
+        for st_name, grp in _sub.groupby("STAT"):
+            sw = int((grp["RESULT"] == "WIN").sum())
+            sl = int((grp["RESULT"] == "LOSS").sum())
+            st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
+        st.dataframe(pd.DataFrame(st_rows), use_container_width=True, hide_index=True)
+
 tab_nba, tab_nfl, tab_cs2 = st.tabs(["🏀 NBA Projections & Track Record", "🏈 NFL Props (Thu/Sun/Mon)", "🎮 CS2 Props (Map Veto)"])
 
 with tab_nba:
+    render_sport_wl_banner("NBA", "🏀 NBA")
     all_players_df, teams_df, shot_df, track_df, dvp_table, inj_df = load_all_data()
     all_names = sorted(all_players_df["PLAYER_NAME"].unique())
     default_out = [p for p in inj_df["PLAYER_NAME"].tolist() if p in all_names]
@@ -458,6 +482,7 @@ with tab_nba:
         st.dataframe(hist_df.head(75), use_container_width=True, hide_index=True)
 
 with tab_nfl:
+    render_sport_wl_banner("NFL", "🏈 NFL")
     st.header("🏈 NFL Top PrizePicks Edges (Thu / Sun / Mon)")
     st.caption("Automatically updates on NFL game days (Thu, Sun, Mon) • Weighs L3/L6 Form, Carries/Targets, DvP & Vegas Totals")
 
@@ -496,6 +521,7 @@ with tab_nfl:
 
 
 with tab_cs2:
+    render_sport_wl_banner("CS2", "🎮 CS2")
     st.header("🎮 CS2 Player Props & Automatic BO3 Map Veto Engine")
     st.caption("Auto-synced with live PrizePicks CS2 lines & BO3 Map Veto pool weights")
 
