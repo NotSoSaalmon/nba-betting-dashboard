@@ -8,23 +8,16 @@ NFL_13_STATS = [
 ]
 
 STAT_STD = {
-    "ANYTIME_TD": 0.45,
-    "REC_YDS": 23.5,
-    "RUSH_YDS": 24.0,
-    "RUSH_ATT": 4.2,
-    "PASS_ATT": 6.2,
-    "PASS_TDS": 0.85,
-    "RECEPTIONS": 1.85,
-    "FANTASY_PP": 5.8,
-    "FG_MADE": 0.85,
-    "REC_TARGETS": 2.3,
-    "PASS_COMP": 4.5,
-    "LONGEST_COMP": 11.5,
-    "LONGEST_RUSH": 8.5,
+    "ANYTIME_TD": 0.45, "REC_YDS": 23.5, "RUSH_YDS": 24.0, "RUSH_ATT": 4.2,
+    "PASS_ATT": 6.2, "PASS_TDS": 0.85, "RECEPTIONS": 1.85, "FANTASY_PP": 5.8,
+    "FG_MADE": 0.85, "REC_TARGETS": 2.3, "PASS_COMP": 4.5,
+    "LONGEST_COMP": 11.5, "LONGEST_RUSH": 8.5,
 }
 
+DOME_TEAMS = {"DET", "MIN", "DAL", "ATL", "NO", "LV", "LAR", "LAC", "IND", "HOU", "ARI"}
+COLD_OUTDOOR_TEAMS = {"BUF", "CHI", "GB", "CLE", "NE", "NYJ", "NYG", "PIT", "BAL", "DEN", "KC", "PHI", "CIN"}
+
 def compute_prizepicks_nfl_fantasy(row):
-    """Computes exact PrizePicks NFL Fantasy Score from a game box score row."""
     pass_yds = float(row.get("PASS_YDS", 0) or 0)
     pass_tds = float(row.get("PASS_TDS", 0) or 0)
     ints = float(row.get("INTERCEPTIONS", 0) or 0)
@@ -41,16 +34,35 @@ def compute_prizepicks_nfl_fantasy(row):
         2
     )
 
+def build_nfl_dvp_multipliers(logs_df):
+    if logs_df.empty:
+        return {}
+    cols = {c.upper(): c for c in logs_df.columns}
+    opp_col = cols.get("OPPONENT") or cols.get("OPP")
+    pos_col = cols.get("POSITION") or cols.get("POS")
+    if not opp_col or not pos_col:
+        return {}
+    dvp = {}
+    for pos, stat_key in [("QB", "PASS_YDS"), ("RB", "RUSH_YDS"), ("WR", "REC_YDS"), ("TE", "REC_YDS")]:
+        scol = cols.get(stat_key)
+        if not scol:
+            continue
+        sub = logs_df[logs_df[pos_col].astype(str).str.upper() == pos].copy()
+        sub[scol] = pd.to_numeric(sub[scol], errors="coerce")
+        sub = sub.dropna(subset=[scol, opp_col])
+        if sub.empty:
+            continue
+        lg_avg = max(1.0, float(sub[scol].mean()))
+        for opp, ogrp in sub.groupby(opp_col):
+            if len(ogrp) >= 3:
+                mult = round(max(0.86, min(1.16, float(ogrp[scol].mean()) / lg_avg)), 3)
+                dvp[(str(opp).upper().strip(), pos)] = mult
+    return dvp
+
 def build_active_nfl_depth_chart(logs_df, out_players_set=None):
-    """
-    Identifies active QB1 (auto-promoting QB2 if QB1 is OUT), WR1, WR2, RB1 (+ split-carry RB2),
-    TE1, TE2, and starting K for every NFL team.
-    """
     out_set = {x.strip().lower() for x in (out_players_set or set())}
     if logs_df.empty:
         return {}
-
-    # Normalize column names
     cols = {c.upper(): c for c in logs_df.columns}
     p_col = cols.get("PLAYER_NAME") or cols.get("PLAYER")
     t_col = cols.get("TEAM") or cols.get("RECENT_TEAM")
@@ -58,14 +70,8 @@ def build_active_nfl_depth_chart(logs_df, out_players_set=None):
     w_col = cols.get("WEEK")
     if not p_col or not t_col:
         return {}
-
-    df = logs_df.copy()
-    if w_col:
-        df = df.sort_values(by=w_col)
-
-    # Use last 4 team games to determine current depth chart roles
-    active_roles = {}  # player_lower -> {"role": "QB1", "team": "KC", "backup_qb_active": bool}
-
+    df = logs_df.sort_values(by=w_col) if w_col else logs_df.copy()
+    active_roles = {}
     for tm, tgrp in df.groupby(t_col):
         recent = tgrp.tail(65)
         p_stats = []
@@ -76,73 +82,46 @@ def build_active_nfl_depth_chart(logs_df, out_players_set=None):
             tgts = pd.to_numeric(psub.get(cols.get("REC_TARGETS", cols.get("TARGETS", "")), 0), errors="coerce").fillna(0).mean()
             fg_att = pd.to_numeric(psub.get(cols.get("FG_MADE", ""), 0), errors="coerce").fillna(0).mean()
             is_out = pname.strip().lower() in out_set
-            p_stats.append({
-                "name": pname.strip(), "pos": pos, "p_att": p_att,
-                "r_att": r_att, "tgts": tgts, "fg": fg_att, "is_out": is_out
-            })
-
+            p_stats.append({"name": pname.strip(), "pos": pos, "p_att": p_att, "r_att": r_att, "tgts": tgts, "fg": fg_att, "is_out": is_out})
         sdf = pd.DataFrame(p_stats)
         if sdf.empty:
             continue
-
-        # 1. QB1 (with automatic QB2 promotion if QB1 is OUT)
         qbs = sdf[(sdf["pos"] == "QB") | (sdf["p_att"] >= 8.0)].sort_values(by="p_att", ascending=False)
         healthy_qbs = qbs[~qbs["is_out"]]
-        backup_qb_active = False
-        if not qbs.empty and qbs.iloc[0]["is_out"]:
-            backup_qb_active = True
+        backup_qb_active = bool(not qbs.empty and qbs.iloc[0]["is_out"])
         if not healthy_qbs.empty:
-            active_roles[healthy_qbs.iloc[0]["name"].lower()] = {
-                "role": "QB1 (Promoted QB2)" if backup_qb_active else "QB1",
-                "team": tm,
-                "backup_qb_active": backup_qb_active
-            }
-
-        # 2. RB1 + Split-Backfield RB2 (if RB2 gets >= 32% of team RB carries)
+            active_roles[healthy_qbs.iloc[0]["name"].lower()] = {"role": "QB1 (Promoted QB2)" if backup_qb_active else "QB1", "team": str(tm).upper().strip(), "backup_qb_active": backup_qb_active, "usage_boost": 1.0}
         rbs = sdf[(sdf["pos"] == "RB") | ((sdf["pos"] != "QB") & (sdf["r_att"] >= 4.0))].sort_values(by="r_att", ascending=False)
         healthy_rbs = rbs[~rbs["is_out"]]
+        rb_out = bool(len(rbs) >= 2 and (rbs.iloc[0]["is_out"] or rbs.iloc[1]["is_out"]))
         if not healthy_rbs.empty:
-            rb1_carries = max(1.0, float(healthy_rbs.iloc[0]["r_att"]))
-            active_roles[healthy_rbs.iloc[0]["name"].lower()] = {"role": "RB1", "team": tm, "backup_qb_active": backup_qb_active}
-            if len(healthy_rbs) >= 2:
-                rb2_carries = float(healthy_rbs.iloc[1]["r_att"])
-                if rb2_carries / (rb1_carries + rb2_carries) >= 0.32:
-                    active_roles[healthy_rbs.iloc[1]["name"].lower()] = {"role": "RB2 (Split)", "team": tm, "backup_qb_active": backup_qb_active}
-
-        # 3. WR1 & WR2
+            rb1_c = max(1.0, float(healthy_rbs.iloc[0]["r_att"]))
+            active_roles[healthy_rbs.iloc[0]["name"].lower()] = {"role": "RB1", "team": str(tm).upper().strip(), "backup_qb_active": backup_qb_active, "usage_boost": 1.12 if rb_out else 1.0}
+            if len(healthy_rbs) >= 2 and (float(healthy_rbs.iloc[1]["r_att"]) / (rb1_c + float(healthy_rbs.iloc[1]["r_att"]))) >= 0.32:
+                active_roles[healthy_rbs.iloc[1]["name"].lower()] = {"role": "RB2 (Split)", "team": str(tm).upper().strip(), "backup_qb_active": backup_qb_active, "usage_boost": 1.0}
         wrs = sdf[sdf["pos"] == "WR"].sort_values(by="tgts", ascending=False)
         healthy_wrs = wrs[~wrs["is_out"]]
+        wr_out = bool(len(wrs) >= 2 and (wrs.iloc[0]["is_out"] or wrs.iloc[1]["is_out"]))
         for idx_w, (_, wrow) in enumerate(healthy_wrs.head(2).iterrows()):
-            active_roles[wrow["name"].lower()] = {"role": f"WR{idx_w + 1}", "team": tm, "backup_qb_active": backup_qb_active}
-
-        # 4. TE1 & TE2
+            active_roles[wrow["name"].lower()] = {"role": f"WR{idx_w + 1}", "team": str(tm).upper().strip(), "backup_qb_active": backup_qb_active, "usage_boost": 1.10 if wr_out else 1.0}
         tes = sdf[sdf["pos"] == "TE"].sort_values(by="tgts", ascending=False)
         healthy_tes = tes[~tes["is_out"]]
         for idx_t, (_, trow) in enumerate(healthy_tes.head(2).iterrows()):
-            active_roles[trow["name"].lower()] = {"role": f"TE{idx_t + 1}", "team": tm, "backup_qb_active": backup_qb_active}
-
-        # 5. Starting Kicker (for FG_MADE)
+            active_roles[trow["name"].lower()] = {"role": f"TE{idx_t + 1}", "team": str(tm).upper().strip(), "backup_qb_active": backup_qb_active, "usage_boost": 1.06 if wr_out else 1.0}
         ks = sdf[(sdf["pos"] == "K") | (sdf["fg"] > 0)].sort_values(by="fg", ascending=False)
         healthy_ks = ks[~ks["is_out"]]
         if not healthy_ks.empty:
-            active_roles[healthy_ks.iloc[0]["name"].lower()] = {"role": "K1", "team": tm, "backup_qb_active": backup_qb_active}
-
+            active_roles[healthy_ks.iloc[0]["name"].lower()] = {"role": "K1", "team": str(tm).upper().strip(), "backup_qb_active": backup_qb_active, "usage_boost": 1.0}
     return active_roles
 
-def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=45.5, spread=0.0, sharp_over_prob=50.0):
-    """
-    Projects any of the 13 NFL categories using L4/Season weighted form, Game Script (spread/total),
-    and QB2 backup adjustment when starting QB1 is injured.
-    """
+def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=45.5, spread=0.0, sharp_over_prob=50.0, opp_team="", home_team="", dvp_map=None):
     if p_logs.empty or stat_code not in NFL_13_STATS:
         return None
-
     cols = {c.upper(): c for c in p_logs.columns}
     df = p_logs.copy()
     if "FANTASY_PP" not in cols:
         df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
         cols["FANTASY_PP"] = "FANTASY_PP"
-
     if "ANYTIME_TD" not in cols:
         r_td = pd.to_numeric(df.get(cols.get("RUSH_TDS", ""), 0), errors="coerce").fillna(0)
         c_td = pd.to_numeric(df.get(cols.get("REC_TDS", ""), 0), errors="coerce").fillna(0)
@@ -152,42 +131,42 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     scol = cols.get(stat_code)
     if not scol:
         return None
-
     vals = pd.to_numeric(df[scol], errors="coerce").dropna()
     if len(vals) < 3:
         return None
 
-    season_avg = float(vals.mean())
-    l4_avg = float(vals.tail(4).mean())
-    base_proj = (l4_avg * 0.58) + (season_avg * 0.42)
-
-    # Game Script & Vegas Total Elasticity
-    pace_mult = 1.0 + ((float(game_total or 45.5) - 45.5) * 0.006)
+    base_proj = (float(vals.tail(4).mean()) * 0.58) + (float(vals.mean()) * 0.42)
     role_str = role_info.get("role", "")
+    pos_key = next((p for p in ["QB", "RB", "WR", "TE", "K"] if role_str.startswith(p)), "")
+
+    pace_mult = 1.0 + ((float(game_total or 45.5) - 45.5) * 0.006)
     script_mult = 1.0
-    if "RB" in role_str and stat_code in ["RUSH_YDS", "RUSH_ATT", "LONGEST_RUSH"]:
-        # Favored RBs get more clock-killing carries; heavy underdogs lose carries
+    if pos_key == "RB" and stat_code in ["RUSH_YDS", "RUSH_ATT", "LONGEST_RUSH"]:
         script_mult = 1.0 + max(-0.08, min(0.08, (-float(spread or 0.0)) * 0.01))
-    elif any(k in role_str for k in ["QB", "WR", "TE"]) and stat_code in ["PASS_ATT", "PASS_COMP", "REC_YDS", "RECEPTIONS", "REC_TARGETS"]:
-        # Trailing teams throw more
+    elif pos_key in ["QB", "WR", "TE"] and stat_code in ["PASS_ATT", "PASS_COMP", "REC_YDS", "RECEPTIONS", "REC_TARGETS"]:
         script_mult = 1.0 + max(-0.06, min(0.08, float(spread or 0.0) * 0.008))
 
-    # Backup QB Adjustment: if QB2 was promoted due to QB1 injury, pass catchers see ~7% efficiency dip
-    qb2_mult = 1.0
-    if role_info.get("backup_qb_active") and any(k in role_str for k in ["WR", "TE"]) and stat_code in ["REC_YDS", "ANYTIME_TD", "LONGEST_COMP"]:
-        qb2_mult = 0.93
+    dvp_mult = dvp_map.get((str(opp_team).upper().strip(), pos_key), 1.0) if (dvp_map and opp_team and pos_key in ["QB", "RB", "WR", "TE"]) else 1.0
 
-    proj = round(base_proj * pace_mult * script_mult * qb2_mult, 2 if stat_code == "ANYTIME_TD" else 1)
+    h_code = str(home_team or role_info.get("team", "")).upper().strip()
+    weather_mult, weather_tag = 1.0, ""
+    if h_code in DOME_TEAMS and stat_code in ["PASS_ATT", "PASS_COMP", "REC_YDS", "LONGEST_COMP", "FG_MADE", "FANTASY_PP"]:
+        weather_mult, weather_tag = 1.03, "🏟️ Dome Boost"
+    elif h_code in COLD_OUTDOOR_TEAMS:
+        if stat_code in ["RUSH_YDS", "RUSH_ATT", "LONGEST_RUSH"]:
+            weather_mult, weather_tag = 1.03, "❄️ Dec Run Tilt"
+        elif stat_code in ["LONGEST_COMP", "FG_MADE"]:
+            weather_mult, weather_tag = 0.96, "🌬️ Outdoor Wind Risk"
+
+    usage_mult = float(role_info.get("usage_boost", 1.0))
+    qb2_mult = 0.93 if (role_info.get("backup_qb_active") and pos_key in ["WR", "TE"] and stat_code in ["REC_YDS", "ANYTIME_TD", "LONGEST_COMP"]) else 1.0
+
+    proj = round(base_proj * pace_mult * script_mult * dvp_mult * weather_mult * usage_mult * qb2_mult, 2 if stat_code == "ANYTIME_TD" else 1)
 
     if stat_code == "ANYTIME_TD":
-        # Blend historical TD hit rate (including QB rushing/goal-line TDs) with sharp sportsbook Anytime TD implied probability
         hist_td_pct = min(75.0, max(12.0, proj * 100.0))
-        if sharp_over_prob and float(sharp_over_prob) != 50.0:
-            td_prob = round((hist_td_pct * 0.55) + (float(sharp_over_prob) * 0.45), 1)
-        else:
-            td_prob = round(hist_td_pct, 1)
-        # Mobile QB goal-line sneak/scramble boost when QB averages >= 4.5 rush attempts/game
-        if "QB" in role_str:
+        td_prob = round((hist_td_pct * 0.55) + (float(sharp_over_prob) * 0.45), 1) if (sharp_over_prob and float(sharp_over_prob) != 50.0) else round(hist_td_pct, 1)
+        if pos_key == "QB":
             r_att_col = cols.get("RUSH_ATT")
             if r_att_col and pd.to_numeric(df[r_att_col], errors="coerce").fillna(0).mean() >= 4.5:
                 td_prob = min(74.0, round(td_prob + 3.5, 1))
@@ -196,17 +175,209 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     else:
         diff = proj - float(line_val)
         lean = "OVER" if diff > 0 else "UNDER"
-        std = STAT_STD.get(stat_code, 10.0)
-        z = abs(diff) / std
-        win_prob = min(70.5, max(50.5, round(50.0 + (math.erf(z / math.sqrt(2.0)) * 50.0), 1)))
+        z = abs(diff) / STAT_STD.get(stat_code, 10.0)
+        raw_prob = 50.0 + (math.erf(z / math.sqrt(2.0)) * 50.0)
+        if sharp_over_prob and float(sharp_over_prob) != 50.0:
+            book_side = float(sharp_over_prob) if lean == "OVER" else (100.0 - float(sharp_over_prob))
+            raw_prob = (raw_prob * 0.72) + (book_side * 0.28)
+        win_prob = min(70.5, max(50.5, round(raw_prob, 1)))
 
     note_parts = [f"Role: {role_str}"]
-    if role_info.get("backup_qb_active"):
-        note_parts.append("⚠️ QB2 Starting")
-    return {
-        "Proj": proj,
-        "Lean": lean,
-        "WinProb": win_prob,
-        "Role": role_str,
-        "Note": " | ".join(note_parts)
-    }
+    if dvp_mult >= 1.05: note_parts.append(f"🟢 Soft {pos_key} DvP")
+    elif dvp_mult <= 0.94: note_parts.append(f"🔴 Tough {pos_key} DvP")
+    if usage_mult > 1.0: note_parts.append("📈 Injury Usage Boost")
+    if weather_tag: note_parts.append(weather_tag)
+    if role_info.get("backup_qb_active"): note_parts.append("⚠️ QB2 Starting")
+
+    return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Role": role_str, "Note": " | ".join(note_parts)}
+
+def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=45.5, spread=0.0, sharp_over_prob=50.0, opp_team="", home_team="", dvp_map=None):
+    if p_logs.empty or stat_code not in NFL_13_STATS:
+        return None
+    cols = {c.upper(): c for c in p_logs.columns}
+    df = p_logs.copy()
+    if "FANTASY_PP" not in cols:
+        df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
+        cols["FANTASY_PP"] = "FANTASY_PP"
+    if "ANYTIME_TD" not in cols:
+        r_td = pd.to_numeric(df.get(cols.get("RUSH_TDS", ""), 0), errors="coerce").fillna(0)
+        c_td = pd.to_numeric(df.get(cols.get("REC_TDS", ""), 0), errors="coerce").fillna(0)
+        df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
+        cols["ANYTIME_TD"] = "ANYTIME_TD"
+
+    scol = cols.get(stat_code)
+    if not scol:
+        return None
+    vals = pd.to_numeric(df[scol], errors="coerce").dropna()
+    if len(vals) < 3:
+        return None
+
+    base_proj = (float(vals.tail(4).mean()) * 0.58) + (float(vals.mean()) * 0.42)
+    role_str = role_info.get("role", "")
+    pos_key = next((p for p in ["QB", "RB", "WR", "TE", "K"] if role_str.startswith(p)), "")
+
+    pace_mult = 1.0 + ((float(game_total or 45.5) - 45.5) * 0.006)
+    script_mult = 1.0
+    if pos_key == "RB" and stat_code in ["RUSH_YDS", "RUSH_ATT", "LONGEST_RUSH"]:
+        script_mult = 1.0 + max(-0.08, min(0.08, (-float(spread or 0.0)) * 0.01))
+    elif pos_key in ["QB", "WR", "TE"] and stat_code in ["PASS_ATT", "PASS_COMP", "REC_YDS", "RECEPTIONS", "REC_TARGETS"]:
+        script_mult = 1.0 + max(-0.06, min(0.08, float(spread or 0.0) * 0.008))
+
+    dvp_mult = dvp_map.get((str(opp_team).upper().strip(), pos_key), 1.0) if (dvp_map and opp_team and pos_key in ["QB", "RB", "WR", "TE"]) else 1.0
+
+    h_code = str(home_team or role_info.get("team", "")).upper().strip()
+    weather_mult, weather_tag = 1.0, ""
+    if h_code in DOME_TEAMS and stat_code in ["PASS_ATT", "PASS_COMP", "REC_YDS", "LONGEST_COMP", "FG_MADE", "FANTASY_PP"]:
+        weather_mult, weather_tag = 1.03, "🏟️ Dome Boost"
+    elif h_code in COLD_OUTDOOR_TEAMS:
+        if stat_code in ["RUSH_YDS", "RUSH_ATT", "LONGEST_RUSH"]:
+            weather_mult, weather_tag = 1.03, "❄️ Dec Run Tilt"
+        elif stat_code in ["LONGEST_COMP", "FG_MADE"]:
+            weather_mult, weather_tag = 0.96, "🌬️ Outdoor Wind Risk"
+
+    usage_mult = float(role_info.get("usage_boost", 1.0))
+    qb2_mult = 0.93 if (role_info.get("backup_qb_active") and pos_key in ["WR", "TE"] and stat_code in ["REC_YDS", "ANYTIME_TD", "LONGEST_COMP"]) else 1.0
+
+    proj = round(base_proj * pace_mult * script_mult * dvp_mult * weather_mult * usage_mult * qb2_mult, 2 if stat_code == "ANYTIME_TD" else 1)
+
+    if stat_code == "ANYTIME_TD":
+        hist_td_pct = min(75.0, max(12.0, proj * 100.0))
+        td_prob = round((hist_td_pct * 0.55) + (float(sharp_over_prob) * 0.45), 1) if (sharp_over_prob and float(sharp_over_prob) != 50.0) else round(hist_td_pct, 1)
+        if pos_key == "QB":
+            r_att_col = cols.get("RUSH_ATT")
+            if r_att_col and pd.to_numeric(df[r_att_col], errors="coerce").fillna(0).mean() >= 4.5:
+                td_prob = min(74.0, round(td_prob + 3.5, 1))
+        lean = "OVER" if td_prob >= 57.5 else "UNDER"
+        win_prob = min(72.0, max(50.5, td_prob if lean == "OVER" else round(100.0 - td_prob, 1)))
+    else:
+        diff = proj - float(line_val)
+        lean = "OVER" if diff > 0 else "UNDER"
+        z = abs(diff) / STAT_STD.get(stat_code, 10.0)
+        raw_prob = 50.0 + (math.erf(z / math.sqrt(2.0)) * 50.0)
+        if sharp_over_prob and float(sharp_over_prob) != 50.0:
+            book_side = float(sharp_over_prob) if lean == "OVER" else (100.0 - float(sharp_over_prob))
+            raw_prob = (raw_prob * 0.72) + (book_side * 0.28)
+        win_prob = min(70.5, max(50.5, round(raw_prob, 1)))
+
+    note_parts = [f"Role: {role_str}"]
+    if dvp_mult >= 1.05: note_parts.append(f"🟢 Soft {pos_key} DvP")
+    elif dvp_mult <= 0.94: note_parts.append(f"🔴 Tough {pos_key} DvP")
+    if usage_mult > 1.0: note_parts.append("📈 Injury Usage Boost")
+    if weather_tag: note_parts.append(weather_tag)
+    if role_info.get("backup_qb_active"): note_parts.append("⚠️ QB2 Starting")
+
+    return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Role": role_str, "Note": " | ".join(note_parts)}
+
+def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=45.5, spread=0.0, sharp_over_prob=50.0, opp_team="", home_team="", dvp_map=None):
+    if p_logs.empty or stat_code not in NFL_13_STATS:
+        return None
+    cols = {c.upper(): c for c in p_logs.columns}
+    df = p_logs.copy()
+    if "FANTASY_PP" not in cols:
+        df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
+        cols["FANTASY_PP"] = "FANTASY_PP"
+    if "ANYTIME_TD" not in cols:
+        r_td = pd.to_numeric(df.get(cols.get("RUSH_TDS", ""), 0), errors="coerce").fillna(0)
+        c_td = pd.to_numeric(df.get(cols.get("REC_TDS", ""), 0), errors="coerce").fillna(0)
+        df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
+        cols["ANYTIME_TD"] = "ANYTIME_TD"
+
+    scol = cols.get(stat_code)
+    if not scol:
+        return None
+    vals = pd.to_numeric(df[scol], errors="coerce").dropna()
+    if len(vals) < 3:
+        return None
+
+    base_proj = (float(vals.tail(4).mean()) * 0.58) + (float(vals.mean()) * 0.42)
+    role_str = role_info.get("role", "")
+    pos_key = next((p for p in ["QB", "RB", "WR", "TE", "K"] if role_str.startswith(p)), "")
+
+    pace_mult = 1.0 + ((float(game_total or 45.5) - 45.5) * 0.006)
+    script_mult = 1.0
+    if pos_key == "RB" and stat_code in ["RUSH_YDS", "RUSH_ATT", "LONGEST_RUSH"]:
+        script_mult = 1.0 + max(-0.08, min(0.08, (-float(spread or 0.0)) * 0.01))
+    elif pos_key in ["QB", "WR", "TE"] and stat_code in ["PASS_ATT", "PASS_COMP", "REC_YDS", "RECEPTIONS", "REC_TARGETS"]:
+        script_mult = 1.0 + max(-0.06, min(0.08, float(spread or 0.0) * 0.008))
+
+    dvp_mult = dvp_map.get((str(opp_team).upper().strip(), pos_key), 1.0) if (dvp_map and opp_team and pos_key in ["QB", "RB", "WR", "TE"]) else 1.0
+
+    h_code = str(home_team or role_info.get("team", "")).upper().strip()
+    weather_mult, weather_tag = 1.0, ""
+    if h_code in DOME_TEAMS and stat_code in ["PASS_ATT", "PASS_COMP", "REC_YDS", "LONGEST_COMP", "FG_MADE", "FANTASY_PP"]:
+        weather_mult, weather_tag = 1.03, "🏟️ Dome Boost"
+    elif h_code in COLD_OUTDOOR_TEAMS:
+        if stat_code in ["RUSH_YDS", "RUSH_ATT", "LONGEST_RUSH"]:
+            weather_mult, weather_tag = 1.03, "❄️ Dec Run Tilt"
+        elif stat_code in ["LONGEST_COMP", "FG_MADE"]:
+            weather_mult, weather_tag = 0.96, "🌬️ Outdoor Wind Risk"
+
+    usage_mult = float(role_info.get("usage_boost", 1.0))
+    qb2_mult = 0.93 if (role_info.get("backup_qb_active") and pos_key in ["WR", "TE"] and stat_code in ["REC_YDS", "ANYTIME_TD", "LONGEST_COMP"]) else 1.0
+
+    proj = round(base_proj * pace_mult * script_mult * dvp_mult * weather_mult * usage_mult * qb2_mult, 2 if stat_code == "ANYTIME_TD" else 1)
+
+    if stat_code == "ANYTIME_TD":
+        hist_td_pct = min(75.0, max(12.0, proj * 100.0))
+        td_prob = round((hist_td_pct * 0.55) + (float(sharp_over_prob) * 0.45), 1) if (sharp_over_prob and float(sharp_over_prob) != 50.0) else round(hist_td_pct, 1)
+        if pos_key == "QB":
+            r_att_col = cols.get("RUSH_ATT")
+            if r_att_col and pd.to_numeric(df[r_att_col], errors="coerce").fillna(0).mean() >= 4.5:
+                td_prob = min(74.0, round(td_prob + 3.5, 1))
+        lean = "OVER" if td_prob >= 57.5 else "UNDER"
+        win_prob = min(72.0, max(50.5, td_prob if lean == "OVER" else round(100.0 - td_prob, 1)))
+    else:
+        diff = proj - float(line_val)
+        lean = "OVER" if diff > 0 else "UNDER"
+        z = abs(diff) / STAT_STD.get(stat_code, 10.0)
+        raw_prob = 50.0 + (math.erf(z / math.sqrt(2.0)) * 50.0)
+        if sharp_over_prob and float(sharp_over_prob) != 50.0:
+            book_side = float(sharp_over_prob) if lean == "OVER" else (100.0 - float(sharp_over_prob))
+            raw_prob = (raw_prob * 0.72) + (book_side * 0.28)
+        win_prob = min(70.5, max(50.5, round(raw_prob, 1)))
+
+    note_parts = [f"Role: {role_str}"]
+    if dvp_mult >= 1.05: note_parts.append(f"🟢 Soft {pos_key} DvP")
+    elif dvp_mult <= 0.94: note_parts.append(f"🔴 Tough {pos_key} DvP")
+    if usage_mult > 1.0: note_parts.append("📈 Injury Usage Boost")
+    if weather_tag: note_parts.append(weather_tag)
+    if role_info.get("backup_qb_active"): note_parts.append("⚠️ QB2 Starting")
+
+    return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Role": role_str, "Note": " | ".join(note_parts)}
+
+nfl_abbr_map = {
+    "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL",
+    "Buffalo Bills": "BUF", "Carolina Panthers": "CAR", "Chicago Bears": "CHI",
+    "Cincinnati Bengals": "CIN", "Cleveland Browns": "CLE", "Dallas Cowboys": "DAL",
+    "Denver Broncos": "DEN", "Detroit Lions": "DET", "Green Bay Packers": "GB",
+    "Houston Texans": "HOU", "Indianapolis Colts": "IND", "Jacksonville Jaguars": "JAX",
+    "Kansas City Chiefs": "KC", "Las Vegas Raiders": "LV", "Los Angeles Chargers": "LAC",
+    "Los Angeles Rams": "LAR", "Miami Dolphins": "MIA", "Minnesota Vikings": "MIN",
+    "New England Patriots": "NE", "New Orleans Saints": "NO", "New York Giants": "NYG",
+    "New York Jets": "NYJ", "Philadelphia Eagles": "PHI", "Pittsburgh Steelers": "PIT",
+    "San Francisco 49ers": "SF", "Seattle Seahawks": "SEA", "Tampa Bay Buccaneers": "TB",
+    "Tennessee Titans": "TEN", "Washington Commanders": "WAS"
+}
+
+def load_nfl_data():
+    import os
+    logs = pd.read_csv("nfl_player_logs.csv") if (os.path.exists("nfl_player_logs.csv") and os.path.getsize("nfl_player_logs.csv") > 5) else pd.DataFrame()
+    odds = pd.read_csv("nfl_live_odds.csv") if (os.path.exists("nfl_live_odds.csv") and os.path.getsize("nfl_live_odds.csv") > 5) else pd.DataFrame()
+    return logs, odds
+
+def calculate_nfl_projection(player_name, stat_code, line_val, logs_df, game_total=45.5, spread=0.0, sharp_over_prob=50.0, opp_team="", home_team="", out_set=None):
+    if logs_df.empty:
+        return None
+    cols = {c.upper(): c for c in logs_df.columns}
+    p_col = cols.get("PLAYER_NAME") or cols.get("PLAYER")
+    if not p_col:
+        return None
+    p_logs = logs_df[logs_df[p_col].astype(str).str.lower() == player_name.strip().lower()]
+    if p_logs.empty:
+        return None
+    roles = build_active_nfl_depth_chart(logs_df, out_set)
+    r_info = roles.get(player_name.strip().lower())
+    if not r_info:
+        return None
+    dvp_map = build_nfl_dvp_multipliers(logs_df)
+    return project_nfl_player_stat(p_logs, stat_code, line_val, r_info, game_total, spread, sharp_over_prob, opp_team, home_team, dvp_map)
