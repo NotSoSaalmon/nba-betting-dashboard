@@ -493,7 +493,8 @@ with tab_nfl:
 
         for _, row in nfl_odds.iterrows():
             p_name, stat, line = row["PLAYER_NAME"], row["STAT"], row["LINE"]
-            p_df = nfl_df[nfl_df["player_display_name"] == p_name]
+            _np_col = "player_display_name" if "player_display_name" in nfl_df.columns else "PLAYER_NAME"
+                p_df = nfl_df[nfl_df[_np_col] == p_name]
             if len(p_df) < 3:
                 continue
 
