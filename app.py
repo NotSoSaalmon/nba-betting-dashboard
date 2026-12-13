@@ -72,6 +72,25 @@ st.set_page_config(page_title="Pro Betting Dashboard", layout="wide")
 st.title("🏆 NBA & NFL Pro Betting Dashboard")
 
 
+
+def calc_slip_hit_summary(probs_list, slip_size):
+    ps = [float(x) / 100.0 for x in probs_list[:slip_size]]
+    if not ps:
+        return ""
+    p_sweep = 1.0
+    for pr in ps:
+        p_sweep *= pr
+    if slip_size in:
+        return f"🎯 **Likelihood of Hitting ({slip_size}/{slip_size} Sweep):** `{p_sweep * 100.0:.1f}%`"
+    # For 6-Man Flex: compute P(6/6) and P(5/6) via exact Poisson-Binomial DP
+    dp = [1.0] + [0.0] * len(ps)
+    for pr in ps:
+        for k in range(len(ps), 0, -1):
+            dp[k] = dp[k] * (1.0 - pr) + dp[k - 1] * pr
+        dp[0] *= (1.0 - pr)
+    p_profit = (dp[6] + dp[5]) * 100.0 if len(ps) >= 6 else p_sweep * 100.0
+    return f"🎯 **Likelihood of Profiting (5/6+ for 2x–25x):** `{p_profit:.1f}%` • **6/6 Sweep (25x):** `{p_sweep * 100.0:.1f}%`"
+
 def render_sport_wl_banner(sport_code, icon_title):
     if not os.path.exists("pick_history.csv") or os.path.getsize("pick_history.csv") <= 5:
         return
@@ -576,13 +595,16 @@ with tab_nfl:
             nfl_slip = pd.DataFrame(slip_rows)
             if len(nfl_slip) >= 2:
                 st.subheader("🎟️ Recommended NFL Slips (Choose Your Format)")
-                st.markdown("**1️⃣ 2-Man Power (3x • Highest Consistency)**")
+                _p2 = calc_slip_hit_summary(nfl_slip.head(2)["_prob"].tolist(), 2)
+                st.markdown(f"**1️⃣ 2-Man Power (3x • Highest Consistency)** — {_p2}")
                 st.dataframe(nfl_slip.head(2).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
                 if len(nfl_slip) >= 4:
-                    st.markdown("**2️⃣ 4-Man Power (10x • High-Payout Sniper)**")
+                    _p4 = calc_slip_hit_summary(nfl_slip.head(4)["_prob"].tolist(), 4)
+                    st.markdown(f"**2️⃣ 4-Man Power (10x • High-Payout Sniper)** — {_p4}")
                     st.dataframe(nfl_slip.head(4).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
                 if len(nfl_slip) >= 6:
-                    st.markdown("**3️⃣ 6-Man Flex (25x • Max +EV Ceiling)**")
+                    _p6 = calc_slip_hit_summary(nfl_slip.head(6)["_prob"].tolist(), 6)
+                    st.markdown(f"**3️⃣ 6-Man Flex (25x • Max +EV Ceiling)** — {_p6}")
                     st.dataframe(nfl_slip.head(6).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
 
             # 2. 🔥 Book Edge Discrepancies (Sorted Top-Down by Biggest Discrepancy)
