@@ -89,8 +89,8 @@ def render_sport_wl_banner(sport_code, icon_title):
     with st.expander(f"📊 View {sport_code} W/L Breakdown by Stat Category"):
         st_rows = []
         for st_name, grp in _sub.groupby("Stat"):
-            sw = int((grp["RESULT"] == "WIN").sum())
-            sl = int((grp["RESULT"] == "LOSS").sum())
+            sw = int((grp["Result"].astype(str).str.upper() == "WIN").sum())
+            sl = int((grp["Result"].astype(str).str.upper() == "LOSS").sum())
             st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
         st.dataframe(pd.DataFrame(st_rows), use_container_width=True, hide_index=True)
 
@@ -423,8 +423,8 @@ with tab_nba:
         if not _graded_ph.empty:
             split_rows = []
             for sp_name, grp in _graded_ph.groupby("SPORT"):
-                w_cnt = int((grp["RESULT"] == "WIN").sum())
-                l_cnt = int((grp["RESULT"] == "LOSS").sum())
+                w_cnt = int((grp["Result"].astype(str).str.upper() == "WIN").sum())
+                l_cnt = int((grp["Result"].astype(str).str.upper() == "LOSS").sum())
                 tot = w_cnt + l_cnt
                 wr = round((w_cnt / max(1, tot)) * 100.0, 1)
                 split_rows.append({"Sport": f"🏀 {sp_name}" if sp_name=="NBA" else (f"🏈 {sp_name}" if sp_name=="NFL" else f"🎮 {sp_name}"), "Graded Legs": tot, "Wins": w_cnt, "Losses": l_cnt, "Win Rate": f"{wr}%"})
