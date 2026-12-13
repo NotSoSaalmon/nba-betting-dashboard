@@ -390,7 +390,22 @@ with tab_nba:
             st.info("No positive +EV props currently on the board.")
 
     st.divider()
-    st.header("💵 6-Man Flex Bankroll Tracker ($25 / Slip)")
+    st.header("💵 Multi-Sport Bankroll & W/L Tracker ($25 / Slip)")
+    if os.path.exists("pick_history.csv") and os.path.getsize("pick_history.csv") > 5:
+        _ph = pd.read_csv("pick_history.csv")
+        if "SPORT" not in _ph.columns:
+            _ph["SPORT"] = "NBA"
+        _graded_ph = _ph[_ph["RESULT"].isin(["WIN", "LOSS"])].copy() if "RESULT" in _ph.columns else pd.DataFrame()
+        if not _graded_ph.empty:
+            split_rows = []
+            for sp_name, grp in _graded_ph.groupby("SPORT"):
+                w_cnt = int((grp["RESULT"] == "WIN").sum())
+                l_cnt = int((grp["RESULT"] == "LOSS").sum())
+                tot = w_cnt + l_cnt
+                wr = round((w_cnt / max(1, tot)) * 100.0, 1)
+                split_rows.append({"Sport": f"🏀 {sp_name}" if sp_name=="NBA" else (f"🏈 {sp_name}" if sp_name=="NFL" else f"🎮 {sp_name}"), "Graded Legs": tot, "Wins": w_cnt, "Losses": l_cnt, "Win Rate": f"{wr}%"})
+            st.subheader("📊 Individual Prop W/L Split by Sport")
+            st.dataframe(pd.DataFrame(split_rows), use_container_width=True, hide_index=True)
     if os.path.exists("slip_history.csv"):
         sdf = pd.read_csv("slip_history.csv")
         graded_s = sdf[sdf["Status"] == "GRADED"]
