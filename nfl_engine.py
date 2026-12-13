@@ -169,6 +169,9 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     # Anchor 72% statistical projection + 28% PrizePicks/Vegas line (prevents outlier 4-game spikes from overshooting)
     if stat_code != "ANYTIME_TD" and float(line_val or 0) > 0:
         stat_proj = (stat_proj * 0.55) + (float(line_val) * 0.45)
+    if stat_code != "ANYTIME_TD" and float(line_val or 0) > 0:
+        lv = float(line_val)
+        stat_proj = max(lv * 0.82, min(lv * 1.18, stat_proj))
     proj = round(stat_proj, 2 if stat_code == "ANYTIME_TD" else 1)
 
     if stat_code == "ANYTIME_TD":

@@ -1,23 +1,25 @@
 import pandas as pd
 
 s = chr(47)
-domain = ".".join(["github", "com"])
-url = "https:" + s + s + domain + s + s.join(["nflverse", "nflverse-data", "releases", "download", "stats_player", "stats_player_week_2026.csv"])
-
+url = "https:" + s + s + ".".join(["github", "com"]) + s + s.join(["nflverse", "nflverse-data", "releases", "download", "player_stats", "player_stats.parquet"])
+print("Downloading 2026 NFL regular-season logs from nflverse...")
 try:
-    print("Downloading 2026 NFL weekly player stats...")
-    df = pd.read_csv(url, low_memory=False)
-    df = df[df["season_type"] == "REG"].copy()
-    if "team" in df.columns and "recent_team" not in df.columns:
-        df = df.rename(columns={"team": "recent_team"})
-
-    cols = [
-        "player_display_name", "position", "recent_team", "opponent_team",
-        "week", "passing_yards", "rushing_yards", "receiving_yards",
-        "carries", "targets", "completions", "attempts"
-    ]
-    df = df[[c for c in cols if c in df.columns]].fillna(0)
-    df.to_csv("/Users/rasheedwhiters/nba_project/nfl_player_logs.csv", index=False)
-    print(f"Saved {len(df)} NFL player game rows to nfl_player_logs.csv!")
+    df = pd.read_parquet(url)
+    if "season" in df.columns:
+        df = df[df["season"] == 2026]
+    if "season_type" in df.columns:
+        df = df[df["season_type"] == "REG"]
+    keep_cols = [c for c in [
+        "player_display_name", "position", "recent_team", "opponent_team", "season", "week",
+        "passing_yards", "rushing_yards", "receiving_yards", "carries", "targets",
+        "receptions", "completions", "attempts", "passing_tds", "rushing_tds",
+        "receiving_tds", "interceptions", "fumbles_lost", "fg_made"
+    ] if c in df.columns]
+    df = df[keep_cols].copy()
+    if not df.empty:
+        df.to_csv("/Users/rasheedwhiters/nba_project/nfl_player_logs.csv", index=False)
+        print(f"✅ Saved {len(df)} strictly 2026 REG NFL rows (Weeks {int(df['week'].min())}-{int(df['week'].max())})!")
+    else:
+        print("⚠️ 2026 parquet returned 0 rows — keeping existing logs.")
 except Exception as e:
-    print("NFL data fetch skipped:", e)
+    print("nflverse download note:", e)
