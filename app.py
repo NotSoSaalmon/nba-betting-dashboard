@@ -289,7 +289,7 @@ with tab_nba:
 
         # Tier B: Gentle fallback ONLY to complete 1 single slip if <6 elite plays exist
         if len(scored_pool) < 4:
-            scored_pool = build_parlay_pool(60.0, 60.0, 0.60)
+            scored_pool = build_parlay_pool(57.5, 59.5, 0.55)
             tier_used = "🛡️ Protected Fallback (Cat ≥ 60% • Prob ≥ 58% • L10 ≥ 6/10 — Max 1 Slip)"
 
         # Scale slip count strictly to genuine high-confidence volume (never force extra slips)
