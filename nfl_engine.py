@@ -126,8 +126,8 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
         df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
         cols["FANTASY_PP"] = "FANTASY_PP"
     if "ANYTIME_TD" not in cols:
-        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else 0
-        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else 0
+        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else pd.Series(0.0, index=df.index)
+        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else pd.Series(0.0, index=df.index)
         df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
         cols["ANYTIME_TD"] = "ANYTIME_TD"
 
@@ -203,8 +203,8 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
         df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
         cols["FANTASY_PP"] = "FANTASY_PP"
     if "ANYTIME_TD" not in cols:
-        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else 0
-        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else 0
+        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else pd.Series(0.0, index=df.index)
+        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else pd.Series(0.0, index=df.index)
         df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
         cols["ANYTIME_TD"] = "ANYTIME_TD"
 
@@ -280,8 +280,8 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
         df["FANTASY_PP"] = df.apply(compute_prizepicks_nfl_fantasy, axis=1)
         cols["FANTASY_PP"] = "FANTASY_PP"
     if "ANYTIME_TD" not in cols:
-        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else 0
-        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else 0
+        r_td = pd.to_numeric(df[cols["RUSH_TDS"]], errors="coerce").fillna(0) if "RUSH_TDS" in cols else pd.Series(0.0, index=df.index)
+        c_td = pd.to_numeric(df[cols["REC_TDS"]], errors="coerce").fillna(0) if "REC_TDS" in cols else pd.Series(0.0, index=df.index)
         df["ANYTIME_TD"] = ((r_td + c_td) >= 1).astype(float)
         cols["ANYTIME_TD"] = "ANYTIME_TD"
 
