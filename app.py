@@ -80,7 +80,7 @@ def calc_slip_hit_summary(probs_list, slip_size):
     p_sweep = 1.0
     for pr in ps:
         p_sweep *= pr
-    if slip_size in:
+    if slip_size in (2, 3, 4):
         return f"🎯 **Likelihood of Hitting ({slip_size}/{slip_size} Sweep):** `{p_sweep * 100.0:.1f}%`"
     # For 6-Man Flex: compute P(6/6) and P(5/6) via exact Poisson-Binomial DP
     dp = [1.0] + [0.0] * len(ps)
