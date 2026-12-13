@@ -483,43 +483,110 @@ with tab_nba:
 
 with tab_nfl:
     render_sport_wl_banner("NFL", "🏈 NFL")
-    st.header("🏈 NFL Top PrizePicks Edges (Thu / Sun / Mon)")
-    st.caption("Automatically updates on NFL game days (Thu, Sun, Mon) • Weighs L3/L6 Form, Carries/Targets, DvP & Vegas Totals")
+    st.header("🏈 NFL Player Props & Depth-Chart Matchup Engine")
+    st.caption("Tracks active QB1 (auto-promoting QB2 if QB1 is OUT), WR1, WR2, RB1 (+ split-carry RB2), TE1, TE2 & K1 across all 13 categories")
 
-    if os.path.exists("nfl_player_logs.csv") and os.path.exists("nfl_live_odds.csv"):
-        nfl_df, nfl_dvp = load_nfl_data()
-        nfl_odds = pd.read_csv("nfl_live_odds.csv")
+    nfl_logs, nfl_odds = load_nfl_data()
+    out_set = set()
+    if os.path.exists("injuries_out.csv") and os.path.getsize("injuries_out.csv") > 5:
+        _out_df = pd.read_csv("injuries_out.csv")
+        if "PLAYER_NAME" in _out_df.columns:
+            out_set = set(_out_df["PLAYER_NAME"].dropna().astype(str).str.strip().str.lower())
+
+    if nfl_odds.empty or nfl_logs.empty:
+        st.info("No active NFL lines loaded yet. Run `fetch_nfl_odds.py` in Terminal to pull live cross-book NFL props.")
+    else:
+        roles_map = build_active_nfl_depth_chart(nfl_logs, out_set)
+        dvp_map = build_nfl_dvp_multipliers(nfl_logs)
+        p_col = "PLAYER_NAME" if "PLAYER_NAME" in nfl_logs.columns else "player_display_name"
+
         nfl_rows = []
+        for _, orow in nfl_odds.iterrows():
+            p_name = str(orow["PLAYER_NAME"]).strip()
+            r_info = roles_map.get(p_name.lower())
+            if not r_info:
+                continue  # Strictly filter to active QB1/QB2, WR1-2, RB1/Split RB2, TE1-2, and K1
 
-        for _, row in nfl_odds.iterrows():
-            p_name, stat, line = row["PLAYER_NAME"], row["STAT"], row["LINE"]
-            _np_col = "player_display_name" if "player_display_name" in nfl_df.columns else "PLAYER_NAME"
-            p_df = nfl_df[nfl_df[_np_col] == p_name]
-            if len(p_df) < 3:
+            st_code = str(orow["STAT"]).strip()
+            line_val = float(orow["LINE"])
+            mkt_line = float(orow.get("MARKET_LINE", line_val))
+            sh_over = float(orow.get("SHARP_OVER_PROB", 50.0))
+            g_tot = float(orow.get("GAME_TOTAL", 45.5))
+            sprd = float(orow.get("SPREAD", 0.0))
+            game_str = str(orow.get("GAME", ""))
+
+            parts_g = game_str.split(" @ ")
+            away_abbr = nfl_abbr_map.get(parts_g[0].strip(), "") if len(parts_g) == 2 else ""
+            home_abbr = nfl_abbr_map.get(parts_g[1].strip(), "") if len(parts_g) == 2 else ""
+            tm_abbr = r_info.get("team", "")
+            opp_abbr = away_abbr if tm_abbr == home_abbr else home_abbr
+            tm_spread = sprd if tm_abbr == home_abbr else -sprd
+
+            p_sub = nfl_logs[nfl_logs[p_col].astype(str).str.lower() == p_name.lower()]
+            res = project_nfl_player_stat(
+                p_sub, st_code, line_val, r_info,
+                game_total=g_tot, spread=tm_spread, sharp_over_prob=sh_over,
+                opp_team=opp_abbr, home_team=home_abbr, dvp_map=dvp_map
+            )
+            if not res:
                 continue
 
-            team_abbr = next(iter(p_df["recent_team"]))
-            team_full = nfl_abbr_map.get(team_abbr, "")
-            opp_full = row["AWAY_TEAM"] if team_full == row["HOME_TEAM"] else row["HOME_TEAM"]
+            lean = res["Lean"]
+            book_side_prob = sh_over if lean == "OVER" else round(100.0 - sh_over, 1)
+            line_gap = abs(line_val - mkt_line)
+            has_book_edge = (sh_over != 50.0) and (book_side_prob >= 54.5 or line_gap >= 0.5)
+            sig_str = f"🔥 Book Edge ({book_side_prob:.1f}%)" if has_book_edge else "📊 Model Edge"
+            edge_rank = (book_side_prob if has_book_edge else 0.0) + (line_gap * 3.0)
 
-            proj, lean, win_prob, vol_note, dvp_label, hit_str = calculate_nfl_projection(
-                p_df, stat, opp_full, line, nfl_dvp, game_total=row.get("GAME_TOTAL", 44.5)
-            )
             nfl_rows.append({
-                "Player": p_name, "Team": next(iter(p_df["recent_team"])), "Stat": stat, "Pick": lean, "Line": line, "Proj": round(proj, 1),
-                "Win Prob": f"{win_prob:.1f}%", "_sort": win_prob,
-                "Volume": vol_note, "DvP": dvp_label, "Opponent": opp_full,
-                "L6 Hit Rate": hit_str, "Book": row["BOOK"]
+                "Player": p_name,
+                "Role": res["Role"],
+                "Team": tm_abbr,
+                "Matchup": game_str,
+                "Stat": st_code,
+                "Pick": lean,
+                "PrizePicks Line": line_val,
+                "Market Line": mkt_line,
+                "Proj": res["Proj"],
+                "Win Prob": f"{res['WinProb']:.1f}%",
+                "Market Signal": sig_str,
+                "Matchup Context": res["Note"],
+                "_prob": res["WinProb"],
+                "_has_book": 1 if has_book_edge else 0,
+                "_edge_rank": edge_rank
             })
 
-        if nfl_rows:
-            nfl_top = pd.DataFrame(nfl_rows).sort_values(by="_sort", ascending=False).head(15).drop(columns=["_sort"])
-            st.dataframe(nfl_top, use_container_width=True, hide_index=True)
+        if not nfl_rows:
+            st.info("No matching active depth-chart NFL props found on today's board.")
         else:
-            st.info("No matching NFL props found for the current slate.")
-    else:
-        st.info("NFL PrizePicks lines automatically load on **Thursdays, Sundays, and Mondays** at 5:00 AM.")
+            ndf = pd.DataFrame(nfl_rows).sort_values(by=["_has_book", "_prob"], ascending=[False, False])
 
+            # 1. Recommended NFL Consistency Slip (2-Man / 3-Man Power, >= 60.0% Win Prob, max 1 per team)
+            cand_nfl = ndf[ndf["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
+            if len(cand_nfl) < 2:
+                cand_nfl = ndf[ndf["_prob"] >= 57.8].drop_duplicates(subset=["Player"])
+            slip_rows, tm_seen = [], set()
+            for _, sr in cand_nfl.iterrows():
+                if sr["Team"] in tm_seen:
+                    continue
+                tm_seen.add(sr["Team"])
+                slip_rows.append(sr)
+            nfl_slip = pd.DataFrame(slip_rows)
+            if len(nfl_slip) >= 2:
+                n_l = 3 if len(nfl_slip) >= 3 else 2
+                fmt_l = "3-Man Power (5x • Consistency)" if n_l == 3 else "2-Man Power (3x • Consistency)"
+                st.subheader(f"🎟️ Recommended NFL Slip ({fmt_l})")
+                st.dataframe(nfl_slip.head(n_l).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
+
+            # 2. 🔥 Book Edge Discrepancies (Sorted Top-Down by Biggest Discrepancy)
+            book_nfl = ndf[ndf["_has_book"] == 1].sort_values(by="_edge_rank", ascending=False)
+            if not book_nfl.empty:
+                st.subheader(f"🔥 NFL Sharp Book Edge Discrepancies ({len(book_nfl)} Props)")
+                st.dataframe(book_nfl.drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
+
+            # 3. Full Active Depth-Chart NFL Board
+            st.subheader(f"📋 Full Active Depth-Chart NFL Projections ({len(ndf)} Props)")
+            st.dataframe(ndf.drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
 
 with tab_cs2:
     render_sport_wl_banner("CS2", "🎮 CS2")
