@@ -594,18 +594,16 @@ with tab_nfl:
                 slip_rows.append(sr)
             nfl_slip = pd.DataFrame(slip_rows)
             if len(nfl_slip) >= 2:
-                st.subheader("🎟️ Recommended NFL Slips (Choose Your Format)")
-                _p2 = calc_slip_hit_summary(nfl_slip.head(2)["_prob"].tolist(), 2)
-                st.markdown(f"**1️⃣ 2-Man Power (3x • $50 / 2u -> $150)** — {_p2}")
-                st.dataframe(nfl_slip.head(2).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
+                st.subheader("🎟️ Recommended NFL 2-Man Power Slips ($50 / 2u Each)")
+                _s1 = nfl_slip.iloc[0:2]
+                _p2_1 = calc_slip_hit_summary(_s1["_prob"].tolist(), 2)
+                st.markdown(f"**1️⃣ NFL 2-Man Power #1 (3x • $50 / 2u -> $150)** — {_p2_1}")
+                st.dataframe(_s1.drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
                 if len(nfl_slip) >= 4:
-                    _p4 = calc_slip_hit_summary(nfl_slip.head(4)["_prob"].tolist(), 4)
-                    st.markdown(f"**2️⃣ 4-Man Power (10x • $25 / 1u -> $250)** — {_p4}")
-                    st.dataframe(nfl_slip.head(4).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
-                if len(nfl_slip) >= 6:
-                    _p6 = calc_slip_hit_summary(nfl_slip.head(6)["_prob"].tolist(), 6)
-                    st.markdown(f"**3️⃣ 6-Man Flex (25x • $25 / 1u -> $625)** — {_p6}")
-                    st.dataframe(nfl_slip.head(6).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
+                    _s2 = nfl_slip.iloc[2:4]
+                    _p2_2 = calc_slip_hit_summary(_s2["_prob"].tolist(), 2)
+                    st.markdown(f"**2️⃣ NFL 2-Man Power #2 (3x • $50 / 2u -> $150)** — {_p2_2}")
+                    st.dataframe(_s2.drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
 
             # 2. 🔥 Book Edge Discrepancies (Sorted Top-Down by Biggest Discrepancy)
             book_nfl = ndf[ndf["_has_book"] == 1].sort_values(by="_edge_rank", ascending=False)
