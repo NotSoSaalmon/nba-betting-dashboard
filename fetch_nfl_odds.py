@@ -40,27 +40,22 @@ if __name__ == "__main__":
 
     ev_resp = requests.get(f"{BASE}/events", params={"apiKey": ODDS_KEY}, timeout=15)
     events = ev_resp.json() if ev_resp.status_code == 200 else []
-    print(f"Found {len(events)} NFL events. Pulling Sunday Week 14 cross-book props...")
+    print(f"Found {len(events)} NFL events. Pulling all open prop categories...")
 
     rows = []
-    # Query events happening in the next 48 hours (today's Sunday slate + Monday night)
     for ev in events[:16]:
         eid = ev["id"]
         home, away = ev.get("home_team", ""), ev.get("away_team", "")
-
         game_total, home_spread = 45.5, 0.0
         pp_lines, sharp_probs = {}, {}
 
-        # 1. Core high-liquidity markets guaranteed on Odds API
-        core_mkts = "spreads,totals,player_anytime_td,player_pass_yds,player_rush_yds,player_reception_yds,player_receptions,player_pass_tds"
-        # 2. Secondary markets (fetched separately so an unsupported market never breaks core props)
-        ext_mkts = "player_rush_attempts,player_pass_attempts,player_pass_completions,player_field_goals,player_reception_targets,player_rush_longest,player_pass_longest_completion"
-
-        for mkt_batch in [core_mkts, ext_mkts]:
+        # Fetch spreads, totals, and each market individually so a 422 on one market never blocks the others
+        all_mkts = ["spreads", "totals"] + list(MARKET_MAP.keys())
+        for mkey in all_mkts:
             r = requests.get(
                 f"{BASE}/events/{eid}/odds",
-                params={"apiKey": ODDS_KEY, "regions": "us,us_dfs", "markets": mkt_batch, "oddsFormat": "american"},
-                timeout=15
+                params={"apiKey": ODDS_KEY, "regions": "us,us_dfs", "markets": mkey, "oddsFormat": "american"},
+                timeout=10
             )
             if r.status_code != 200:
                 continue
@@ -68,7 +63,6 @@ if __name__ == "__main__":
             for bm in data.get("bookmakers", []):
                 bkey = bm["key"]
                 for mkt in bm.get("markets", []):
-                    mkey = mkt["key"]
                     if mkey == "totals" and bkey in ["draftkings", "fanduel"]:
                         for out in mkt.get("outcomes", []):
                             if out.get("point"):
@@ -81,17 +75,22 @@ if __name__ == "__main__":
                         st_code = MARKET_MAP[mkey]
                         by_player = {}
                         for out in mkt.get("outcomes", []):
-                            pname = str(out.get("description") or out.get("name") or "").strip()
-                            side = str(out.get("name", "")).lower()
+                            desc = str(out.get("description") or "").strip()
+                            nm = str(out.get("name") or "").strip()
+                            # Handle Anytime TD where description is empty and name is the player's name
+                            if desc:
+                                pname, side = desc, nm.lower()
+                            else:
+                                pname, side = nm, "yes"
                             pt = float(out.get("point") if out.get("point") is not None else 0.5)
                             pr = out.get("price")
                             if pname and pr is not None:
                                 by_player.setdefault(pname, {})[side] = (pt, pr)
 
                         for pname, sides in by_player.items():
-                            if bkey == "prizepicks" and ("over" in sides or "yes" in sides):
-                                pt_val = sides.get("over", sides.get("yes"))[0]
-                                pp_lines[(pname, st_code)] = pt_val
+                            if bkey == "prizepicks":
+                                first_side = next(iter(sides.values()))
+                                pp_lines[(pname, st_code)] = first_side[0]
                             elif bkey in ["draftkings", "fanduel"]:
                                 if "over" in sides and "under" in sides:
                                     pt_s, pr_o = sides["over"]
@@ -99,11 +98,11 @@ if __name__ == "__main__":
                                     po, pu = american_to_prob(pr_o), american_to_prob(pr_u)
                                     novig = round((po / max(0.01, po + pu)) * 100.0, 2)
                                     sharp_probs.setdefault((pname, st_code), []).append((pt_s, novig))
-                                elif "yes" in sides and "no" in sides:
+                                elif "yes" in sides:
                                     pt_s, pr_y = sides["yes"]
-                                    _, pr_n = sides["no"]
-                                    py, pn = american_to_prob(pr_y), american_to_prob(pr_n)
-                                    novig = round((py / max(0.01, py + pn)) * 100.0, 2)
+                                    # Account for ~14% typical sportsbook TD vig when No isn't listed
+                                    py = american_to_prob(pr_y)
+                                    novig = round(max(15.0, min(78.0, py * 86.0)), 2)
                                     sharp_probs.setdefault((pname, st_code), []).append((pt_s, novig))
 
         for (pname, st_code), line_val in pp_lines.items():
@@ -118,6 +117,6 @@ if __name__ == "__main__":
 
     out_df = pd.DataFrame(rows, columns=["FETCH_DATE", "GAME", "PLAYER_NAME", "STAT", "LINE", "MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
     out_df.to_csv("/Users/rasheedwhiters/nba_project/nfl_live_odds.csv", index=False)
-    print(f"✅ Saved {len(out_df)} cross-book NFL lines across {out_df['STAT'].nunique() if not out_df.empty else 0} categories for {today_cst}!")
+    print(f"✅ Saved {len(out_df)} cross-book NFL lines across {out_df['STAT'].nunique() if not out_df.empty else 0} categories!")
     if not out_df.empty:
-        print(out_df.head(10).to_string(index=False))
+        print(out_df["STAT"].value_counts().to_string())
