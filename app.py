@@ -586,11 +586,12 @@ with tab_nfl:
             cand_nfl = verified_ndf[verified_ndf["_prob"] >= 61.5].drop_duplicates(subset=["Player"])
             if len(cand_nfl) < 2:
                 cand_nfl = verified_ndf[verified_ndf["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
-            slip_rows, tm_seen = [], set()
+            slip_rows, game_seen = [], set()
             for _, sr in cand_nfl.iterrows():
-                if sr["Team"] in tm_seen:
+                gm_key = str(sr["Matchup"]).strip()
+                if gm_key in game_seen:
                     continue
-                tm_seen.add(sr["Team"])
+                game_seen.add(gm_key)
                 slip_rows.append(sr)
             nfl_slip = pd.DataFrame(slip_rows)
             if len(nfl_slip) >= 2:
