@@ -5,7 +5,7 @@ import json
 import streamlit as st
 import pandas as pd
 from model_engine import load_all_data, calculate_projection, team_abbr_map
-from nfl_engine import load_nfl_data, calculate_nfl_projection, nfl_abbr_map
+from nfl_engine import load_nfl_data, calculate_nfl_projection, nfl_abbr_map, build_active_nfl_depth_chart, build_nfl_dvp_multipliers, project_nfl_player_stat
 
 import requests
 from datetime import datetime
