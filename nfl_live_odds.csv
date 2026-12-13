@@ -1,32 +1,32 @@
 FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPREAD
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Drake London,REC_YDS,56.5,56.0,49.79,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Harold Fannin Jr.,REC_YDS,40.5,40.5,49.89,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Harold Fannin Jr.,REC_YDS,40.5,40.5,49.69,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,KC Concepcion,REC_YDS,34.5,34.0,50.21,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Denzel Boston,REC_YDS,30.5,30.0,50.31,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Bijan Robinson,REC_YDS,29.5,30.0,49.79,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Kyle Pitts,REC_YDS,21.5,21.5,50.31,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Jahan Dotson,REC_YDS,20.5,20.5,50.0,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Dylan Sampson,REC_YDS,19.5,20.0,49.84,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Jerry Jeudy,REC_YDS,13.5,14.0,49.53,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Jerry Jeudy,REC_YDS,13.5,14.0,49.58,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Zachariah Branch,REC_YDS,10.5,10.5,50.21,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Raheim Sanders,REC_YDS,4.5,4.5,50.0,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Bijan Robinson,RUSH_YDS,89.5,90.5,49.79,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Dylan Sampson,RUSH_YDS,44.5,44.5,49.79,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Raheim Sanders,RUSH_YDS,31.5,30.5,49.69,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Dylan Sampson,RUSH_YDS,43.5,43.5,49.58,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Raheim Sanders,RUSH_YDS,32.5,31.0,50.0,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Shedeur Sanders,RUSH_YDS,28.5,28.5,49.89,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Andy Dalton,RUSH_YDS,1.5,0.5,54.08,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,KC Concepcion,RUSH_YDS,1.5,1.5,50.0,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Bijan Robinson,RUSH_ATT,21.0,21.5,49.58,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Dylan Sampson,RUSH_ATT,12.5,12.5,52.89,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Raheim Sanders,RUSH_ATT,8.5,8.5,48.24,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Dylan Sampson,RUSH_ATT,12.5,12.5,47.4,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Raheim Sanders,RUSH_ATT,8.5,8.5,49.58,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Andy Dalton,RUSH_ATT,1.5,1.5,50.0,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Shedeur Sanders,PASS_ATT,28.5,28.5,51.67,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Andy Dalton,PASS_ATT,28.0,27.5,49.79,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Andy Dalton,PASS_ATT,28.0,28.5,47.82,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Drake London,RECEPTIONS,4.5,4.5,48.45,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Bijan Robinson,RECEPTIONS,3.5,3.5,53.44,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,KC Concepcion,RECEPTIONS,3.5,3.5,50.52,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Harold Fannin Jr.,RECEPTIONS,3.5,3.5,52.01,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Kyle Pitts,RECEPTIONS,2.5,2.5,51.0,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Kyle Pitts,RECEPTIONS,2.5,2.5,50.89,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Denzel Boston,RECEPTIONS,2.5,2.5,46.95,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Jahan Dotson,RECEPTIONS,1.5,1.5,51.2,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Zachariah Branch,RECEPTIONS,1.5,1.5,47.19,35.5,-3.5
@@ -36,20 +36,20 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Andy Dalton,LONGEST_COMP,29.5,29.5,48.97,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Bijan Robinson,LONGEST_RUSH,17.5,17.5,50.31,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Shedeur Sanders,LONGEST_RUSH,12.5,12.5,50.41,35.5,-3.5
-2026-12-13,Atlanta Falcons @ Cleveland Browns,Dylan Sampson,LONGEST_RUSH,12.5,12.5,50.0,35.5,-3.5
+2026-12-13,Atlanta Falcons @ Cleveland Browns,Dylan Sampson,LONGEST_RUSH,11.5,11.5,50.0,35.5,-3.5
 2026-12-13,Atlanta Falcons @ Cleveland Browns,Raheim Sanders,LONGEST_RUSH,10.5,10.5,50.0,35.5,-3.5
-2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Zay Flowers,REC_YDS,80.5,81.0,50.21,43.5,-2.5
+2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Zay Flowers,REC_YDS,80.5,81.5,50.0,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Emeka Egbuka,REC_YDS,44.5,45.0,49.74,43.5,-2.5
-2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Ted Hurst III,REC_YDS,31.5,31.0,50.21,43.5,-2.5
+2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Ted Hurst III,REC_YDS,31.5,31.5,49.69,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Cade Otton,REC_YDS,25.5,25.5,49.79,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Rashod Bateman,REC_YDS,25.5,25.5,50.0,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Mark Andrews,REC_YDS,24.5,25.5,50.21,43.5,-2.5
-2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Ja'Kobi Lane,REC_YDS,24.5,24.5,49.74,43.5,-2.5
+2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Ja'Kobi Lane,REC_YDS,24.5,24.0,50.31,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Chris Godwin,REC_YDS,20.5,19.5,49.69,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Bucky Irving,REC_YDS,19.5,19.5,50.0,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Justice Hill,REC_YDS,17.5,17.0,49.58,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Devontez Walker,REC_YDS,12.5,13.0,50.0,43.5,-2.5
-2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Matthew Hibner,REC_YDS,11.5,11.5,50.42,43.5,-2.5
+2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Matthew Hibner,REC_YDS,11.5,12.0,49.58,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Jalen McMillan,REC_YDS,11.5,12.5,49.58,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Derrick Henry,REC_YDS,10.5,10.5,49.36,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Josh Cuevas,REC_YDS,9.5,10.0,50.42,43.5,-2.5
@@ -70,7 +70,7 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Mark Andrews,RECEPTIONS,3.0,3.5,42.27,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Chris Godwin,RECEPTIONS,2.5,2.5,46.39,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Ted Hurst III,RECEPTIONS,2.0,2.5,38.98,43.5,-2.5
-2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Derrick Henry,RECEPTIONS,2.0,2.0,50.94,43.5,-2.5
+2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Derrick Henry,RECEPTIONS,2.0,2.0,51.23,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Jacoby Brissett,PASS_COMP,22.0,22.5,48.54,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Baker Mayfield,PASS_COMP,19.0,19.5,47.4,43.5,-2.5
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Jacoby Brissett,LONGEST_COMP,35.5,35.5,48.56,43.5,-2.5
@@ -82,17 +82,17 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Tampa Bay Buccaneers @ Baltimore Ravens,Jacoby Brissett,LONGEST_RUSH,3.5,3.5,50.0,43.5,-2.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Tetairoa McMillan,REC_YDS,68.5,68.0,50.11,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Chris Olave,REC_YDS,62.5,62.5,50.11,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Jalen Coker,REC_YDS,49.5,50.0,50.11,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Jordyn Tyson,REC_YDS,33.5,34.0,50.21,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Devaughn Vele,REC_YDS,29.5,30.0,50.21,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Darren Waller,REC_YDS,22.5,22.0,50.26,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Jalen Coker,REC_YDS,49.5,49.5,50.31,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Jordyn Tyson,REC_YDS,33.5,33.5,49.89,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Devaughn Vele,REC_YDS,29.5,30.0,49.79,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Darren Waller,REC_YDS,22.5,22.0,50.31,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Tommy Tremble,REC_YDS,21.5,20.5,50.31,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Chuba Hubbard,REC_YDS,20.5,21.0,50.31,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Juwan Johnson,REC_YDS,14.5,14.0,50.11,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Juwan Johnson,REC_YDS,13.5,14.0,50.42,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Mitchell Evans,REC_YDS,13.5,13.0,50.31,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Noah Fant,REC_YDS,12.5,12.0,51.15,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Travis Etienne Jr.,REC_YDS,9.5,9.5,50.11,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,John Metchie III,REC_YDS,9.5,9.0,50.31,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Noah Fant,REC_YDS,11.5,12.0,50.73,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Travis Etienne Jr.,REC_YDS,9.5,9.5,50.42,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,John Metchie III,REC_YDS,9.5,9.5,50.0,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Alvin Kamara,REC_YDS,5.5,5.5,48.49,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Audric Estime,REC_YDS,1.5,1.5,50.0,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Jonathon Brooks,REC_YDS,0.5,0.5,50.0,45.5,-5.5
@@ -112,13 +112,13 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,New Orleans Saints @ Carolina Panthers,Bryce Young,PASS_ATT,33.0,32.5,51.25,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Spencer Rattler,PASS_ATT,31.0,30.5,51.25,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Tetairoa McMillan,RECEPTIONS,5.0,5.5,42.52,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Chris Olave,RECEPTIONS,5.0,5.5,45.57,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Jordyn Tyson,RECEPTIONS,3.5,3.5,49.7,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Jalen Coker,RECEPTIONS,3.5,3.5,53.61,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Chris Olave,RECEPTIONS,5.0,5.5,45.95,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Jordyn Tyson,RECEPTIONS,3.5,3.5,48.88,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Jalen Coker,RECEPTIONS,3.5,3.5,53.14,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Chuba Hubbard,RECEPTIONS,3.0,3.5,41.36,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Darren Waller,RECEPTIONS,2.0,2.0,50.07,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Darren Waller,RECEPTIONS,2.0,2.0,49.7,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Juwan Johnson,RECEPTIONS,1.5,1.5,54.0,45.5,-5.5
-2026-12-13,New Orleans Saints @ Carolina Panthers,Noah Fant,RECEPTIONS,1.5,1.5,48.2,45.5,-5.5
+2026-12-13,New Orleans Saints @ Carolina Panthers,Noah Fant,RECEPTIONS,1.5,1.5,47.74,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Mitchell Evans,RECEPTIONS,1.5,1.5,53.19,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Charlie Smyth,FG_MADE,1.5,1.5,47.4,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Bryce Young,PASS_COMP,21.5,21.5,49.79,45.5,-5.5
@@ -132,58 +132,57 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,New Orleans Saints @ Carolina Panthers,Jonathon Brooks,LONGEST_RUSH,6.5,6.5,50.0,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Alvin Kamara,LONGEST_RUSH,3.5,3.5,50.0,45.5,-5.5
 2026-12-13,New Orleans Saints @ Carolina Panthers,Bryce Young,LONGEST_RUSH,2.5,2.5,50.0,45.5,-5.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Luther Burden III,REC_YDS,56.5,56.5,50.31,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Rome Odunze,REC_YDS,51.5,51.0,50.21,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Luther Burden III,REC_YDS,56.5,56.5,49.89,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Rome Odunze,REC_YDS,51.5,51.5,49.89,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Douglas,REC_YDS,47.5,48.0,49.69,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Greg Dulcich,REC_YDS,25.5,25.0,50.11,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kalif Raymond,REC_YDS,20.5,20.0,50.31,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Chris Bell,REC_YDS,19.5,18.0,50.31,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Zavion Thomas,REC_YDS,17.5,17.5,50.0,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,D'Andre Swift,REC_YDS,12.5,12.5,49.53,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kalif Raymond,REC_YDS,21.5,20.5,49.58,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Chris Bell,REC_YDS,18.5,18.0,50.31,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Zavion Thomas,REC_YDS,17.5,17.0,49.89,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,D'Andre Swift,REC_YDS,13.5,13.5,50.0,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Sam Roush,REC_YDS,12.5,12.0,49.48,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kevin Coleman Jr.,REC_YDS,12.5,13.0,50.0,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Sam Roush,REC_YDS,11.5,12.0,49.48,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Stephen Carlson,REC_YDS,10.5,10.5,49.89,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Jaylen Wright,REC_YDS,8.5,8.5,49.11,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,REC_YDS,6.5,6.5,50.21,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,REC_YDS,6.5,7.5,50.78,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kaytron Allen,REC_YDS,6.5,6.5,50.0,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Jalen Tolbert,REC_YDS,4.5,4.5,50.0,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,RUSH_YDS,65.5,65.0,49.89,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,D'Andre Swift,RUSH_YDS,50.5,50.0,50.31,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,RUSH_YDS,74.5,73.5,50.11,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Jaylen Wright,RUSH_YDS,28.5,29.0,50.0,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kaytron Allen,RUSH_YDS,28.5,28.0,50.31,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,RUSH_YDS,12.5,12.5,49.36,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kaytron Allen,RUSH_YDS,28.5,28.0,50.47,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,RUSH_YDS,12.5,11.5,50.47,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,RUSH_YDS,10.5,10.5,50.0,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,RUSH_ATT,14.0,14.5,49.58,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,D'Andre Swift,RUSH_ATT,13.0,12.5,50.83,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Jaylen Wright,RUSH_ATT,8.5,8.5,52.18,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kaytron Allen,RUSH_ATT,8.0,7.5,55.51,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,RUSH_ATT,3.5,3.5,49.9,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,RUSH_ATT,14.0,17.5,46.4,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,D'Andre Swift,RUSH_ATT,13.0,13.0,50.0,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Jaylen Wright,RUSH_ATT,8.5,8.5,52.89,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kaytron Allen,RUSH_ATT,8.0,8.5,44.75,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,RUSH_ATT,3.5,3.5,49.79,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,RUSH_ATT,2.5,2.5,50.0,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,PASS_ATT,31.5,31.5,50.42,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,PASS_ATT,30.0,30.5,48.66,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,PASS_TDS,0.5,0.5,47.94,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Luther Burden III,RECEPTIONS,4.5,4.5,49.69,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,PASS_TDS,0.5,0.5,48.2,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Luther Burden III,RECEPTIONS,4.5,4.5,50.41,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Douglas,RECEPTIONS,4.0,3.5,55.34,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Rome Odunze,RECEPTIONS,3.5,3.5,53.29,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Rome Odunze,RECEPTIONS,3.5,3.5,53.64,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Greg Dulcich,RECEPTIONS,3.0,2.5,58.27,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Sam Roush,RECEPTIONS,2.0,1.5,49.95,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Chris Bell,RECEPTIONS,2.0,2.5,37.88,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Sam Roush,RECEPTIONS,1.5,1.5,48.91,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Zavion Thomas,RECEPTIONS,1.5,1.5,52.26,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Stephen Carlson,RECEPTIONS,1.5,1.5,48.81,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Zavion Thomas,RECEPTIONS,1.5,1.5,51.02,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Stephen Carlson,RECEPTIONS,1.5,1.5,49.8,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kaytron Allen,RECEPTIONS,1.5,1.5,50.0,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,PASS_COMP,19.5,19.5,47.61,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,PASS_COMP,19.5,19.5,50.83,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,PASS_COMP,17.5,17.5,47.19,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,LONGEST_COMP,36.5,36.5,49.38,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,LONGEST_COMP,29.5,29.5,48.56,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,LONGEST_RUSH,14.5,14.5,49.59,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,D'Andre Swift,LONGEST_RUSH,12.5,12.5,51.94,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,LONGEST_COMP,35.5,35.5,50.31,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,LONGEST_COMP,28.5,28.5,51.44,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Kyle Monangai,LONGEST_RUSH,15.5,15.5,51.03,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,D'Andre Swift,LONGEST_RUSH,13.5,13.5,50.0,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kaytron Allen,LONGEST_RUSH,9.5,9.5,50.0,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Jaylen Wright,LONGEST_RUSH,9.5,9.5,47.02,40.5,16.5
-2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,LONGEST_RUSH,8.5,8.5,51.23,40.5,16.5
+2026-12-13,Chicago Bears @ Miami Dolphins,Caleb Williams,LONGEST_RUSH,8.5,8.5,48.06,40.5,16.5
 2026-12-13,Chicago Bears @ Miami Dolphins,Kyle McCord,LONGEST_RUSH,7.5,7.5,50.0,40.5,16.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Ja'Marr Chase,REC_YDS,85.5,85.0,50.11,48.5,2.5
-2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Tee Higgins,REC_YDS,59.5,61.0,49.79,48.5,2.5
-2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Travis Kelce,REC_YDS,48.5,48.5,49.74,48.5,2.5
+2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Tee Higgins,REC_YDS,60.5,61.0,49.79,48.5,2.5
+2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Travis Kelce,REC_YDS,48.5,48.5,49.69,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Josh Downs,REC_YDS,48.5,49.5,50.11,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Rashee Rice,REC_YDS,44.5,44.5,49.79,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Chase Brown,REC_YDS,21.5,20.5,49.89,48.5,2.5
@@ -200,9 +199,9 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Dohnte Meyers,REC_YDS,0.5,0.5,50.0,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Kenneth Walker III,RUSH_YDS,82.5,82.5,49.79,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Samaje Perine,RUSH_YDS,29.5,29.0,50.31,48.5,2.5
-2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Chase Brown,RUSH_YDS,28.5,28.5,50.42,48.5,2.5
-2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Patrick Mahomes,RUSH_YDS,12.5,13.0,49.58,48.5,2.5
-2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Emmett Johnson,RUSH_YDS,10.5,11.0,49.48,48.5,2.5
+2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Chase Brown,RUSH_YDS,29.5,28.5,50.42,48.5,2.5
+2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Patrick Mahomes,RUSH_YDS,12.5,12.5,50.52,48.5,2.5
+2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Emmett Johnson,RUSH_YDS,10.5,10.5,50.64,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Joe Burrow,RUSH_YDS,7.5,8.5,49.69,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Kenneth Walker III,RUSH_ATT,18.5,18.5,48.54,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Chase Brown,RUSH_ATT,8.5,8.5,50.21,48.5,2.5
@@ -227,31 +226,31 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Joe Burrow,LONGEST_COMP,35.5,35.5,50.31,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Kenneth Walker III,LONGEST_RUSH,18.5,18.5,49.48,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Patrick Mahomes,LONGEST_RUSH,9.5,9.5,48.77,48.5,2.5
-2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Samaje Perine,LONGEST_RUSH,9.5,9.5,47.94,48.5,2.5
+2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Samaje Perine,LONGEST_RUSH,9.5,9.5,47.53,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Chase Brown,LONGEST_RUSH,9.5,9.5,51.44,48.5,2.5
 2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Emmett Johnson,LONGEST_RUSH,6.5,6.5,52.56,48.5,2.5
-2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Joe Burrow,LONGEST_RUSH,6.5,6.5,51.94,48.5,2.5
+2026-12-13,Kansas City Chiefs @ Cincinnati Bengals,Joe Burrow,LONGEST_RUSH,6.5,6.5,48.36,48.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Garrett Wilson,REC_YDS,53.5,54.5,50.11,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Jaylen Waddle,REC_YDS,36.5,36.0,50.21,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Pat Bryant,REC_YDS,36.5,36.0,49.69,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Jaylen Waddle,REC_YDS,36.5,36.0,50.31,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Pat Bryant,REC_YDS,36.5,35.5,50.26,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Omar Cooper Jr.,REC_YDS,33.5,33.5,49.89,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Adonai Mitchell,REC_YDS,28.5,28.5,49.79,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Adonai Mitchell,REC_YDS,28.5,28.5,50.31,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,RJ Harvey,REC_YDS,24.5,24.5,50.11,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Courtland Sutton,REC_YDS,22.5,22.0,49.89,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Mason Taylor,REC_YDS,18.5,18.5,49.84,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Evan Engram,REC_YDS,18.5,18.5,50.21,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Kenyon Sadiq,REC_YDS,17.5,17.0,49.69,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Mason Taylor,REC_YDS,19.5,18.5,49.84,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Evan Engram,REC_YDS,18.5,19.0,49.58,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Kenyon Sadiq,REC_YDS,16.5,17.0,49.69,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Breece Hall,REC_YDS,15.5,15.5,49.69,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Jonah Coleman,REC_YDS,13.5,14.0,50.31,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Braelon Allen,REC_YDS,7.5,6.5,51.66,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Braelon Allen,REC_YDS,7.5,6.5,52.02,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Adam Trautman,REC_YDS,4.5,4.5,50.0,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Marvin Mims Jr.,REC_YDS,4.5,4.5,50.0,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Troy Franklin,REC_YDS,4.5,4.5,50.0,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Troy Franklin,REC_YDS,3.5,3.5,50.0,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Jonah Coleman,RUSH_YDS,69.5,69.5,49.79,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Breece Hall,RUSH_YDS,47.5,48.0,49.89,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Braelon Allen,RUSH_YDS,41.5,42.5,49.89,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Braelon Allen,RUSH_YDS,42.5,42.5,49.89,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,RJ Harvey,RUSH_YDS,15.5,16.0,50.21,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Bo Nix,RUSH_YDS,8.5,8.5,50.78,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Bo Nix,RUSH_YDS,8.5,9.0,49.22,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Geno Smith,RUSH_YDS,3.5,4.0,49.69,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Jonah Coleman,RUSH_ATT,17.5,17.5,48.12,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Breece Hall,RUSH_ATT,11.0,11.5,50.1,43.5,2.5
@@ -260,7 +259,7 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Denver Broncos @ New York Jets,Bo Nix,RUSH_ATT,3.0,3.5,45.8,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Jaylen Waddle,RUSH_ATT,0.5,0.5,50.0,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Bo Nix,PASS_ATT,31.5,31.5,50.0,43.5,2.5
-2026-12-13,Denver Broncos @ New York Jets,Geno Smith,PASS_ATT,30.0,30.5,47.4,43.5,2.5
+2026-12-13,Denver Broncos @ New York Jets,Geno Smith,PASS_ATT,30.0,29.5,52.6,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Garrett Wilson,RECEPTIONS,4.5,4.5,49.74,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Pat Bryant,RECEPTIONS,3.0,3.0,51.82,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Omar Cooper Jr.,RECEPTIONS,2.5,2.5,52.96,43.5,2.5
@@ -280,72 +279,72 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Denver Broncos @ New York Jets,RJ Harvey,LONGEST_RUSH,7.5,7.5,53.47,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Bo Nix,LONGEST_RUSH,6.5,6.5,48.56,43.5,2.5
 2026-12-13,Denver Broncos @ New York Jets,Geno Smith,LONGEST_RUSH,3.5,3.5,48.15,43.5,2.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Amon-Ra St. Brown,REC_YDS,84.5,84.0,50.11,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Amon-Ra St. Brown,REC_YDS,84.5,83.5,50.21,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Carnell Tate,REC_YDS,77.5,78.5,49.89,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jameson Williams,REC_YDS,61.5,61.5,49.89,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Sam LaPorta,REC_YDS,42.5,42.0,50.21,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jameson Williams,REC_YDS,61.5,61.0,49.89,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Sam LaPorta,REC_YDS,41.5,42.0,50.21,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Xavier Restrepo,REC_YDS,35.5,35.5,50.0,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Elic Ayomanor,REC_YDS,32.5,32.0,49.89,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,REC_YDS,30.5,30.5,49.89,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,REC_YDS,30.5,30.5,50.0,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Gunnar Helm,REC_YDS,20.5,20.5,50.21,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Tony Pollard,REC_YDS,17.5,17.5,50.52,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Isaac TeSlaa,REC_YDS,16.5,17.5,49.79,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Calvin Ridley,REC_YDS,15.5,15.5,49.64,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Tony Pollard,REC_YDS,17.5,18.0,49.42,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Isaac TeSlaa,REC_YDS,17.5,17.5,49.79,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Calvin Ridley,REC_YDS,15.5,15.5,49.48,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Daniel Bellinger,REC_YDS,9.5,9.5,51.76,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Brock Wright,REC_YDS,5.5,5.5,50.0,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,RUSH_YDS,90.5,90.5,49.89,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Tony Pollard,RUSH_YDS,64.5,65.5,50.31,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,RUSH_YDS,16.5,16.5,50.52,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Nicholas Singleton,RUSH_YDS,3.5,4.0,50.21,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,RUSH_YDS,90.5,90.5,50.0,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Tony Pollard,RUSH_YDS,66.5,65.5,50.21,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,RUSH_YDS,16.5,16.5,50.21,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Nicholas Singleton,RUSH_YDS,3.5,4.0,49.79,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,RUSH_YDS,2.5,2.5,50.41,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Tony Pollard,RUSH_ATT,18.0,17.5,52.3,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,RUSH_ATT,18.0,18.5,47.7,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,RUSH_ATT,18.0,18.0,50.0,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,RUSH_ATT,3.5,3.5,54.47,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,PASS_ATT,36.0,36.5,48.12,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,PASS_ATT,33.0,33.5,47.4,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,PASS_ATT,36.0,36.5,48.96,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,PASS_ATT,33.0,33.5,48.75,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,PASS_TDS,1.5,1.5,47.84,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Amon-Ra St. Brown,RECEPTIONS,7.0,6.5,53.52,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Amon-Ra St. Brown,RECEPTIONS,7.0,6.5,52.91,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Carnell Tate,RECEPTIONS,6.0,5.5,56.53,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jameson Williams,RECEPTIONS,4.0,3.5,60.57,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,RECEPTIONS,3.5,3.5,52.96,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jameson Williams,RECEPTIONS,4.0,3.5,59.69,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,RECEPTIONS,3.5,3.5,52.82,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Gunnar Helm,RECEPTIONS,2.5,2.5,52.51,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Elic Ayomanor,RECEPTIONS,2.5,2.5,50.4,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Daniel Bellinger,RECEPTIONS,1.5,1.5,50.21,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Joey Slye,FG_MADE,1.5,1.5,46.4,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,PASS_COMP,23.5,23.5,51.88,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Joey Slye,FG_MADE,1.5,1.5,47.19,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,PASS_COMP,23.5,23.5,51.04,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,PASS_COMP,23.0,23.5,48.33,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,LONGEST_COMP,40.5,40.5,49.07,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,LONGEST_COMP,35.5,35.5,48.97,53.5,-9.5
-2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,LONGEST_RUSH,18.5,18.5,50.2,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,LONGEST_COMP,39.5,39.5,50.52,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,LONGEST_COMP,35.5,35.5,50.1,53.5,-9.5
+2026-12-13,Tennessee Titans @ Detroit Lions,Jahmyr Gibbs,LONGEST_RUSH,18.5,18.5,50.0,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Tony Pollard,LONGEST_RUSH,14.5,14.5,49.59,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Cam Ward,LONGEST_RUSH,9.5,9.5,47.65,53.5,-9.5
 2026-12-13,Tennessee Titans @ Detroit Lions,Jared Goff,LONGEST_RUSH,3.5,3.5,50.0,53.5,-9.5
-2026-12-13,Houston Texans @ Washington Commanders,Nico Collins,REC_YDS,62.5,62.0,50.21,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Nico Collins,REC_YDS,62.5,62.0,49.79,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Stefon Diggs,REC_YDS,49.5,50.5,50.11,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Chig Okonkwo,REC_YDS,39.5,39.5,50.11,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Tank Dell,REC_YDS,33.5,33.0,50.11,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Treylon Burks,REC_YDS,33.5,33.5,49.89,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Xavier Hutchinson,REC_YDS,32.5,32.5,49.79,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Tank Dell,REC_YDS,32.5,33.0,50.11,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Xavier Hutchinson,REC_YDS,32.5,32.5,49.69,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Marvin Harrison Jr.,REC_YDS,28.5,28.5,49.69,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Dalton Schultz,REC_YDS,20.5,20.5,50.0,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Dalton Schultz,REC_YDS,20.5,20.5,50.42,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Dyami Brown,REC_YDS,18.5,18.5,50.21,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,REC_YDS,15.5,15.0,50.0,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,REC_YDS,14.5,15.0,50.0,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Marlin Klein,REC_YDS,13.5,13.5,49.69,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Austin Ekeler,REC_YDS,12.5,12.5,50.42,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Van Jefferson,REC_YDS,11.5,12.0,50.0,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Jacory Croskey-Merritt,REC_YDS,8.5,9.5,49.26,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Jacory Croskey-Merritt,REC_YDS,9.5,9.5,49.26,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jawhar Jordan,REC_YDS,5.5,5.5,50.0,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Emari Demercado,REC_YDS,3.5,3.5,50.0,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Rachaad White,REC_YDS,1.5,1.5,50.0,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jacory Croskey-Merritt,RUSH_YDS,47.5,48.0,49.79,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,RUSH_YDS,46.5,46.5,49.79,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,RUSH_YDS,47.5,47.0,50.11,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jayden Daniels,RUSH_YDS,27.5,28.0,49.58,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Jawhar Jordan,RUSH_YDS,22.5,22.0,50.0,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Jawhar Jordan,RUSH_YDS,21.5,21.5,50.11,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Austin Ekeler,RUSH_YDS,14.5,14.5,49.89,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,C.J. Stroud,RUSH_YDS,11.5,11.5,50.64,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Rachaad White,RUSH_YDS,6.5,6.5,50.0,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Emari Demercado,RUSH_YDS,5.5,5.5,50.0,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,RUSH_ATT,14.0,13.5,52.39,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,RUSH_ATT,14.0,13.5,51.67,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jacory Croskey-Merritt,RUSH_ATT,14.0,14.5,49.17,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jayden Daniels,RUSH_ATT,5.0,5.5,43.87,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,C.J. Stroud,PASS_ATT,36.0,36.5,48.96,45.5,3.0
@@ -355,9 +354,9 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Houston Texans @ Washington Commanders,Chig Okonkwo,RECEPTIONS,4.0,4.5,43.67,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Tank Dell,RECEPTIONS,3.0,2.5,56.65,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Xavier Hutchinson,RECEPTIONS,3.0,2.5,57.04,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Austin Ekeler,RECEPTIONS,2.5,2.5,41.36,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Dalton Schultz,RECEPTIONS,2.5,2.5,41.2,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Marvin Harrison Jr.,RECEPTIONS,2.5,2.5,46.36,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Austin Ekeler,RECEPTIONS,2.0,2.5,41.36,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jacory Croskey-Merritt,RECEPTIONS,1.5,1.5,51.48,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Dyami Brown,RECEPTIONS,1.5,1.5,51.2,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,C.J. Stroud,PASS_COMP,23.0,23.5,46.49,45.5,3.0
@@ -366,24 +365,24 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Houston Texans @ Washington Commanders,Jayden Daniels,LONGEST_COMP,33.5,33.5,50.2,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jayden Daniels,LONGEST_RUSH,11.5,11.5,49.38,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Jacory Croskey-Merritt,LONGEST_RUSH,10.5,10.5,51.74,45.5,3.0
-2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,LONGEST_RUSH,10.5,10.5,50.41,45.5,3.0
+2026-12-13,Houston Texans @ Washington Commanders,Woody Marks,LONGEST_RUSH,10.5,10.5,51.44,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,C.J. Stroud,LONGEST_RUSH,8.5,7.5,53.27,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Austin Ekeler,LONGEST_RUSH,6.5,7.5,46.94,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Rachaad White,LONGEST_RUSH,4.5,4.5,50.0,45.5,3.0
 2026-12-13,Houston Texans @ Washington Commanders,Emari Demercado,LONGEST_RUSH,4.5,4.5,50.0,45.5,3.0
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,DeVonta Smith,REC_YDS,70.5,69.0,50.11,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Tyler Warren,REC_YDS,39.5,38.5,49.89,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,DeVonta Smith,REC_YDS,69.5,68.5,50.21,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Tyler Warren,REC_YDS,39.5,38.5,49.79,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Makai Lemon,REC_YDS,35.5,36.5,50.11,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Darius Cooper,REC_YDS,27.5,27.5,50.31,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Laquon Treadwell,REC_YDS,19.5,19.0,50.11,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Anthony Gould,REC_YDS,18.5,18.5,50.0,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Darius Cooper,REC_YDS,27.5,27.5,49.79,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Anthony Gould,REC_YDS,18.5,19.0,50.0,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Laquon Treadwell,REC_YDS,18.5,19.0,50.11,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Jonathan Taylor,REC_YDS,17.5,17.5,49.69,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Eli Stowers,REC_YDS,14.5,15.0,50.42,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Eli Stowers,REC_YDS,15.5,15.5,49.53,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Ashton Dulin,REC_YDS,13.5,14.0,49.58,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Deion Burks,REC_YDS,10.5,11.0,49.89,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Deion Burks,REC_YDS,11.5,11.0,49.89,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Saquon Barkley,REC_YDS,6.5,6.0,50.58,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Zach Ertz,REC_YDS,5.5,5.5,50.0,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Will Shipley,REC_YDS,5.5,5.5,50.0,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Zach Ertz,REC_YDS,4.5,4.5,50.0,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Will Shipley,REC_YDS,4.5,4.5,50.0,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Quez Watkins,REC_YDS,4.5,4.5,50.0,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Jonathan Taylor,RUSH_YDS,78.5,78.0,50.21,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Saquon Barkley,RUSH_YDS,57.5,57.0,49.69,42.5,-2.5
@@ -394,14 +393,13 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,DJ Giddens,RUSH_YDS,6.5,6.5,50.0,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Jonathan Taylor,RUSH_ATT,18.5,18.5,49.38,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Saquon Barkley,RUSH_ATT,14.0,13.5,53.31,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Anthony Richardson,RUSH_ATT,9.0,9.5,45.53,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Anthony Richardson,RUSH_ATT,9.0,9.5,44.68,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Joe Milton,RUSH_ATT,5.0,5.5,45.33,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Joe Milton,PASS_ATT,29.5,29.5,51.04,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Anthony Richardson,PASS_ATT,27.0,26.5,50.83,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,DeVonta Smith,RECEPTIONS,5.5,5.5,46.97,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Tyler Warren,RECEPTIONS,4.0,4.5,45.38,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Makai Lemon,RECEPTIONS,3.5,3.5,45.75,42.5,-2.5
-2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Jonathan Taylor,RECEPTIONS,2.5,2.5,51.84,42.5,-2.5
+2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Jonathan Taylor,RECEPTIONS,2.5,2.5,52.3,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Eli Stowers,RECEPTIONS,1.5,1.5,52.97,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Joe Milton,PASS_COMP,18.0,18.5,46.28,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Anthony Richardson,PASS_COMP,15.0,15.5,50.31,42.5,-2.5
@@ -413,22 +411,22 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Joe Milton,LONGEST_RUSH,9.5,9.5,52.15,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,Will Shipley,LONGEST_RUSH,6.5,6.5,50.0,42.5,-2.5
 2026-12-13,Indianapolis Colts @ Philadelphia Eagles,DJ Giddens,LONGEST_RUSH,4.5,4.5,50.0,42.5,-2.5
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Brock Bowers,REC_YDS,64.5,65.0,50.11,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ladd McConkey,REC_YDS,54.5,55.5,50.21,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Brock Bowers,REC_YDS,64.5,65.0,50.0,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ladd McConkey,REC_YDS,55.5,56.0,49.79,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Tre Harris,REC_YDS,29.5,29.5,49.79,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Tre Tucker,REC_YDS,29.5,30.0,49.89,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ashton Jeanty,REC_YDS,25.5,26.0,50.21,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Michael Mayer,REC_YDS,23.5,23.5,50.31,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Quentin Johnston,REC_YDS,20.5,21.5,50.21,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Tre Tucker,REC_YDS,29.5,30.0,49.69,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ashton Jeanty,REC_YDS,26.5,26.0,49.89,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Michael Mayer,REC_YDS,23.5,23.5,50.0,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Quentin Johnston,REC_YDS,22.5,21.5,50.21,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,David Njoku,REC_YDS,19.5,20.0,49.89,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Jack Bech,REC_YDS,12.5,12.0,50.11,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Keaton Mitchell,REC_YDS,10.5,11.0,50.64,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Jalen Nailor,REC_YDS,8.5,9.0,49.89,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Jalen Nailor,REC_YDS,8.5,9.0,49.42,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Omarion Hampton,REC_YDS,7.5,7.0,49.22,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Charlie Kolar,REC_YDS,6.5,7.0,50.31,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Omarion Hampton,RUSH_YDS,70.5,70.5,49.89,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ashton Jeanty,RUSH_YDS,43.5,43.0,50.0,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Mike Washington Jr.,RUSH_YDS,29.5,30.0,49.79,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Mike Washington Jr.,RUSH_YDS,30.5,30.0,49.79,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Justin Herbert,RUSH_YDS,24.5,25.0,50.42,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Fernando Mendoza,RUSH_YDS,17.5,18.0,49.48,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Keaton Mitchell,RUSH_YDS,11.5,11.5,49.79,43.5,-3.0
@@ -439,19 +437,19 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Justin Herbert,PASS_ATT,28.5,28.5,50.62,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Fernando Mendoza,PASS_ATT,28.5,28.5,51.04,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ladd McConkey,RECEPTIONS,4.5,4.5,48.48,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ashton Jeanty,RECEPTIONS,3.5,3.5,46.77,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,David Njoku,RECEPTIONS,2.5,2.5,47.95,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Tre Tucker,RECEPTIONS,2.5,2.5,47.38,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Michael Mayer,RECEPTIONS,2.5,2.5,53.85,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Michael Mayer,RECEPTIONS,2.5,2.5,53.39,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Keaton Mitchell,RECEPTIONS,2.0,1.5,62.16,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Jack Bech,RECEPTIONS,1.5,1.5,48.45,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Mike Washington Jr.,RECEPTIONS,0.5,0.5,50.0,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Cameron Dicker,FG_MADE,1.5,1.5,52.3,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Justin Herbert,PASS_COMP,18.5,18.5,47.91,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Fernando Mendoza,PASS_COMP,18.0,18.5,49.79,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Justin Herbert,LONGEST_COMP,34.5,34.5,49.9,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Fernando Mendoza,LONGEST_COMP,34.5,34.5,50.1,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Omarion Hampton,LONGEST_RUSH,15.5,15.5,50.2,43.5,-3.0
-2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Justin Herbert,LONGEST_RUSH,11.5,11.5,49.59,43.5,-3.0
+2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Justin Herbert,LONGEST_RUSH,11.5,11.5,50.31,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Ashton Jeanty,LONGEST_RUSH,11.5,11.5,52.98,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Fernando Mendoza,LONGEST_RUSH,10.5,10.5,47.85,43.5,-3.0
 2026-12-13,Los Angeles Chargers @ Las Vegas Raiders,Mike Washington Jr.,LONGEST_RUSH,10.5,10.5,51.23,43.5,-3.0
@@ -464,22 +462,22 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Tyler Higbee,REC_YDS,28.5,28.0,49.89,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Deebo Samuel,REC_YDS,27.5,28.5,50.0,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Colby Parkinson,REC_YDS,21.5,21.5,50.21,46.5,-5.5
-2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyren Williams,REC_YDS,16.5,16.0,50.42,46.5,-5.5
+2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyren Williams,REC_YDS,16.5,16.0,50.52,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Blake Corum,REC_YDS,15.5,15.0,50.42,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Max Klare,REC_YDS,10.5,10.0,49.89,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Jordan Watkins,REC_YDS,9.5,9.5,50.11,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,CJ Daniels,REC_YDS,6.5,7.0,49.69,46.5,-5.5
-2026-12-13,Los Angeles Rams @ San Francisco 49ers,Xavier Smith,REC_YDS,5.5,5.0,49.48,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Tutu Atwell,REC_YDS,5.5,6.0,49.06,46.5,-5.5
+2026-12-13,Los Angeles Rams @ San Francisco 49ers,Xavier Smith,REC_YDS,4.5,4.5,50.47,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyle Juszczyk,REC_YDS,3.5,3.5,50.0,46.5,-5.5
-2026-12-13,Los Angeles Rams @ San Francisco 49ers,Blake Corum,RUSH_YDS,76.5,77.0,50.0,46.5,-5.5
+2026-12-13,Los Angeles Rams @ San Francisco 49ers,Blake Corum,RUSH_YDS,76.5,77.5,49.89,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Christian McCaffrey,RUSH_YDS,58.5,55.5,50.21,46.5,-5.5
-2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyren Williams,RUSH_YDS,22.5,22.5,50.31,46.5,-5.5
+2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyren Williams,RUSH_YDS,22.5,22.5,49.89,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kaelon Black,RUSH_YDS,19.5,20.5,50.11,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Brock Purdy,RUSH_YDS,16.0,17.5,50.0,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Deebo Samuel,RUSH_YDS,11.5,11.0,49.36,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Matthew Stafford,RUSH_YDS,0.5,0.5,48.06,46.5,-5.5
-2026-12-13,Los Angeles Rams @ San Francisco 49ers,Blake Corum,RUSH_ATT,18.0,18.5,46.9,46.5,-5.5
+2026-12-13,Los Angeles Rams @ San Francisco 49ers,Blake Corum,RUSH_ATT,18.0,18.5,47.61,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Christian McCaffrey,RUSH_ATT,15.0,14.5,50.42,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyren Williams,RUSH_ATT,6.5,6.5,47.4,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Brock Purdy,RUSH_ATT,4.0,3.5,55.25,46.5,-5.5
@@ -499,36 +497,36 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Blake Corum,LONGEST_RUSH,14.5,14.5,50.1,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Christian McCaffrey,LONGEST_RUSH,13.5,13.5,47.94,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Brock Purdy,LONGEST_RUSH,10.5,10.5,47.85,46.5,-5.5
-2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyren Williams,LONGEST_RUSH,8.5,8.5,47.44,46.5,-5.5
+2026-12-13,Los Angeles Rams @ San Francisco 49ers,Kyren Williams,LONGEST_RUSH,8.5,8.5,46.73,46.5,-5.5
 2026-12-13,Los Angeles Rams @ San Francisco 49ers,Matthew Stafford,LONGEST_RUSH,0.5,0.5,48.77,46.5,-5.5
 2026-12-13,New York Giants @ Seattle Seahawks,Jaxon Smith-Njigba,REC_YDS,99.5,101.0,49.79,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Malik Nabers,REC_YDS,62.5,61.5,49.89,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Isaiah Likely,REC_YDS,45.5,46.0,49.79,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Malachi Fields,REC_YDS,31.5,31.5,49.89,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Malik Nabers,REC_YDS,62.5,62.0,49.69,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Isaiah Likely,REC_YDS,45.5,45.0,50.26,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Malachi Fields,REC_YDS,31.5,32.0,49.69,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,AJ Barner,REC_YDS,23.5,23.0,49.79,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Cooper Kupp,REC_YDS,20.5,20.0,50.11,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Rashid Shaheed,REC_YDS,18.5,18.5,49.69,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Darnell Mooney,REC_YDS,16.5,17.0,49.69,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Darnell Mooney,REC_YDS,16.5,17.0,50.21,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Zach Charbonnet,REC_YDS,12.5,13.0,50.42,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Cam Skattebo,REC_YDS,9.5,9.5,49.22,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Cam Skattebo,REC_YDS,9.5,9.5,49.69,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Tyrone Tracy Jr.,REC_YDS,7.5,7.5,50.0,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Tory Horton,REC_YDS,5.5,5.5,49.69,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Zach Charbonnet,RUSH_YDS,74.5,73.5,50.21,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Zach Charbonnet,RUSH_YDS,74.5,74.5,49.89,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Cam Skattebo,RUSH_YDS,34.5,34.5,49.48,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Emanuel Wilson,RUSH_YDS,24.5,24.5,50.21,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Emanuel Wilson,RUSH_YDS,24.5,25.0,49.58,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Tyrone Tracy Jr.,RUSH_YDS,14.5,15.0,49.84,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,J.J. McCarthy,RUSH_YDS,14.0,13.5,50.0,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Sam Darnold,RUSH_YDS,8.5,8.5,48.38,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Zach Charbonnet,RUSH_ATT,17.5,17.5,51.46,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Cam Skattebo,RUSH_ATT,11.5,11.5,47.61,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Tyrone Tracy Jr.,RUSH_ATT,4.5,4.5,50.0,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,AJ Barner,RUSH_ATT,0.5,0.5,51.25,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,J.J. McCarthy,PASS_ATT,32.5,32.5,48.03,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Sam Darnold,PASS_ATT,29.5,29.5,50.83,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Jaxon Smith-Njigba,RECEPTIONS,7.0,7.0,48.86,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Malik Nabers,RECEPTIONS,5.5,5.5,47.86,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Isaiah Likely,RECEPTIONS,4.5,4.5,49.25,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Malik Nabers,RECEPTIONS,5.5,5.5,48.33,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Isaiah Likely,RECEPTIONS,4.5,4.5,48.27,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Zach Charbonnet,RECEPTIONS,2.5,2.5,42.29,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Malachi Fields,RECEPTIONS,2.5,2.5,45.23,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Malachi Fields,RECEPTIONS,2.5,2.5,45.67,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Cooper Kupp,RECEPTIONS,2.0,2.5,37.73,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Darnell Mooney,RECEPTIONS,1.5,1.5,48.83,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Emanuel Wilson,RECEPTIONS,0.5,0.5,50.0,40.5,-8.5
@@ -536,50 +534,49 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,New York Giants @ Seattle Seahawks,J.J. McCarthy,PASS_COMP,17.0,17.5,50.21,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Sam Darnold,LONGEST_COMP,35.5,35.5,50.0,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,J.J. McCarthy,LONGEST_COMP,33.5,33.5,49.69,40.5,-8.5
-2026-12-13,New York Giants @ Seattle Seahawks,Zach Charbonnet,LONGEST_RUSH,15.5,15.5,50.41,40.5,-8.5
+2026-12-13,New York Giants @ Seattle Seahawks,Zach Charbonnet,LONGEST_RUSH,15.5,15.5,51.23,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Cam Skattebo,LONGEST_RUSH,10.5,10.5,49.69,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,J.J. McCarthy,LONGEST_RUSH,8.5,8.5,50.1,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Emanuel Wilson,LONGEST_RUSH,8.5,8.5,50.0,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Tyrone Tracy Jr.,LONGEST_RUSH,7.5,7.5,50.0,40.5,-8.5
 2026-12-13,New York Giants @ Seattle Seahawks,Sam Darnold,LONGEST_RUSH,5.5,5.5,50.62,40.5,-8.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Christian Watson,REC_YDS,72.5,73.0,50.11,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Matthew Golden,REC_YDS,70.5,71.0,50.21,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Christian Watson,REC_YDS,72.5,73.0,50.21,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Matthew Golden,REC_YDS,70.5,71.5,50.11,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,DJ Moore,REC_YDS,51.5,51.0,49.89,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Khalil Shakir,REC_YDS,41.5,43.5,49.79,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Dalton Kincaid,REC_YDS,37.5,38.0,50.31,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Khalil Shakir,REC_YDS,41.5,43.5,49.69,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Dalton Kincaid,REC_YDS,37.5,38.5,49.79,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Tucker Kraft,REC_YDS,32.5,32.0,50.11,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,REC_YDS,19.5,19.0,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Ty Johnson,REC_YDS,15.5,15.5,49.89,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Keon Coleman,REC_YDS,14.5,15.0,49.79,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Keon Coleman,REC_YDS,14.5,15.0,50.21,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Savion Williams,REC_YDS,13.5,13.0,50.52,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Dawson Knox,REC_YDS,11.5,11.5,49.69,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Dawson Knox,REC_YDS,11.5,11.0,50.58,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Chris Brooks,REC_YDS,8.5,8.5,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,REC_YDS,7.5,7.0,49.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Tyrell Shavers,REC_YDS,4.5,4.5,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Bo Melton,REC_YDS,4.5,4.5,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,RUSH_YDS,93.5,94.5,49.89,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RUSH_YDS,55.5,55.0,50.31,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,RUSH_YDS,31.5,31.5,50.31,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,RUSH_YDS,31.5,31.5,50.42,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Chris Brooks,RUSH_YDS,6.5,6.5,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Kaleb Johnson,RUSH_YDS,6.5,6.5,49.58,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Savion Williams,RUSH_YDS,4.5,4.5,48.38,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ray Davis,RUSH_YDS,4.5,4.5,49.11,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Ray Davis,RUSH_YDS,4.5,4.5,49.58,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,RUSH_YDS,2.5,2.5,49.69,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Ty Johnson,RUSH_YDS,2.5,2.5,47.91,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,RUSH_ATT,20.0,20.5,50.42,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,RUSH_ATT,20.0,20.5,51.04,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RUSH_ATT,16.0,16.5,47.4,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,RUSH_ATT,6.5,6.5,52.89,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,RUSH_ATT,1.5,1.5,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Ray Davis,RUSH_ATT,1.5,1.5,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,PASS_ATT,35.5,35.5,48.54,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,PASS_ATT,29.5,29.5,49.38,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Matthew Golden,RECEPTIONS,5.0,5.0,50.77,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,Matthew Golden,RECEPTIONS,5.0,5.5,43.37,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Christian Watson,RECEPTIONS,4.5,4.5,50.11,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,DJ Moore,RECEPTIONS,4.0,4.5,42.22,50.5,2.5
+2026-12-13,Buffalo Bills @ Green Bay Packers,DJ Moore,RECEPTIONS,4.0,4.5,42.11,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RECEPTIONS,3.0,3.5,42.21,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Dalton Kincaid,RECEPTIONS,3.0,3.5,40.98,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Ty Johnson,RECEPTIONS,2.0,2.0,49.25,50.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Chris Brooks,RECEPTIONS,1.5,1.5,50.0,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Savion Williams,RECEPTIONS,1.5,1.5,51.3,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Trey Smack,FG_MADE,1.5,1.5,49.17,50.5,2.5
 2026-12-13,Buffalo Bills @ Green Bay Packers,Tyler Bass,FG_MADE,1.5,1.5,54.86,50.5,2.5
@@ -602,15 +599,15 @@ FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPR
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Pat Freiermuth,REC_YDS,20.5,20.5,49.69,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Germie Bernard,REC_YDS,19.5,19.5,50.31,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,REC_YDS,18.5,18.0,49.64,37.5,-6.5
+2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Travis Hunter,REC_YDS,15.5,15.0,49.89,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Brian Thomas Jr,REC_YDS,15.5,15.5,50.11,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Travis Hunter,REC_YDS,14.5,15.0,49.89,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Darnell Washington,REC_YDS,12.5,12.5,50.0,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Michael Pittman Jr.,REC_YDS,12.5,12.5,50.0,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,REC_YDS,12.5,12.5,50.0,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Nate Boerkircher,REC_YDS,9.5,10.0,50.21,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,REC_YDS,7.5,7.5,50.52,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,RUSH_YDS,57.5,57.5,49.89,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,RUSH_YDS,50.5,50.5,50.0,37.5,-6.5
+2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,RUSH_YDS,49.5,49.5,50.0,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,RUSH_YDS,30.5,30.5,50.11,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,RUSH_YDS,9.5,10.0,49.48,37.5,-6.5
 2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Travis Hunter,RUSH_YDS,5.5,5.5,50.0,37.5,-6.5
