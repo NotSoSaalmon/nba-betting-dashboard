@@ -575,10 +575,15 @@ with tab_nfl:
                 slip_rows.append(sr)
             nfl_slip = pd.DataFrame(slip_rows)
             if len(nfl_slip) >= 2:
-                n_l = 3 if len(nfl_slip) >= 3 else 2
-                fmt_l = "3-Man Power (5x • Consistency)" if n_l == 3 else "2-Man Power (3x • Consistency)"
-                st.subheader(f"🎟️ Recommended NFL Slip ({fmt_l})")
-                st.dataframe(nfl_slip.head(n_l).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
+                st.subheader("🎟️ Recommended NFL Slips (Choose Your Format)")
+                st.markdown("**1️⃣ 2-Man Power (3x • Highest Consistency)**")
+                st.dataframe(nfl_slip.head(2).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
+                if len(nfl_slip) >= 4:
+                    st.markdown("**2️⃣ 4-Man Power (10x • High-Payout Sniper)**")
+                    st.dataframe(nfl_slip.head(4).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
+                if len(nfl_slip) >= 6:
+                    st.markdown("**3️⃣ 6-Man Flex (25x • Max +EV Ceiling)**")
+                    st.dataframe(nfl_slip.head(6).drop(columns=["_prob", "_has_book", "_edge_rank"]), use_container_width=True, hide_index=True)
 
             # 2. 🔥 Book Edge Discrepancies (Sorted Top-Down by Biggest Discrepancy)
             book_nfl = ndf[ndf["_has_book"] == 1].sort_values(by="_edge_rank", ascending=False)
