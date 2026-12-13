@@ -114,12 +114,12 @@ if __name__ == "__main__":
             mkt_line = round(sum(x[0] for x in s_list) / len(s_list), 2) if s_list else line_val
             sh_over = round(sum(x[1] for x in s_list) / len(s_list), 2) if s_list else 50.0
             rows.append({
-                "FETCH_DATE": today_cst, "GAME": f"{away} @ {home}", "PLAYER_NAME": pname,
+                "FETCH_DATE": today_cst, "COMMENCE_TIME": datetime.fromisoformat(str(ev.get("commence_time", "")).replace("Z", "+00:00")).astimezone(tz).strftime("%Y-%m-%d %H:%M") if ev.get("commence_time") else "", "GAME": f"{away} @ {home}", "PLAYER_NAME": pname,
                 "STAT": st_code, "LINE": line_val, "MARKET_LINE": mkt_line,
                 "SHARP_OVER_PROB": sh_over, "GAME_TOTAL": game_total, "SPREAD": home_spread
             })
 
-    out_df = pd.DataFrame(rows, columns=["FETCH_DATE", "GAME", "PLAYER_NAME", "STAT", "LINE", "MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
+    out_df = pd.DataFrame(rows, columns=["FETCH_DATE", "COMMENCE_TIME", "GAME", "PLAYER_NAME", "STAT", "LINE", "MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
     out_df.to_csv("/Users/rasheedwhiters/nba_project/nfl_live_odds.csv", index=False)
     print(f"✅ Saved {len(out_df)} cross-book NFL lines across {out_df['STAT'].nunique() if not out_df.empty else 0} categories!")
     if not out_df.empty:

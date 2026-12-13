@@ -73,6 +73,18 @@ st.title("🏆 NBA & NFL Pro Betting Dashboard")
 
 
 
+
+def is_unstarted_cst(val):
+    s_v = str(val or "").strip()
+    if not s_v or s_v.lower() in ["nan", "none", ""]:
+        return True
+    try:
+        tz_c = ZoneInfo("America/Chicago")
+        dt = datetime.fromisoformat(s_v.replace("Z", "+00:00")).astimezone(tz_c) if "T" in s_v else datetime.strptime(s_v[:16], "%Y-%m-%d %H:%M").replace(tzinfo=tz_c)
+        return dt > datetime.now(tz_c)
+    except Exception:
+        return True
+
 def calc_slip_hit_summary(probs_list, slip_size):
     ps = [float(x) / 100.0 for x in probs_list[:slip_size]]
     if not ps:
@@ -183,6 +195,8 @@ with tab_nba:
             if ra_synthetic:
                 odds_df = pd.concat([odds_df, pd.DataFrame(ra_synthetic)], ignore_index=True)
 
+        if "COMMENCE_TIME" in odds_df.columns:
+            odds_df = odds_df[odds_df["COMMENCE_TIME"].apply(is_unstarted_cst)]
         for _, row in odds_df.iterrows():
             p_name = row["PLAYER_NAME"]
             if p_name in out_players_set:
@@ -414,6 +428,8 @@ with tab_nfl:
         p_col = "PLAYER_NAME" if "PLAYER_NAME" in nfl_logs.columns else "player_display_name"
 
         nfl_rows = []
+        if "COMMENCE_TIME" in nfl_odds.columns:
+            nfl_odds = nfl_odds[nfl_odds["COMMENCE_TIME"].apply(is_unstarted_cst)]
         for _, orow in nfl_odds.iterrows():
             p_name = str(orow["PLAYER_NAME"]).strip()
             r_info = roles_map.get(p_name.lower())

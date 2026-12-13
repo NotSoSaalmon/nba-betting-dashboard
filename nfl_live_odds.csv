@@ -1,90 +1,90 @@
-FETCH_DATE,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPREAD
-2026-12-13,Buffalo Bills @ Green Bay Packers,Christian Watson,REC_YDS,72.5,73.0,49.79,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Matthew Golden,REC_YDS,70.5,72.0,49.89,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,DJ Moore,REC_YDS,51.5,51.5,49.79,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Khalil Shakir,REC_YDS,41.5,43.0,50.31,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Dalton Kincaid,REC_YDS,36.5,35.5,50.31,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Tucker Kraft,REC_YDS,32.5,32.0,49.69,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,REC_YDS,19.5,19.0,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ty Johnson,REC_YDS,15.5,15.5,49.89,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Keon Coleman,REC_YDS,15.5,15.0,49.79,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Savion Williams,REC_YDS,13.5,13.5,50.36,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Dawson Knox,REC_YDS,11.5,11.0,50.2,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Chris Brooks,REC_YDS,8.5,8.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,REC_YDS,6.5,6.5,51.68,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Tyrell Shavers,REC_YDS,4.5,4.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Bo Melton,REC_YDS,4.5,4.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,RUSH_YDS,95.5,94.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RUSH_YDS,55.5,55.0,49.89,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,RUSH_YDS,31.5,31.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Chris Brooks,RUSH_YDS,6.5,6.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Kaleb Johnson,RUSH_YDS,6.5,6.5,49.58,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ray Davis,RUSH_YDS,4.5,4.5,49.53,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Savion Williams,RUSH_YDS,3.5,4.0,48.7,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,RUSH_YDS,2.5,2.5,49.69,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ty Johnson,RUSH_YDS,2.5,2.5,48.38,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,RUSH_ATT,20.5,20.5,50.62,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RUSH_ATT,16.0,15.5,51.97,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,RUSH_ATT,6.5,6.5,51.76,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,RUSH_ATT,1.5,1.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ray Davis,RUSH_ATT,1.5,1.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,PASS_ATT,35.5,35.5,48.54,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,PASS_ATT,29.5,29.5,48.54,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Matthew Golden,RECEPTIONS,5.0,5.5,43.8,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Christian Watson,RECEPTIONS,4.5,4.5,50.11,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,DJ Moore,RECEPTIONS,4.0,4.5,42.11,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RECEPTIONS,3.0,3.5,42.21,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Dalton Kincaid,RECEPTIONS,3.0,3.0,50.77,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ty Johnson,RECEPTIONS,2.0,2.0,48.76,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Savion Williams,RECEPTIONS,1.5,1.5,52.86,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Trey Smack,FG_MADE,1.5,1.5,49.17,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Tyler Bass,FG_MADE,1.5,1.5,54.59,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,PASS_COMP,22.5,22.5,51.46,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,PASS_COMP,20.5,20.5,48.96,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,LONGEST_COMP,40.5,40.5,50.41,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,LONGEST_COMP,37.5,37.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,James Cook,LONGEST_RUSH,17.5,17.5,48.56,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Allen,LONGEST_RUSH,13.5,14.5,48.15,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Josh Jacobs,LONGEST_RUSH,10.5,10.5,51.64,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Chris Brooks,LONGEST_RUSH,4.5,4.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ray Davis,LONGEST_RUSH,3.5,3.5,50.0,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Jordan Love,LONGEST_RUSH,2.5,2.5,49.18,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Kaleb Johnson,LONGEST_RUSH,2.5,2.5,48.97,51.5,2.5
-2026-12-13,Buffalo Bills @ Green Bay Packers,Ty Johnson,LONGEST_RUSH,1.5,1.5,50.0,51.5,2.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Jakobi Meyers,REC_YDS,53.5,53.0,50.11,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,DK Metcalf,REC_YDS,41.5,41.0,50.31,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Josh Cameron,REC_YDS,37.5,37.0,50.31,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Brenton Strange,REC_YDS,33.5,33.0,50.31,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Pat Freiermuth,REC_YDS,20.5,20.5,50.11,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Germie Bernard,REC_YDS,19.5,19.5,50.42,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,REC_YDS,17.5,18.0,49.69,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Brian Thomas Jr,REC_YDS,15.5,15.5,50.11,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Travis Hunter,REC_YDS,14.5,15.0,49.53,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Darnell Washington,REC_YDS,12.5,12.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Michael Pittman Jr.,REC_YDS,12.5,12.5,50.52,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,REC_YDS,12.5,12.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Nate Boerkircher,REC_YDS,9.5,10.0,49.64,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,REC_YDS,7.5,7.5,50.52,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,LeQuint Allen Jr.,REC_YDS,2.5,2.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,RUSH_YDS,54.5,54.5,50.31,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,RUSH_YDS,50.5,50.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,RUSH_YDS,30.5,30.5,50.11,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,RUSH_YDS,9.5,9.5,50.58,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Travis Hunter,RUSH_YDS,5.5,5.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,RUSH_YDS,4.5,4.5,50.52,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,RUSH_ATT,7.5,7.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,PASS_ATT,33.0,33.5,48.75,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,PASS_ATT,30.5,30.5,49.38,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,RECEPTIONS,2.5,2.5,51.9,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,RECEPTIONS,1.5,1.5,52.25,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Brian Thomas Jr,RECEPTIONS,1.5,1.5,47.39,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Chris Boswell,FG_MADE,1.5,1.5,46.2,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,PASS_COMP,20.0,19.5,52.09,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,PASS_COMP,17.5,17.5,52.39,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,LONGEST_COMP,34.5,34.5,51.03,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,LONGEST_COMP,31.5,31.5,50.31,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,LONGEST_RUSH,13.5,13.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,LONGEST_RUSH,11.5,11.5,51.74,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,LONGEST_RUSH,9.5,9.5,51.44,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,LONGEST_RUSH,7.5,7.5,50.0,37.5,-6.5
-2026-12-13,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,LONGEST_RUSH,4.5,4.5,50.0,37.5,-6.5
+FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL,SPREAD
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Christian Watson,REC_YDS,72.5,72.5,50.21,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Matthew Golden,REC_YDS,70.5,72.0,49.89,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,DJ Moore,REC_YDS,51.5,51.5,49.79,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Khalil Shakir,REC_YDS,41.5,43.0,50.31,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Dalton Kincaid,REC_YDS,36.5,35.5,50.31,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Tucker Kraft,REC_YDS,32.5,32.0,49.69,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Jacobs,REC_YDS,19.5,19.0,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Ty Johnson,REC_YDS,15.5,15.5,49.89,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Keon Coleman,REC_YDS,15.5,15.0,49.79,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Savion Williams,REC_YDS,13.5,13.5,50.36,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Dawson Knox,REC_YDS,11.5,11.0,50.2,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Chris Brooks,REC_YDS,8.5,8.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,James Cook,REC_YDS,6.5,6.5,51.68,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Tyrell Shavers,REC_YDS,4.5,4.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Bo Melton,REC_YDS,4.5,4.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,James Cook,RUSH_YDS,95.5,94.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RUSH_YDS,55.5,54.5,50.21,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Allen,RUSH_YDS,31.5,31.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Chris Brooks,RUSH_YDS,6.5,6.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Kaleb Johnson,RUSH_YDS,6.5,6.5,49.58,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Ray Davis,RUSH_YDS,4.5,4.5,49.53,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Savion Williams,RUSH_YDS,3.5,4.0,48.7,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Jordan Love,RUSH_YDS,2.5,2.5,49.69,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Ty Johnson,RUSH_YDS,2.5,2.5,48.38,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,James Cook,RUSH_ATT,20.5,20.5,50.62,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RUSH_ATT,16.0,15.5,49.9,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Allen,RUSH_ATT,6.5,6.5,51.76,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Jordan Love,RUSH_ATT,1.5,1.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Ray Davis,RUSH_ATT,1.5,1.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Jordan Love,PASS_ATT,35.5,35.5,48.54,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Allen,PASS_ATT,29.5,29.5,48.54,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Matthew Golden,RECEPTIONS,5.0,5.5,43.8,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Christian Watson,RECEPTIONS,4.5,4.5,50.11,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,DJ Moore,RECEPTIONS,4.0,4.5,42.11,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Jacobs,RECEPTIONS,3.0,3.5,42.21,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Dalton Kincaid,RECEPTIONS,3.0,3.0,50.77,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Ty Johnson,RECEPTIONS,2.0,2.0,48.76,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Savion Williams,RECEPTIONS,1.5,1.5,52.86,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Trey Smack,FG_MADE,1.5,1.5,49.17,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Tyler Bass,FG_MADE,1.5,1.5,54.59,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Jordan Love,PASS_COMP,22.5,22.5,51.46,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Allen,PASS_COMP,20.5,20.5,48.96,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Jordan Love,LONGEST_COMP,40.5,40.5,50.41,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Allen,LONGEST_COMP,37.5,37.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,James Cook,LONGEST_RUSH,17.5,17.5,48.56,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Allen,LONGEST_RUSH,13.5,14.5,48.15,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Josh Jacobs,LONGEST_RUSH,10.5,10.5,51.64,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Chris Brooks,LONGEST_RUSH,4.5,4.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Ray Davis,LONGEST_RUSH,3.5,3.5,50.0,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Jordan Love,LONGEST_RUSH,2.5,2.5,49.18,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Kaleb Johnson,LONGEST_RUSH,2.5,2.5,48.97,51.5,2.5
+2026-12-13,2026-12-13 19:20,Buffalo Bills @ Green Bay Packers,Ty Johnson,LONGEST_RUSH,1.5,1.5,50.0,51.5,2.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Jakobi Meyers,REC_YDS,53.5,53.0,50.11,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,DK Metcalf,REC_YDS,41.5,41.0,50.31,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Josh Cameron,REC_YDS,37.5,37.0,50.31,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Brenton Strange,REC_YDS,33.5,33.0,50.31,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Pat Freiermuth,REC_YDS,20.5,20.5,50.11,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Germie Bernard,REC_YDS,19.5,19.5,50.42,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,REC_YDS,17.5,18.0,49.69,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Brian Thomas Jr,REC_YDS,15.5,15.5,50.11,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Travis Hunter,REC_YDS,14.5,15.0,49.53,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Darnell Washington,REC_YDS,12.5,12.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Michael Pittman Jr.,REC_YDS,12.5,12.5,50.52,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,REC_YDS,12.5,12.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Nate Boerkircher,REC_YDS,9.5,10.0,49.64,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,REC_YDS,7.5,7.5,50.52,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,LeQuint Allen Jr.,REC_YDS,2.5,2.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,RUSH_YDS,54.5,54.5,50.31,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,RUSH_YDS,50.5,50.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,RUSH_YDS,30.5,30.5,50.11,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,RUSH_YDS,9.5,9.5,50.58,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Travis Hunter,RUSH_YDS,5.5,5.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,RUSH_YDS,4.5,4.5,50.52,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,RUSH_ATT,7.5,7.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,PASS_ATT,33.0,33.5,48.75,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,PASS_ATT,30.5,30.5,49.38,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,RECEPTIONS,2.5,2.5,51.9,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,RECEPTIONS,1.5,1.5,52.25,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Brian Thomas Jr,RECEPTIONS,1.5,1.5,47.39,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Chris Boswell,FG_MADE,1.5,1.5,46.2,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,PASS_COMP,20.0,19.5,52.09,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,PASS_COMP,17.5,17.5,52.39,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,LONGEST_COMP,34.5,34.5,51.03,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,LONGEST_COMP,31.5,31.5,50.31,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Bhayshul Tuten,LONGEST_RUSH,13.5,13.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Jaylen Warren,LONGEST_RUSH,11.5,11.5,51.74,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Rico Dowdle,LONGEST_RUSH,9.5,9.5,51.44,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Trevor Lawrence,LONGEST_RUSH,7.5,7.5,50.0,37.5,-6.5
+2026-12-13,2026-12-14 19:15,Pittsburgh Steelers @ Jacksonville Jaguars,Mason Rudolph,LONGEST_RUSH,4.5,4.5,50.0,37.5,-6.5
