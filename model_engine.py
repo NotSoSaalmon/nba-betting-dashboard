@@ -113,23 +113,28 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
         tr = t_row.squeeze()
         if stat == "REB" and tr["REB_CHANCES"] > 0:
             expected_reb = tr["REB_CHANCES"] * 0.56
+            baseline = (baseline * 0.70) + (expected_reb * 0.30)
             opp_volume_note = f"{tr['REB_CHANCES']:.1f} Reb Ch/g"
         elif stat == "AST" and tr["POTENTIAL_AST"] > 0:
             expected_ast = tr["POTENTIAL_AST"] * 0.52
+            baseline = (baseline * 0.70) + (expected_ast * 0.30)
             opp_volume_note = f"{tr['POTENTIAL_AST']:.1f} Pot Ast/g"
         elif stat == "PRA" and (tr["REB_CHANCES"] > 0 or tr["POTENTIAL_AST"] > 0):
             opp_volume_note = f"{tr['REB_CHANCES']:.1f} RebCh / {tr['POTENTIAL_AST']:.1f} PotAst"
         elif stat == "RA" and (tr["REB_CHANCES"] > 0 or tr["POTENTIAL_AST"] > 0):
             expected_ra = (tr["REB_CHANCES"] * 0.56) + (tr["POTENTIAL_AST"] * 0.52)
+            baseline = (baseline * 0.70) + (expected_ra * 0.30)
             opp_volume_note = f"{tr['REB_CHANCES']:.1f} RebCh / {tr['POTENTIAL_AST']:.1f} PotAst"
 
     split_df = valid_df[valid_df["MATCHUP"].str.contains("vs." if is_home else "@", na=False)]
     if len(split_df) >= 3:
+        baseline = (baseline * 0.80) + (split_df[stat].mean() * 0.20)
 
     opp_abbr = full_to_abbr.get(opp_name, "")
     if opp_abbr:
         h2h_df = valid_df[valid_df["MATCHUP"].str.contains(opp_abbr, na=False)]
         if len(h2h_df) >= 1:
+            baseline = (baseline * 0.85) + (h2h_df[stat].mean() * 0.15)
 
     adj_pct = 0.0
     opp_row = teams_df[teams_df["TEAM_NAME"] == opp_name]
@@ -207,7 +212,7 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
     if "PF" in valid_df.columns and valid_df["MIN"].sum() > 0:
         pf_per_36 = (valid_df["PF"].sum() / valid_df["MIN"].sum()) * 36.0
         opp_fta_avg = teams_df["OPP_FTA"].mean() if "OPP_FTA" in teams_df.columns else 22.0
-        opp_sub = teams_df[teams_df["TEAM_NAME"] == opp_name]
+        opp_sub = teams_df[teams_df["TEAM_NAME"] == opponent]
         opp_fta_val = next(iter(opp_sub["OPP_FTA"])) if (not opp_sub.empty and "OPP_FTA" in opp_sub.columns) else opp_fta_avg
         if pf_per_36 >= 3.2 and opp_fta_val >= opp_fta_avg * 1.03:
             proj_min *= 0.955
