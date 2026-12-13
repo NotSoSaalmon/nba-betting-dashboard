@@ -154,6 +154,15 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
             if t_v.tail(3).mean() >= t_v.mean() * 1.06: opp_vol_boost = 1.03
             elif t_v.tail(3).mean() <= t_v.mean() * 0.88: opp_vol_boost = 0.96
     base_proj *= opp_vol_boost
+    # Same-Season Head-to-Head (H2H) Rematch History (18% weight when player already faced opp_team in 2026)
+    h2h_tag = ""
+    if opp_team and "OPPONENT" in cols and stat_code != "ANYTIME_TD":
+        h2h_sub = df[df[cols["OPPONENT"]].astype(str).str.upper().str.strip() == str(opp_team).upper().strip()]
+        h2h_vals = pd.to_numeric(h2h_sub[scol], errors="coerce").dropna()
+        if not h2h_vals.empty:
+            h2h_avg = round(float(h2h_vals.mean()), 1)
+            base_proj = (base_proj * 0.82) + (h2h_avg * 0.18)
+            h2h_tag = f"⚔️ H2H: {h2h_avg}" 
     role_str = role_info.get("role", "")
     pos_key = next((p for p in ["QB", "RB", "WR", "TE", "K"] if role_str.startswith(p)), "")
 
@@ -213,6 +222,7 @@ def project_nfl_player_stat(p_logs, stat_code, line_val, role_info, game_total=4
     elif dvp_mult <= 0.94: note_parts.append(f"🔴 Tough {pos_key} DvP")
     if usage_mult > 1.0: note_parts.append("📈 Injury Usage Boost")
     if weather_tag: note_parts.append(weather_tag)
+    if h2h_tag: note_parts.append(h2h_tag)
     if role_info.get("backup_qb_active"): note_parts.append("⚠️ QB2 Starting")
 
     return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Role": role_str, "Note": " | ".join(note_parts)}
