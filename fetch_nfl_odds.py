@@ -1,3 +1,4 @@
+from datetime import timezone
 import os, requests, pandas as pd, tomllib
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -43,7 +44,10 @@ if __name__ == "__main__":
     print(f"Found {len(events)} NFL events. Pulling all open prop categories...")
 
     rows = []
-    for ev in events[:16]:
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # STRICT_UNSTARTED_FILTER
+    upcoming_evs = [e for e in events if str(e.get("commence_time", "")) > now_iso]
+    for ev in upcoming_evs[:16]:
         eid = ev["id"]
         home, away = ev.get("home_team", ""), ev.get("away_team", "")
         game_total, home_spread = 45.5, 0.0
