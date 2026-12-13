@@ -561,10 +561,12 @@ with tab_nfl:
         else:
             ndf = pd.DataFrame(nfl_rows).sort_values(by=["_has_book", "_prob"], ascending=[False, False])
 
-            # 1. Recommended NFL Consistency Slip (2-Man / 3-Man Power, >= 60.0% Win Prob, max 1 per team)
-            cand_nfl = ndf[ndf["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
+            # 1. Recommended NFL Consistency Slip (2-Man / 3-Man Power, >= 61.5% Win Prob, proven 60%+ core stats or Sharp Book Edge, max 1 per team)
+            noisy_stats = {"REC_YDS", "PASS_ATT", "PASS_COMP"}
+            verified_ndf = ndf[(~ndf["Stat"].isin(noisy_stats)) | (ndf["_has_book"] == 1)]
+            cand_nfl = verified_ndf[verified_ndf["_prob"] >= 61.5].drop_duplicates(subset=["Player"])
             if len(cand_nfl) < 2:
-                cand_nfl = ndf[ndf["_prob"] >= 57.8].drop_duplicates(subset=["Player"])
+                cand_nfl = verified_ndf[verified_ndf["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
             slip_rows, tm_seen = [], set()
             for _, sr in cand_nfl.iterrows():
                 if sr["Team"] in tm_seen:
