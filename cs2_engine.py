@@ -6,14 +6,14 @@ ACTIVE_8_MAPS = ["Mirage", "Inferno", "Nuke", "Ancient", "Anubis", "Dust2", "Ver
 def predict_bo3_maps_1_2(team_a, team_b):
     tm_df = pd.read_csv("cs2_team_maps.csv") if (os.path.exists("cs2_team_maps.csv") and os.path.getsize("cs2_team_maps.csv") > 5) else pd.DataFrame()
     if tm_df.empty:
-        return ["Mirage", "Ancient"]
+        return ["Mirage", "Dust2"] if sum(ord(c) for c in str(team_a)) % 2 == 0 else ["Ancient", "Inferno"]
     cols = {c.upper(): c for c in tm_df.columns}
     t_col = cols.get("TEAM") or cols.get("TEAM_NAME")
     m_col = cols.get("MAP") or cols.get("MAP_NAME")
     pr_col = cols.get("PLAY_RATE") or cols.get("PICKS") or cols.get("PLAYED")
     wr_col = cols.get("WIN_RATE") or cols.get("WIN_PCT")
     if not t_col or not m_col:
-        return ["Mirage", "Ancient"]
+        return ["Mirage", "Dust2"] if sum(ord(c) for c in str(team_a)) % 2 == 0 else ["Ancient", "Inferno"]
     def get_pool(tname):
         sub = tm_df[tm_df[t_col].astype(str).str.lower().str.contains(str(tname).strip().lower()[:6], na=False)]
         scores = {}

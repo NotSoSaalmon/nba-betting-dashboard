@@ -1,6 +1,6 @@
 from datetime import timedelta
 from esports_engine import project_lol_prop, project_valorant_prop
-from cs2_engine import calculate_cs2_projection, predict_bo3_veto, ACTIVE_MAPS
+from cs2_engine import predict_bo3_maps_1_2, get_player_predicted_maps_multiplier, calculate_cs2_projection, predict_bo3_veto, ACTIVE_MAPS
 import os
 import json
 import streamlit as st
