@@ -111,6 +111,10 @@ def render_sport_wl_banner(sport_code, icon_title):
     if "SPORT" not in _ph.columns:
         _ph["SPORT"] = "NBA"
     _sub = _ph[(_ph["SPORT"] == sport_code) & (_ph["Result"].astype(str).str.upper().isin(["WIN", "LOSS"]))] if "Result" in _ph.columns else pd.DataFrame()
+    if not _sub.empty and "Win Prob %" in _sub.columns:
+        _sub_60 = _sub[pd.to_numeric(_sub["Win Prob %"], errors="coerce").fillna(60.0) >= 60.0]
+        if not _sub_60.empty:
+            _sub = _sub_60
     if _sub.empty:
         st.caption(f"{icon_title} **Track Record:** 0W - 0L (Tracking starts with next graded slate)")
         return
