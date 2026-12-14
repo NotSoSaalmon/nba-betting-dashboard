@@ -126,6 +126,25 @@ def render_sport_wl_banner(sport_code, icon_title):
             st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
         st.dataframe(pd.DataFrame(st_rows), use_container_width=True, hide_index=True)
 
+
+col_ref1, col_ref2 = st.columns([1.4, 3.6])
+with col_ref1:
+    if st.button("🔄 Refresh All Models & Odds", use_container_width=True):
+        import sys, subprocess
+        with st.spinner("Pulling fresh NBA, NFL & Esports odds and recalculating projections..."):
+            for script_nm in ["fetch_odds.py", "fetch_nfl_odds.py", "fetch_pandascore_vetoes.py"]:
+                if os.path.exists(script_nm):
+                    subprocess.run([sys.executable, script_nm], timeout=60)
+            if sys.platform == "darwin":
+                for esp_script in ["fetch_cs2_chrome.py", "fetch_esports_chrome.py"]:
+                    if os.path.exists(esp_script):
+                        subprocess.run([sys.executable, esp_script], timeout=45)
+        st.cache_data.clear()
+        st.success("✅ All models & live odds refreshed!")
+        st.rerun()
+with col_ref2:
+    st.caption("One-click sync for NBA, NFL, and Esports • Auto-filters started games in CST")
+
 tab_nba, tab_nfl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "🏈 NFL", "🎮 CS2", "🏆 LoL", "🎯 Valorant"])
 
 with tab_nba:
