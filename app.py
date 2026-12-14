@@ -125,7 +125,7 @@ def render_sport_wl_banner(sport_code, icon_title):
             st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
         st.dataframe(pd.DataFrame(st_rows), use_container_width=True, hide_index=True)
 
-tab_nba, tab_nfl, tab_cs2 = st.tabs(["🏀 NBA Projections & Track Record", "🏈 NFL Props (Thu/Sun/Mon)", "🎮 CS2 Props (Map Veto)"])
+tab_nba, tab_nfl, tab_cs2, tab_on = st.tabs(["🏀 NBA", "🏈 NFL", "🎮 CS2", "🎾 Overnight (Tennis/NBL)"])
 
 with tab_nba:
     render_sport_wl_banner("NBA", "🏀 NBA")
