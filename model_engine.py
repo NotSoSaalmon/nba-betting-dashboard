@@ -335,7 +335,7 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
             win_prob = (win_prob * 0.75) + (market_side_prob * 0.25)
 
     win_prob = 50.0 + ((win_prob - 50.0) * cat_mult)
-    is_promo = ((stat == "PTS" and line >= 12.5 and line <= valid_df.head(10)["PTS"].mean() * 0.80 and (valid_df.head(10)["PTS"].mean() - line) >= 3.5))
+    is_promo = (float(line) <= 1.5) or (market_line is not None and float(market_line) > 0 and float(line) < float(market_line) * 0.55)
     prob_cap = 78.0 if is_promo else 66.5
     win_prob = max(50.5, min(prob_cap, win_prob))
     if is_promo:
