@@ -195,7 +195,18 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
         dvp_label = "Neutral"
     else:
         r = dvp_row.squeeze()
-        lg_rate = r[f"LG_{stat}_PER_MIN"]
+        if f"LG_{stat}_PER_MIN" in r.index:
+            lg_rate = r[f"LG_{stat}_PER_MIN"]
+        elif stat == "PA":
+            lg_rate = r.get("LG_PTS_PER_MIN", 0.55) + r.get("LG_AST_PER_MIN", 0.14)
+        elif stat == "PR":
+            lg_rate = r.get("LG_PTS_PER_MIN", 0.55) + r.get("LG_REB_PER_MIN", 0.24)
+        elif stat == "RA":
+            lg_rate = r.get("LG_REB_PER_MIN", 0.24) + r.get("LG_AST_PER_MIN", 0.14)
+        elif stat == "PRA":
+            lg_rate = r.get("LG_PTS_PER_MIN", 0.55) + r.get("LG_REB_PER_MIN", 0.24) + r.get("LG_AST_PER_MIN", 0.14)
+        else:
+            lg_rate = 0.50
         ratio = r[f"{stat}_PER_MIN"] / lg_rate if lg_rate > 0 else 1.0
         adj_pct += (ratio - 1.0) * 0.35
         pct = (ratio - 1) * 100
