@@ -54,7 +54,7 @@ print(f"Found {len(todays_events)} NBA games scheduled for {target_date}.")
 rows = []
 market_map = {
     "player_points": "PTS", "player_rebounds": "REB", "player_assists": "AST",
-    "player_points_rebounds_assists,player_points_assists,player_points_rebounds": "PRA",
+    "player_points_rebounds_assists": "PRA",
     "player_points_assists": "PA",
     "player_points_rebounds": "PR", "player_rebounds_assists": "RA"
 }
@@ -66,7 +66,7 @@ for event in todays_events:
 
     p_resp = requests.get(s.join([host, "v4", "sports", "basketball_nba", "events", eid, "odds"]), params={
         "apiKey": API_KEY, "regions": "us_dfs,us",
-        "markets": "player_points,player_rebounds,player_assists,player_points_rebounds_assists,player_rebounds_assists",
+        "markets": "player_points,player_rebounds,player_assists,player_points_rebounds_assists,player_points_assists,player_points_rebounds,player_rebounds_assists",
         "bookmakers": "prizepicks,draftkings,fanduel", "oddsFormat": "american"
     }, timeout=15)
 
