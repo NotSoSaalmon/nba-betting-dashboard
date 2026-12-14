@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 tz = ZoneInfo("America/Chicago")
 today_cst = datetime.now(tz).strftime("%Y-%m-%d")
 
-secrets_path = "/Users/rasheedwhiters/nba_project/.streamlit/secrets.toml"
+secrets_path = ".streamlit/secrets.toml" if os.path.exists(".streamlit/secrets.toml") else "/Users/rasheedwhiters/nba_project/.streamlit/secrets.toml"
 ODDS_KEY = ""
 if os.path.exists(secrets_path):
     with open(secrets_path, "rb") as f:
@@ -120,7 +120,7 @@ if __name__ == "__main__":
             })
 
     out_df = pd.DataFrame(rows, columns=["FETCH_DATE", "COMMENCE_TIME", "GAME", "PLAYER_NAME", "STAT", "LINE", "MARKET_LINE", "SHARP_OVER_PROB", "GAME_TOTAL", "SPREAD"]).drop_duplicates(subset=["PLAYER_NAME", "STAT"])
-    out_df.to_csv("/Users/rasheedwhiters/nba_project/nfl_live_odds.csv", index=False)
+    if not out_df.empty: out_df.to_csv("nfl_live_odds.csv", index=False)
     print(f"✅ Saved {len(out_df)} cross-book NFL lines across {out_df['STAT'].nunique() if not out_df.empty else 0} categories!")
     if not out_df.empty:
         print(out_df["STAT"].value_counts().to_string())

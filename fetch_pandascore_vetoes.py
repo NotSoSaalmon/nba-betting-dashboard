@@ -1,6 +1,6 @@
 import os, requests, pandas as pd, tomllib
 
-secrets_path = "/Users/rasheedwhiters/nba_project/.streamlit/secrets.toml"
+secrets_path = ".streamlit/secrets.toml" if os.path.exists(".streamlit/secrets.toml") else "/Users/rasheedwhiters/nba_project/.streamlit/secrets.toml"
 PS_KEY = ""
 if os.path.exists(secrets_path):
     sec = tomllib.load(open(secrets_path, "rb"))
