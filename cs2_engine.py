@@ -114,7 +114,7 @@ def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
     probs.sort(key=lambda x: x[1], reverse=True)
 
     if probs[0][1] == probs[-1][1]:
-        return probs, f"🗺️ {predict_bo3_maps_1_2(team_id, opp_id)[0]} + {predict_bo3_maps_1_2(team_id, opp_id)[1]}"
+        return probs, f"🗺️ {probs[0][0]} + {probs[1][0]}"
     top2_str = " • ".join([f"{mp} ({int(round(pr * 100))}%)" for mp, pr in probs[:2]])
     return probs, f"🗺️ Top Veto: {top2_str}"
 
