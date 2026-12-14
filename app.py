@@ -125,7 +125,7 @@ def render_sport_wl_banner(sport_code, icon_title):
             st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
         st.dataframe(pd.DataFrame(st_rows), use_container_width=True, hide_index=True)
 
-tab_nba, tab_nfl, tab_cs2, tab_on = st.tabs(["🏀 NBA", "🏈 NFL", "🎮 CS2", "🎾 Overnight (Tennis/NBL)"])
+tab_nba, tab_nfl, tab_cs2 = st.tabs(["🏀 NBA", "🏈 NFL", "🎮 CS2"])
 
 with tab_nba:
     render_sport_wl_banner("NBA", "🏀 NBA")
@@ -628,25 +628,3 @@ with tab_cs2:
             else:
                 st.info("No 60.0%+ CS2 props currently scheduled inside the 5:00 PM ➔ 2:00 PM CST overnight window.")
 # redeploy Sun Dec 13 00:38:38 CST 2026
-
-with tab_on:
-    st.header("🎾 Overnight Sharp Book Scanner (ATP/WTA Tennis • NBL • EuroLeague)")
-    st.caption("True 12:00 AM – 6:30 AM CST overnight coverage • Cross-checks PrizePicks vs. DraftKings & FanDuel sharp consensus")
-    if os.path.exists("overnight_odds.csv") and os.path.getsize("overnight_odds.csv") > 5:
-        on_df = pd.read_csv("overnight_odds.csv")
-        if "COMMENCE_TIME" in on_df.columns:
-            on_df = on_df[on_df["COMMENCE_TIME"].apply(is_unstarted_cst)]
-        if on_df.empty:
-            st.info("No unstarted cross-book Tennis/NBL/Euro props active right now — run `fetch_overnight_odds.py` before bed.")
-        else:
-            on_df = on_df.sort_values(by="_prob", ascending=False)
-            cand_on = on_df[on_df["_prob"] >= 58.0].drop_duplicates(subset=["Match"])
-            if len(cand_on) >= 2:
-                _s1_on = cand_on.iloc[0:2]
-                _p_on = calc_slip_hit_summary(_s1_on["_prob"].tolist(), 2)
-                st.subheader(f"🎟️ Recommended Overnight 2-Man Power ($50 / 2u -> $150) — {_p_on}")
-                st.dataframe(_s1_on.drop(columns=["_prob", "FETCH_DATE"], errors="ignore"), use_container_width=True, hide_index=True)
-            st.subheader(f"📋 Live Cross-Book Overnight Edges ({len(on_df)} Props)")
-            st.dataframe(on_df.drop(columns=["_prob", "FETCH_DATE"], errors="ignore"), use_container_width=True, hide_index=True)
-    else:
-        st.info("Run `fetch_overnight_odds.py` in Terminal to load tonight's cross-book Tennis & NBL/Euro lines.")
