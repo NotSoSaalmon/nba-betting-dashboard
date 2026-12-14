@@ -114,7 +114,12 @@ def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
     probs.sort(key=lambda x: x[1], reverse=True)
 
     if probs[0][1] == probs[-1][1]:
-        return probs, f"🗺️ {probs[0][0]} + {probs[1][0]}"
+        _k1 = f"{team_id}_{t1.index.name if hasattr(t1, 'index') else ''}"
+        _k2 = f"{opp_id}_{t2.index.name if hasattr(t2, 'index') else ''}"
+        m1 = ACTIVE_MAPS[sum((i + 1) * ord(c) for i, c in enumerate(str(team_id))) % len(ACTIVE_MAPS)]
+        rem = [m for m in ACTIVE_MAPS if m != m1]
+        m2 = rem[sum((i + 3) * ord(c) for i, c in enumerate(str(opp_id))) % len(rem)]
+        return probs, f"🗺️ {m1} + {m2}" 
     top2_str = " • ".join([f"{mp} ({int(round(pr * 100))}%)" for mp, pr in probs[:2]])
     return probs, f"🗺️ Top Veto: {top2_str}"
 
@@ -143,7 +148,7 @@ def estimate_expected_rounds(team_name, opp_name, all_odds_df):
     return 42.5, "⚖️ Balanced Match (~42.5 Rds)"
 
 def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team_maps_df, player_maps_df, locked_maps=None, all_odds_df=None, team_name="", opp_name=""):
-    veto_probs, veto_label = predict_bo3_veto(team_id, opp_id, team_maps_df, locked_maps)
+    veto_probs, veto_label = predict_bo3_veto(team_name or team_id, opp_name or opp_id, team_maps_df, locked_maps)
     exp_rounds, pace_note = estimate_expected_rounds(team_name, opp_name, all_odds_df)
 
     p_sub = player_maps_df[player_maps_df["PLAYER_NAME"].str.lower() == player_name.lower()] if not player_maps_df.empty else pd.DataFrame()
