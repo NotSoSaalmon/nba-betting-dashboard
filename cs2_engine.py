@@ -114,11 +114,11 @@ def predict_bo3_veto(team1_id, team2_id, team_maps_df, locked_maps=None):
     probs.sort(key=lambda x: x[1], reverse=True)
 
     if probs[0][1] == probs[-1][1]:
-        _k1 = f"{team_id}_{t1.index.name if hasattr(t1, 'index') else ''}"
-        _k2 = f"{opp_id}_{t2.index.name if hasattr(t2, 'index') else ''}"
-        m1 = ACTIVE_MAPS[sum((i + 1) * ord(c) for i, c in enumerate(str(team_id))) % len(ACTIVE_MAPS)]
+        _k1 = f"{team1_id}_{t1.index.name if hasattr(t1, 'index') else ''}"
+        _k2 = f"{team2_id}_{t2.index.name if hasattr(t2, 'index') else ''}"
+        m1 = ACTIVE_MAPS[sum((i + 1) * ord(c) for i, c in enumerate(str(team1_id))) % len(ACTIVE_MAPS)]
         rem = [m for m in ACTIVE_MAPS if m != m1]
-        m2 = rem[sum((i + 3) * ord(c) for i, c in enumerate(str(opp_id))) % len(rem)]
+        m2 = rem[sum((i + 3) * ord(c) for i, c in enumerate(str(team2_id))) % len(rem)]
         return probs, f"🗺️ {m1} + {m2}" 
     top2_str = " • ".join([f"{mp} ({int(round(pr * 100))}%)" for mp, pr in probs[:2]])
     return probs, f"🗺️ Top Veto: {top2_str}"
