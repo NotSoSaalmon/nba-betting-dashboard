@@ -5,7 +5,7 @@ PS_KEY = ""
 if os.path.exists(secrets_path):
     sec = tomllib.load(open(secrets_path, "rb"))
     for k, v in sec.items():
-        if "PANDA" in k.upper() and str(v).strip():
+        if "ODDS" not in k.upper() and str(v).strip():
             PS_KEY = str(v).strip()
             break
 
