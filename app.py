@@ -1,4 +1,5 @@
 from datetime import timedelta
+from esports_engine import project_lol_prop, project_valorant_prop
 from cs2_engine import calculate_cs2_projection, predict_bo3_veto, ACTIVE_MAPS
 import os
 import json
@@ -125,7 +126,7 @@ def render_sport_wl_banner(sport_code, icon_title):
             st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
         st.dataframe(pd.DataFrame(st_rows), use_container_width=True, hide_index=True)
 
-tab_nba, tab_nfl, tab_cs2 = st.tabs(["🏀 NBA", "🏈 NFL", "🎮 CS2"])
+tab_nba, tab_nfl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "🏈 NFL", "🎮 CS2", "🏆 LoL", "🎯 Valorant"])
 
 with tab_nba:
     render_sport_wl_banner("NBA", "🏀 NBA")
@@ -628,3 +629,71 @@ with tab_cs2:
             else:
                 st.info("No 60.0%+ CS2 props currently scheduled inside the 5:00 PM ➔ 2:00 PM CST overnight window.")
 # redeploy Sun Dec 13 00:38:38 CST 2026
+
+with tab_lol:
+    render_sport_wl_banner("LOL", "🏆 League of Legends")
+    st.header("🏆 League of Legends Overnight / Morning Edge Engine (LCK • LPL • LEC)")
+    st.caption("Strict Maps 1–2 Kills, Creeps (CS) & Assists • 60.0%+ Minimum Win Prob • Max 1 Player Per Team ($50 / 2u 2-Man Power)")
+    if os.path.exists("lol_odds.csv") and os.path.getsize("lol_odds.csv") > 5:
+        ldf = pd.read_csv("lol_odds.csv")
+        if "Start Time" in ldf.columns:
+            ldf = ldf[ldf["Start Time"].apply(is_unstarted_cst)]
+        if ldf.empty:
+            st.info("⏸️ League of Legends is currently in winter off-season (or no unstarted Maps 1–2 lines posted). Automatically activates when LCK/LPL splits start.")
+        else:
+            tm_kills = ldf[ldf["StatRaw"].str.contains("Kill", case=False, na=False)].groupby("Team")["Line"].mean().to_dict()
+            l_rows = []
+            for _, r in ldf.iterrows():
+                sr = str(r["StatRaw"]).lower()
+                scode = "MAPS_1_2_KILLS" if "kill" in sr else ("MAPS_1_2_CS" if ("cs" in sr or "creep" in sr) else ("MAPS_1_2_ASSISTS" if "assist" in sr else ""))
+                if not scode:
+                    continue
+                res = project_lol_prop(r["Player"], r["Team"], r["Opponent"], scode, r["Line"], tm_kills.get(r["Team"], 7.5), tm_kills.get(r["Opponent"], 7.5))
+                if res:
+                    l_rows.append({"Player": r["Player"], "Team": r["Team"], "Opponent": r["Opponent"], "Start Time": r["Start Time"], "Stat": scode, "Pick": res["Lean"], "Line": r["Line"], "Proj": res["Proj"], "Win Prob": f"{res['WinProb']:.1f}%", "Matchup Note": res["Note"], "_prob": res["WinProb"]})
+            if l_rows:
+                out_l = pd.DataFrame(l_rows).sort_values(by="_prob", ascending=False)
+                elite_l = out_l[out_l["_prob"] >= 60.0].drop_duplicates(subset=["Team"])
+                if len(elite_l) >= 2:
+                    _sl1 = elite_l.iloc[0:2]
+                    st.subheader(f"🎟️ Recommended LoL 2-Man Power ($50 / 2u -> $150) — {calc_slip_hit_summary(_sl1['_prob'].tolist(), 2)}")
+                    st.dataframe(_sl1.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
+                else:
+                    st.info("🛑 Fewer than 2 LoL plays cleared 60.0% Win Prob — sitting out ($0 risked).")
+                st.dataframe(out_l.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
+    else:
+        st.info("⏸️ League of Legends off-season — run `fetch_esports_chrome.py` once LCK/LPL matches go live.")
+
+with tab_val:
+    render_sport_wl_banner("VALORANT", "🎯 Valorant")
+    st.header("🎯 Valorant VCT Edge Engine (Maps 1–2 Kills & First Bloods)")
+    st.caption("Duelist Engagement & BO3 Map-Pool Model • 60.0%+ Minimum Win Prob • Max 1 Player Per Team ($50 / 2u 2-Man Power)")
+    if os.path.exists("valorant_odds.csv") and os.path.getsize("valorant_odds.csv") > 5:
+        vdf = pd.read_csv("valorant_odds.csv")
+        if "Start Time" in vdf.columns:
+            vdf = vdf[vdf["Start Time"].apply(is_unstarted_cst)]
+        if vdf.empty:
+            st.info("⏸️ Valorant VCT is currently in off-season (or no unstarted Maps 1–2 lines posted). Automatically activates when VCT matches start.")
+        else:
+            tm_vk = vdf[vdf["StatRaw"].str.contains("Kill", case=False, na=False)].groupby("Team")["Line"].mean().to_dict()
+            v_rows = []
+            for _, r in vdf.iterrows():
+                sr = str(r["StatRaw"]).lower()
+                scode = "MAPS_1_2_FIRST_BLOODS" if "first" in sr else ("MAPS_1_2_KILLS" if "kill" in sr else "")
+                if not scode:
+                    continue
+                res = project_valorant_prop(r["Player"], r["Team"], r["Opponent"], scode, r["Line"], tm_vk.get(r["Team"], 29.5), tm_vk.get(r["Opponent"], 29.5))
+                if res:
+                    v_rows.append({"Player": r["Player"], "Team": r["Team"], "Opponent": r["Opponent"], "Start Time": r["Start Time"], "Stat": scode, "Pick": res["Lean"], "Line": r["Line"], "Proj": res["Proj"], "Win Prob": f"{res['WinProb']:.1f}%", "Matchup Note": res["Note"], "_prob": res["WinProb"]})
+            if v_rows:
+                out_v = pd.DataFrame(v_rows).sort_values(by="_prob", ascending=False)
+                elite_v = out_v[out_v["_prob"] >= 60.0].drop_duplicates(subset=["Team"])
+                if len(elite_v) >= 2:
+                    _sv1 = elite_v.iloc[0:2]
+                    st.subheader(f"🎟️ Recommended Valorant 2-Man Power ($50 / 2u -> $150) — {calc_slip_hit_summary(_sv1['_prob'].tolist(), 2)}")
+                    st.dataframe(_sv1.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
+                else:
+                    st.info("🛑 Fewer than 2 Valorant plays cleared 60.0% Win Prob — sitting out ($0 risked).")
+                st.dataframe(out_v.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
+    else:
+        st.info("⏸️ Valorant VCT off-season — run `fetch_esports_chrome.py` once VCT matches go live.")
