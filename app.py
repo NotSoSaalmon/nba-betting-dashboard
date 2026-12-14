@@ -247,11 +247,11 @@ with tab_nba:
             valid_10 = p_df[p_df["MIN"] >= 15].head(10)
             if len(valid_10) < 5:
                 if "PA" not in p_df.columns and all(c in p_df.columns for c in ["PTS", "REB", "AST"]):
-            p_df = p_df.copy()
-            p_df["PA"] = p_df["PTS"] + p_df["AST"]
-            p_df["PR"] = p_df["PTS"] + p_df["REB"]
-            p_df["RA"] = p_df["REB"] + p_df["AST"]
-            p_df["PRA"] = p_df["PTS"] + p_df["REB"] + p_df["AST"]
+                p_df = p_df.copy()
+                p_df["PA"] = p_df["PTS"] + p_df["AST"]
+                p_df["PR"] = p_df["PTS"] + p_df["REB"]
+                p_df["RA"] = p_df["REB"] + p_df["AST"]
+                p_df["PRA"] = p_df["PTS"] + p_df["REB"] + p_df["AST"]
         valid_10 = p_df.head(10)
             hits = (valid_10[stat] > line).sum() if lean == "OVER" else (valid_10[stat] < line).sum()
 
