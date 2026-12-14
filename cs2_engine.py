@@ -1,3 +1,84 @@
+
+import os, pandas as pd
+
+ACTIVE_8_MAPS = ["Mirage", "Inferno", "Nuke", "Ancient", "Anubis", "Dust2", "Vertigo", "Train"]
+
+def predict_bo3_maps_1_2(team_a, team_b):
+    """Simulates a BO3 Pick/Ban Veto from cs2_team_maps.csv to predict Map 1 and Map 2."""
+    tm_df = pd.read_csv("cs2_team_maps.csv") if (os.path.exists("cs2_team_maps.csv") and os.path.getsize("cs2_team_maps.csv") > 5) else pd.DataFrame()
+    if tm_df.empty:
+        return ["Mirage", "Ancient"]
+
+    cols = {c.upper(): c for c in tm_df.columns}
+    t_col = cols.get("TEAM") or cols.get("TEAM_NAME")
+    m_col = cols.get("MAP") or cols.get("MAP_NAME")
+    pr_col = cols.get("PLAY_RATE") or cols.get("PICKS") or cols.get("PLAYED")
+    wr_col = cols.get("WIN_RATE") or cols.get("WIN_PCT")
+    if not t_col or not m_col:
+        return ["Mirage", "Ancient"]
+
+    def get_pool(tname):
+        sub = tm_df[tm_df[t_col].astype(str).str.lower().str.contains(str(tname).strip().lower()[:6], na=False)]
+        scores = {}
+        for m in ACTIVE_8_MAPS:
+            ms = sub[sub[m_col].astype(str).str.lower() == m.lower()]
+            if not ms.empty:
+                pr = float(pd.to_numeric(ms[pr_col], errors="coerce").fillna(12.0).mean()) if pr_col else 12.0
+                wr = float(pd.to_numeric(ms[wr_col], errors="coerce").fillna(50.0).mean()) if wr_col else 50.0
+                scores[m] = (pr * 0.6) + (wr * 0.4)
+            else:
+                scores[m] = 25.0
+        return scores
+
+    sa, sb = get_pool(team_a), get_pool(team_b)
+    # 1. Both teams ban their lowest-preference map (Perma-Bans)
+    ban_a = min(ACTIVE_8_MAPS, key=lambda m: sa[m])
+    rem1 = [m for m in ACTIVE_8_MAPS if m != ban_a]
+    ban_b = min(rem1, key=lambda m: sb[m])
+    rem2 = [m for m in rem1 if m != ban_b]
+
+    # 2. Team A picks Map 1 (highest preference), Team B picks Map 2 (highest remaining preference)
+    map1 = max(rem2, key=lambda m: sa[m])
+    rem3 = [m for m in rem2 if m != map1]
+    map2 = max(rem3, key=lambda m: sb[m])
+    return [map1, map2]
+
+def get_player_predicted_maps_multiplier(player_name, pred_maps):
+    """Compares player KPR/Rating on the 2 predicted maps vs their overall baseline from cs2_player_maps.csv."""
+    pm_df = pd.read_csv("cs2_player_maps.csv") if (os.path.exists("cs2_player_maps.csv") and os.path.getsize("cs2_player_maps.csv") > 5) else pd.DataFrame()
+    if pm_df.empty or not pred_maps:
+        return 1.0, ""
+    cols = {c.upper(): c for c in pm_df.columns}
+    p_col = cols.get("PLAYER") or cols.get("PLAYER_NAME")
+    m_col = cols.get("MAP") or cols.get("MAP_NAME")
+    val_col = cols.get("KPR") or cols.get("RATING") or cols.get("KILLS_PER_MAP")
+    if not p_col or not m_col or not val_col:
+        return 1.0, ""
+
+    psub = pm_df[pm_df[p_col].astype(str).str.lower() == str(player_name).strip().lower()].copy()
+    if psub.empty:
+        return 1.0, ""
+    psub[val_col] = pd.to_numeric(psub[val_col], errors="coerce")
+    psub = psub.dropna(subset=[val_col])
+    if len(psub) < 2:
+        return 1.0, ""
+
+    overall_avg = max(0.01, float(psub[val_col].mean()))
+    on_pred = psub[psub[m_col].astype(str).str.lower().isin([m.lower() for m in pred_maps])]
+    if on_pred.empty:
+        return 1.0, f"🗺️ Pred: {pred_maps[0]}/{pred_maps[1]}"
+
+    pred_avg = float(on_pred[val_col].mean())
+    mult = round(max(0.90, min(1.10, pred_avg / overall_avg)), 3)
+    pct_diff = round((mult - 1.0) * 100.0, 1)
+    if pct_diff >= 2.5:
+        tag = f"🗺️ {pred_maps[0]}/{pred_maps[1]} (+{pct_diff}% Map Fit)"
+    elif pct_diff <= -2.5:
+        tag = f"🗺️ {pred_maps[0]}/{pred_maps[1]} ({pct_diff}% Map Fit)"
+    else:
+        tag = f"🗺️ {pred_maps[0]}/{pred_maps[1]} (Neutral Fit)"
+    return mult, tag
+
 import math
 import pandas as pd
 
@@ -128,6 +209,14 @@ def calculate_cs2_projection(player_name, team_id, opp_id, stat_type, line, team
         if prob >= 0.16 and map_proj <= base_proj * 0.91:
             bad_map_notes.append(f"⚠️ Weak on {mp}")
 
+    try:
+        _pmaps = predict_bo3_maps_1_2(team, opponent)
+        _map_mult, _map_tag = get_player_predicted_maps_multiplier(player_name, _pmaps)
+        proj = proj * _map_mult
+        if _map_tag:
+            note = f"{note} | {_map_tag}" if note else _map_tag
+    except Exception:
+        pass
     proj = round(weighted_total, 1)
     diff = proj - line
     lean = "OVER" if diff > 0 else "UNDER"
