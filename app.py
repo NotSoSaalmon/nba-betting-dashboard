@@ -244,16 +244,16 @@ with tab_nba:
             # Keep all plays in candidate pool; DvP alignment acts as a strong bonus & tie-breaker
             pass
 
+            if "PA" not in p_df.columns and all(c in p_df.columns for c in ["PTS", "REB", "AST"]):
+                p_df = p_df.copy()
+                p_df["PA"] = p_df["PTS"] + p_df["AST"]
+                p_df["PR"] = p_df["PTS"] + p_df["REB"]
+                p_df["RA"] = p_df["REB"] + p_df["AST"]
+                p_df["PRA"] = p_df["PTS"] + p_df["REB"] + p_df["AST"]
             valid_10 = p_df[p_df["MIN"] >= 15].head(10)
             if len(valid_10) < 5:
-                if "PA" not in p_df.columns and all(c in p_df.columns for c in ["PTS", "REB", "AST"]):
-                    p_df = p_df.copy()
-                    p_df["PA"] = p_df["PTS"] + p_df["AST"]
-                    p_df["PR"] = p_df["PTS"] + p_df["REB"]
-                    p_df["RA"] = p_df["REB"] + p_df["AST"]
-                    p_df["PRA"] = p_df["PTS"] + p_df["REB"] + p_df["AST"]
                 valid_10 = p_df.head(10)
-                hits = (valid_10[stat] > line).sum() if lean == "OVER" else (valid_10[stat] < line).sum()
+            hits = (valid_10[stat] > line).sum() if (stat in valid_10.columns and lean == "OVER") else ((valid_10[stat] < line).sum() if stat in valid_10.columns else 0)
 
             m_line = float(row.get("MARKET_LINE", line))
             s_over = float(row.get("SHARP_OVER_PROB", 50.0))
@@ -275,7 +275,7 @@ with tab_nba:
     if edge_rows:
         full_df = pd.DataFrame(edge_rows).sort_values(by="_sort", ascending=False)
         if stat_filter == "Balanced Top 15 (3 Each)":
-            disp = pd.concat([full_df[full_df["Stat"] == s].head(3) for s in ["PTS", "REB", "AST", "PRA", "RA"]]).sort_values(by="_sort", ascending=False)
+            disp = pd.concat([full_df[full_df["Stat"] == s].head(3) for s in ["PTS", "REB", "AST", "PRA", "PA", "PR", "RA"]]).sort_values(by="_sort", ascending=False)
         elif stat_filter in ["PTS Only", "REB Only", "AST Only", "PRA Only", "RA Only"]:
             disp = full_df[full_df["Stat"] == next(iter(stat_filter.split(" ")))].head(15)
         else:
@@ -424,7 +424,7 @@ with tab_nba:
             with open("model_weights.json", "r") as wf:
                 w_data = json.load(wf)
             cat_rows = []
-            for s in ["PTS", "REB", "AST", "PRA", "RA"]:
+            for s in ["PTS", "REB", "AST", "PRA", "PA", "PR", "RA"]:
                 for side in ["OVER", "UNDER"]:
                     sub = graded[(graded["Stat"] == s) & (graded["Pick"] == side)]
                     cw, cl = (sub["Result"] == "WIN").sum(), (sub["Result"] == "LOSS").sum()
