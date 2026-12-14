@@ -207,7 +207,15 @@ def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line
             lg_rate = r.get("LG_PTS_PER_MIN", 0.55) + r.get("LG_REB_PER_MIN", 0.24) + r.get("LG_AST_PER_MIN", 0.14)
         else:
             lg_rate = 0.50
-        ratio = r[f"{stat}_PER_MIN"] / lg_rate if lg_rate > 0 else 1.0
+        if f"{stat}_PER_MIN" in r.index:
+            opp_rate = r[f"{stat}_PER_MIN"]
+        elif stat == "PA":
+            opp_rate = r.get("PTS_PER_MIN", 0.55) + r.get("AST_PER_MIN", 0.14)
+        elif stat == "PR":
+            opp_rate = r.get("PTS_PER_MIN", 0.55) + r.get("REB_PER_MIN", 0.24)
+        else:
+            opp_rate = lg_rate
+        ratio = opp_rate / lg_rate if lg_rate > 0 else 1.0
         adj_pct += (ratio - 1.0) * 0.35
         pct = (ratio - 1) * 100
         if pct >= 3.0:
