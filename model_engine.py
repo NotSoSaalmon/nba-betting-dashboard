@@ -110,6 +110,17 @@ def build_opponent_shot_zone_vulnerabilities(all_players_df, shot_df):
     return vuln
 
 def calculate_projection(p_df, all_players_df, player_name, stat, opp_name, line, teams_df, shot_df, track_df, dvp_table, out_players_set=None, is_home=True, game_total=226.0, spread=0.0, market_line=None, sharp_over_prob=50.0, **kwargs):
+    if not p_df.empty and all(c in p_df.columns for c in ["PTS", "REB", "AST"]):
+        p_df = p_df.copy()
+        if "PRA" not in p_df.columns:
+            p_df["PRA"] = pd.to_numeric(p_df["PTS"], errors="coerce").fillna(0) + pd.to_numeric(p_df["REB"], errors="coerce").fillna(0) + pd.to_numeric(p_df["AST"], errors="coerce").fillna(0)
+        if "PA" not in p_df.columns:
+            p_df["PA"] = pd.to_numeric(p_df["PTS"], errors="coerce").fillna(0) + pd.to_numeric(p_df["AST"], errors="coerce").fillna(0)
+        if "PR" not in p_df.columns:
+            p_df["PR"] = pd.to_numeric(p_df["PTS"], errors="coerce").fillna(0) + pd.to_numeric(p_df["REB"], errors="coerce").fillna(0)
+        if "RA" not in p_df.columns:
+            p_df["RA"] = pd.to_numeric(p_df["REB"], errors="coerce").fillna(0) + pd.to_numeric(p_df["AST"], errors="coerce").fillna(0)
+
     if out_players_set is None:
         out_players_set = set()
 

@@ -54,7 +54,9 @@ print(f"Found {len(todays_events)} NBA games scheduled for {target_date}.")
 rows = []
 market_map = {
     "player_points": "PTS", "player_rebounds": "REB", "player_assists": "AST",
-    "player_points_rebounds_assists": "PRA", "player_rebounds_assists": "RA"
+    "player_points_rebounds_assists,player_points_assists,player_points_rebounds": "PRA",
+    "player_points_assists": "PA",
+    "player_points_rebounds": "PR", "player_rebounds_assists": "RA"
 }
 rem_credits = resp.headers.get("x-requests-remaining", "?")
 
