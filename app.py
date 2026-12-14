@@ -298,7 +298,7 @@ with tab_nba:
                 hit_parts = str(r["Hit Rate"]).split("/")
                 hit_pct = int(next(iter(hit_parts))) / max(1, int(hit_parts.pop()))
 
-                if not is_promo_pick and (cat_wr < min_cat_wr or r["_sort"] < min_prob or hit_pct < min_hit_ratio):
+                if r["_sort"] < 60.0 or (not is_promo_pick and (cat_wr < min_cat_wr or r["_sort"] < min_prob or hit_pct < min_hit_ratio)):
                     continue
 
                 dvp_str = str(r.get("DvP", ""))
@@ -321,7 +321,7 @@ with tab_nba:
         scored_pool = build_parlay_pool(60.0, 60.0, 0.60)
         tier_used = "🎯 60.0%+ Core Target Mode"
         if len(scored_pool) < 2:
-            scored_pool = build_parlay_pool(56.5, 58.5, 0.50)
+            scored_pool = build_parlay_pool(56.5, 60.0, 0.50)
             tier_used = "🛡️ Protected Light-Slate Mode (58.5%+ Sharp Consensus)"
 
         selected_legs, used_players = [], set()
