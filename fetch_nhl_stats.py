@@ -138,6 +138,31 @@ def fetch_nhl_player_logs_for_slate():
         pdf.to_csv("nhl_player_logs.csv", index=False)
         print(f"✅ Saved official NHL TOI, PP1, Home/Road & Goalie SV% logs for {len(pdf)} players -> nhl_player_logs.csv")
 
+
+def build_nhl_positional_dvp():
+    """Builds opponent positional DvP multipliers for Forwards (F) vs Defensemen (D) from nhl_team_stats.csv ($0)."""
+    if not os.path.exists("nhl_team_stats.csv") or os.path.getsize("nhl_team_stats.csv") <= 5:
+        return
+    tdf = pd.read_csv("nhl_team_stats.csv")
+    lg_sa = max(25.0, float(tdf["SA_GP"].mean()))
+    lg_ga = max(2.2, float(tdf["GA_GP"].mean()))
+    rows = []
+    for _, r in tdf.iterrows():
+        sa_ratio = float(r["SA_GP"]) / lg_sa
+        ga_ratio = float(r["GA_GP"]) / lg_ga
+        pk_factor = 80.0 / max(68.0, float(r.get("PK_PCT", 80.0)))
+        # High-GA / weak-PK teams leak disproportionately to top-6 Forwards; high-SA teams leak volume to point Defensemen
+        f_mult = round(max(0.92, min(1.10, (ga_ratio * 0.50) + (sa_ratio * 0.30) + (pk_factor * 0.20))), 3)
+        d_mult = round(max(0.92, min(1.10, (sa_ratio * 0.65) + (pk_factor * 0.35))), 3)
+        rows.append({
+            "TEAM_NAME": r["TEAM_NAME"],
+            "FWD_DVP_MULT": f_mult,
+            "DEF_DVP_MULT": d_mult
+        })
+    pd.DataFrame(rows).to_csv("nhl_positional_dvp.csv", index=False)
+    print(f"✅ Built positional NHL DvP (Forwards vs Defensemen) -> nhl_positional_dvp.csv")
+
 if __name__ == "__main__":
+    build_nhl_positional_dvp()
     fetch_nhl_team_pace()
     fetch_nhl_player_logs_for_slate()

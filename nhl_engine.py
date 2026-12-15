@@ -56,6 +56,22 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
             tags.append(f"⚡ Soft PK ({min(weak_pk):.1f}%)")
 
     stat_proj, hit_rate_str = None, "-"
+    pos_code = str(prow.get("POS", "F")).upper() if prow is not None else "F"
+    if opp_key and os.path.exists("nhl_positional_dvp.csv") and os.path.getsize("nhl_positional_dvp.csv") > 5:
+        try:
+            _dvp_df = pd.read_csv("nhl_positional_dvp.csv")
+            _drow = _dvp_df[_dvp_df["TEAM_NAME"].str.lower() == opp_key]
+            if not _drow.empty:
+                _pm = float(_drow.iloc[0]["DEF_DVP_MULT"] if pos_code == "D" else _drow.iloc[0]["FWD_DVP_MULT"])
+                _plbl = "Defensemen" if pos_code == "D" else "Forwards"
+                if _pm >= 1.03:
+                    opp_sa_mult *= _pm
+                    tags.append(f"🎯 Soft vs {_plbl} (+{round((_pm-1)*100,1)}%)")
+                elif _pm <= 0.96:
+                    opp_sa_mult *= _pm
+                    tags.append(f"🛡️ Tough vs {_plbl} ({round((_pm-1)*100,1)}%)")
+        except Exception:
+            pass
     if prow is not None:
         toi = float(prow.get("L10_TOI", 0) or 0)
         ppp10 = float(prow.get("L10_PPP", 0) or 0)
