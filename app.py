@@ -1,5 +1,5 @@
 from datetime import timedelta
-from nhl_engine import project_nhl_prop
+from nhl_engine import project_nhl_prop, load_nhl_context
 from esports_engine import project_lol_prop, project_valorant_prop
 from cs2_engine import predict_bo3_maps_1_2, get_player_predicted_maps_multiplier, calculate_cs2_projection, predict_bo3_veto, ACTIVE_MAPS
 import os
@@ -137,7 +137,7 @@ with col_ref1:
     if st.button("🔄 Refresh All Models & Odds", use_container_width=True):
         import sys, subprocess
         with st.spinner("Pulling fresh NBA, NFL & Esports odds and recalculating projections..."):
-            for script_nm in ["fetch_odds.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_pandascore_vetoes.py"]:
+            for script_nm in ["fetch_odds.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_nhl_stats.py", "fetch_pandascore_vetoes.py"]:
                 if os.path.exists(script_nm):
                     subprocess.run([sys.executable, script_nm], timeout=60)
             if sys.platform == "darwin":
@@ -508,7 +508,7 @@ with tab_nfl:
                 "PrizePicks Line": line_val,
                 "Market Line": mkt_line,
                 "Proj": res["Proj"],
-                "Win Prob": f"{res['WinProb']:.1f}%",
+                "Win Prob": f"{res['WinProb']:.1f}%", "L10 Hit": res.get("HitRate", "-"),
                 "Market Signal": sig_str,
                 "Matchup Context": res["Note"],
                 "_prob": res["WinProb"],
@@ -739,13 +739,16 @@ with tab_nhl:
         if nhl_df.empty:
             st.info("No unstarted NHL games remaining today — click 🔄 Refresh All Models & Odds tomorrow morning.")
         else:
+            nhl_tmap, nhl_pmap = load_nhl_context()
             nhl_rows = []
             for _, nrow in nhl_df.iterrows():
                 res = project_nhl_prop(
                     nrow["PLAYER_NAME"], nrow["STAT"], nrow["LINE"],
                     nrow.get("MARKET_LINE", nrow["LINE"]),
                     nrow.get("SHARP_OVER_PROB", 50.0),
-                    nrow.get("GAME_TOTAL", 6.0)
+                    nrow.get("GAME_TOTAL", 6.0),
+                    matchup=str(nrow.get("GAME", "")),
+                    t_map=nhl_tmap, p_map=nhl_pmap
                 )
                 if res:
                     nhl_rows.append({
