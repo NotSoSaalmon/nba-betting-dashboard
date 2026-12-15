@@ -851,14 +851,38 @@ with top_combo_slot:
         })
 
     # Prioritize balanced 2 NBA + 2 NHL legs, then fill any remaining slot from top available 60.0%+ plays
-    _four_legs = _nba_4[:2] + _nhl_4[:2]
-    _leftovers = sorted(_nba_4[2:] + _nhl_4[2:], key=lambda x: x["_p"], reverse=True)
-    while len(_four_legs) < 4 and _leftovers:
-        _four_legs.append(_leftovers.pop(0))
+    def assemble_cross_4man(nba_pool, nhl_pool, used_p_global):
+        slip = []
+        used_g = set()
+        combined = sorted(
+            nba_pool + nhl_pool,
+            key=lambda x: (1 if "Book Edge" in str(x.get("Market Edge", "")) else 0, x["_p"]),
+            reverse=True
+        )
+        for item in combined:
+            if len(slip) == 4:
+                break
+            g_key = f"{item['Sport']}_{item['Matchup']}"
+            if item["Player"] in used_p_global or g_key in used_g:
+                continue
+            slip.append(item)
+            used_p_global.add(item["Player"])
+            used_g.add(g_key)
+        return slip
 
-    if len(_four_legs) == 4:
-        _p4_hit = calc_slip_hit_summary([x["_p"] for x in _four_legs], 4)
-        st.subheader(f"🎟️ Daily Cross-Sport 4-Man Power (10x • $25 / 1u -> $250) — {_p4_hit}")
-        st.dataframe(pd.DataFrame(_four_legs).drop(columns=["_p"]), use_container_width=True, hide_index=True)
-    else:
-        st.info(f"🛑 Only {len(_four_legs)}/4 separate NBA + NHL games cleared the strict 60.0% bar today — sitting out the 4-Man Power ($0 risked).")
+    _used_players_4 = set()
+    _slip4_1 = assemble_cross_4man(_nba_4, _nhl_4, _used_players_4)
+    _slip4_2 = assemble_cross_4man(_nba_4, _nhl_4, _used_players_4)
+
+    if len(_slip4_1) == 4:
+        _p4_1_hit = calc_slip_hit_summary([x["_p"] for x in _slip4_1], 4)
+        st.subheader(f"1️⃣ Cross-Sport NBA + NHL 4-Man Power #1 (10x • $25 / 1u -> $250) — {_p4_1_hit}")
+        st.dataframe(pd.DataFrame(_slip4_1).drop(columns=["_p"]), use_container_width=True, hide_index=True)
+
+    if len(_slip4_2) == 4:
+        _p4_2_hit = calc_slip_hit_summary([x["_p"] for x in _slip4_2], 4)
+        st.subheader(f"2️⃣ Cross-Sport NBA + NHL 4-Man Power #2 (10x • $25 / 1u -> $250) — {_p4_2_hit}")
+        st.dataframe(pd.DataFrame(_slip4_2).drop(columns=["_p"]), use_container_width=True, hide_index=True)
+
+    if len(_slip4_1) < 4:
+        st.info(f"🛑 Only {len(_slip4_1)}/4 separate NBA + NHL games cleared the strict 60.0% bar today — sitting out the 4-Man Power ($0 risked).")
