@@ -151,6 +151,7 @@ with col_ref2:
     st.caption("One-click sync for NBA, NFL, and Esports • Auto-filters started games in CST")
 
 shared_nba_cands, shared_nhl_cands = [], []
+top_combo_slot = st.container()
 tab_nba, tab_nfl, tab_nhl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "🏈 NFL", "🏒 NHL", "🎮 CS2", "🏆 LoL", "🎯 Valorant"])
 
 with tab_nba:
@@ -801,61 +802,63 @@ if not shared_nba_cands and "edge_rows" in dir():
     shared_nba_cands = [r for r in edge_rows if r.get("_sort", 0) >= 60.0 and "Tough" not in str(r.get("DvP", ""))]
 if not shared_nhl_cands and "ndf_nhl" in dir() and not ndf_nhl.empty:
     shared_nhl_cands = ndf_nhl[(ndf_nhl["_prob"] >= 60.0) & ((ndf_nhl["Stat"].isin(["PTS", "SOG", "SAVES"])) | (ndf_nhl["_has_book"] == 1))].to_dict("records")
-st.header("🔥 Cross-Sport NBA + NHL 4-Man Power Builder (10x • $25 / 1u -> $250)")
-st.caption("Combines your highest-conviction 60.0%+ NBA & NHL plays • Strictly 1 player per game (full 10x payout) • Break-even is 10.0%")
 
-_nba_4, _nhl_4 = [], []
-_seen_g4, _seen_p4 = set(), set()
+with top_combo_slot:
+    st.header("🔥 Cross-Sport NBA + NHL 4-Man Power Builder (10x • $25 / 1u -> $250)")
+    st.caption("Combines your highest-conviction 60.0%+ NBA & NHL plays • Strictly 1 player per game (full 10x payout) • Break-even is 10.0%")
 
-for _r in sorted(shared_nba_cands, key=lambda x: (x.get("_has_book", 0), x.get("_sort", 0)), reverse=True):
-    _pn = str(_r.get("Player", "")).strip()
-    _gp = str(_r.get("_game_pair", f"{_r.get('Team','')}-{_r.get('Opponent','')}")).strip()
-    if _pn in _seen_p4 or f"NBA_{_gp}" in _seen_g4:
-        continue
-    _seen_p4.add(_pn)
-    _seen_g4.add(f"NBA_{_gp}")
-    _nba_4.append({
-        "Sport": "🏀 NBA",
-        "Player": _pn,
-        "Matchup": f"{_r.get('Team','')} vs {_r.get('Opponent','')}",
-        "Stat": _r.get("Stat", ""),
-        "Market Edge": _r.get("Market Edge", ""),
-        "Pick": _r.get("Pick", ""),
-        "Line": _r.get("Line", ""),
-        "Proj": _r.get("Proj", ""),
-        "Win Prob": _r.get("Win Prob", ""),
-        "_p": float(_r.get("_sort", 60.0))
-    })
+    _nba_4, _nhl_4 = [], []
+    _seen_g4, _seen_p4 = set(), set()
 
-for _r in sorted(shared_nhl_cands, key=lambda x: (x.get("_has_book", 0), x.get("_prob", 0)), reverse=True):
-    _pn = str(_r.get("Player", "")).strip()
-    _gm = str(_r.get("Matchup", "")).strip()
-    if _pn in _seen_p4 or f"NHL_{_gm}" in _seen_g4:
-        continue
-    _seen_p4.add(_pn)
-    _seen_g4.add(f"NHL_{_gm}")
-    _nhl_4.append({
-        "Sport": "🏒 NHL",
-        "Player": _pn,
-        "Matchup": _gm,
-        "Stat": _r.get("Stat", ""),
-        "Market Edge": _r.get("Market Edge", ""),
-        "Pick": _r.get("Pick", ""),
-        "Line": _r.get("Line", ""),
-        "Proj": _r.get("Proj", ""),
-        "Win Prob": _r.get("Win Prob", ""),
-        "_p": float(_r.get("_prob", 60.0))
-    })
+    for _r in sorted(shared_nba_cands, key=lambda x: (x.get("_has_book", 0), x.get("_sort", 0)), reverse=True):
+        _pn = str(_r.get("Player", "")).strip()
+        _gp = str(_r.get("_game_pair", f"{_r.get('Team','')}-{_r.get('Opponent','')}")).strip()
+        if _pn in _seen_p4 or f"NBA_{_gp}" in _seen_g4:
+            continue
+        _seen_p4.add(_pn)
+        _seen_g4.add(f"NBA_{_gp}")
+        _nba_4.append({
+            "Sport": "🏀 NBA",
+            "Player": _pn,
+            "Matchup": f"{_r.get('Team','')} vs {_r.get('Opponent','')}",
+            "Stat": _r.get("Stat", ""),
+            "Market Edge": _r.get("Market Edge", ""),
+            "Pick": _r.get("Pick", ""),
+            "Line": _r.get("Line", ""),
+            "Proj": _r.get("Proj", ""),
+            "Win Prob": _r.get("Win Prob", ""),
+            "_p": float(_r.get("_sort", 60.0))
+        })
 
-# Prioritize balanced 2 NBA + 2 NHL legs, then fill any remaining slot from top available 60.0%+ plays
-_four_legs = _nba_4[:2] + _nhl_4[:2]
-_leftovers = sorted(_nba_4[2:] + _nhl_4[2:], key=lambda x: x["_p"], reverse=True)
-while len(_four_legs) < 4 and _leftovers:
-    _four_legs.append(_leftovers.pop(0))
+    for _r in sorted(shared_nhl_cands, key=lambda x: (x.get("_has_book", 0), x.get("_prob", 0)), reverse=True):
+        _pn = str(_r.get("Player", "")).strip()
+        _gm = str(_r.get("Matchup", "")).strip()
+        if _pn in _seen_p4 or f"NHL_{_gm}" in _seen_g4:
+            continue
+        _seen_p4.add(_pn)
+        _seen_g4.add(f"NHL_{_gm}")
+        _nhl_4.append({
+            "Sport": "🏒 NHL",
+            "Player": _pn,
+            "Matchup": _gm,
+            "Stat": _r.get("Stat", ""),
+            "Market Edge": _r.get("Market Edge", ""),
+            "Pick": _r.get("Pick", ""),
+            "Line": _r.get("Line", ""),
+            "Proj": _r.get("Proj", ""),
+            "Win Prob": _r.get("Win Prob", ""),
+            "_p": float(_r.get("_prob", 60.0))
+        })
 
-if len(_four_legs) == 4:
-    _p4_hit = calc_slip_hit_summary([x["_p"] for x in _four_legs], 4)
-    st.subheader(f"🎟️ Daily Cross-Sport 4-Man Power (10x • $25 / 1u -> $250) — {_p4_hit}")
-    st.dataframe(pd.DataFrame(_four_legs).drop(columns=["_p"]), use_container_width=True, hide_index=True)
-else:
-    st.info(f"🛑 Only {len(_four_legs)}/4 separate NBA + NHL games cleared the strict 60.0% bar today — sitting out the 4-Man Power ($0 risked).")
+    # Prioritize balanced 2 NBA + 2 NHL legs, then fill any remaining slot from top available 60.0%+ plays
+    _four_legs = _nba_4[:2] + _nhl_4[:2]
+    _leftovers = sorted(_nba_4[2:] + _nhl_4[2:], key=lambda x: x["_p"], reverse=True)
+    while len(_four_legs) < 4 and _leftovers:
+        _four_legs.append(_leftovers.pop(0))
+
+    if len(_four_legs) == 4:
+        _p4_hit = calc_slip_hit_summary([x["_p"] for x in _four_legs], 4)
+        st.subheader(f"🎟️ Daily Cross-Sport 4-Man Power (10x • $25 / 1u -> $250) — {_p4_hit}")
+        st.dataframe(pd.DataFrame(_four_legs).drop(columns=["_p"]), use_container_width=True, hide_index=True)
+    else:
+        st.info(f"🛑 Only {len(_four_legs)}/4 separate NBA + NHL games cleared the strict 60.0% bar today — sitting out the 4-Man Power ($0 risked).")
