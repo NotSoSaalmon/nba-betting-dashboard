@@ -1,4 +1,5 @@
 from datetime import timedelta
+from nhl_engine import project_nhl_prop
 from esports_engine import project_lol_prop, project_valorant_prop
 from cs2_engine import predict_bo3_maps_1_2, get_player_predicted_maps_multiplier, calculate_cs2_projection, predict_bo3_veto, ACTIVE_MAPS
 import os
@@ -136,7 +137,7 @@ with col_ref1:
     if st.button("🔄 Refresh All Models & Odds", use_container_width=True):
         import sys, subprocess
         with st.spinner("Pulling fresh NBA, NFL & Esports odds and recalculating projections..."):
-            for script_nm in ["fetch_odds.py", "fetch_nfl_odds.py", "fetch_pandascore_vetoes.py"]:
+            for script_nm in ["fetch_odds.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_pandascore_vetoes.py"]:
                 if os.path.exists(script_nm):
                     subprocess.run([sys.executable, script_nm], timeout=60)
             if sys.platform == "darwin":
@@ -149,7 +150,7 @@ with col_ref1:
 with col_ref2:
     st.caption("One-click sync for NBA, NFL, and Esports • Auto-filters started games in CST")
 
-tab_nba, tab_nfl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "🏈 NFL", "🎮 CS2", "🏆 LoL", "🎯 Valorant"])
+tab_nba, tab_nfl, tab_nhl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "🏈 NFL", "🏒 NHL", "🎮 CS2", "🏆 LoL", "🎯 Valorant"])
 
 with tab_nba:
     render_sport_wl_banner("NBA", "🏀 NBA")
@@ -726,3 +727,64 @@ with tab_val:
                 st.dataframe(out_v.drop(columns=["_prob"]), use_container_width=True, hide_index=True)
     else:
         st.info("⏸️ Valorant VCT off-season — run `fetch_esports_chrome.py` once VCT matches go live.")
+
+with tab_nhl:
+    render_sport_wl_banner("NHL", "🏒 NHL")
+    st.header("🏒 NHL Cross-Book Sharp Edge Engine (SOG • Points • Goals • Assists • Saves)")
+    st.caption("PrizePicks vs. DraftKings & FanDuel Sharp Consensus • Strict 60.0%+ Minimum Win Prob • 1 Player Per Game ($50 / 2u 2-Man Power)")
+    if os.path.exists("nhl_live_odds.csv") and os.path.getsize("nhl_live_odds.csv") > 5:
+        nhl_df = pd.read_csv("nhl_live_odds.csv")
+        if "COMMENCE_TIME" in nhl_df.columns:
+            nhl_df = nhl_df[nhl_df["COMMENCE_TIME"].apply(is_unstarted_cst)]
+        if nhl_df.empty:
+            st.info("No unstarted NHL games remaining today — click 🔄 Refresh All Models & Odds tomorrow morning.")
+        else:
+            nhl_rows = []
+            for _, nrow in nhl_df.iterrows():
+                res = project_nhl_prop(
+                    nrow["PLAYER_NAME"], nrow["STAT"], nrow["LINE"],
+                    nrow.get("MARKET_LINE", nrow["LINE"]),
+                    nrow.get("SHARP_OVER_PROB", 50.0),
+                    nrow.get("GAME_TOTAL", 6.0)
+                )
+                if res:
+                    nhl_rows.append({
+                        "Player": nrow["PLAYER_NAME"],
+                        "Matchup": nrow["GAME"],
+                        "Start (CST)": str(nrow.get("COMMENCE_TIME", "")),
+                        "Stat": nrow["STAT"],
+                        "Market Edge": res["Badge"],
+                        "Pick": res["Lean"],
+                        "Line": nrow["LINE"],
+                        "Proj": res["Proj"],
+                        "Win Prob": f"{res['WinProb']:.1f}%",
+                        "Environment": res["Env"],
+                        "_prob": res["WinProb"],
+                        "_has_book": res["HasBook"]
+                    })
+            if nhl_rows:
+                ndf_nhl = pd.DataFrame(nhl_rows).sort_values(by=["_has_book", "_prob"], ascending=[False, False])
+                cand_nhl = ndf_nhl[ndf_nhl["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
+                slip_nhl, games_nhl = [], set()
+                for _, sr in cand_nhl.iterrows():
+                    gm = str(sr["Matchup"]).strip()
+                    if gm in games_nhl:
+                        continue
+                    games_nhl.add(gm)
+                    slip_nhl.append(sr)
+                if len(slip_nhl) >= 2:
+                    s_df = pd.DataFrame(slip_nhl)
+                    st.subheader("🎟️ Recommended NHL 2-Man Power Slips ($50 / 2u Each • 1 Player Per Game)")
+                    _ns1 = s_df.iloc[0:2]
+                    st.markdown(f"**1️⃣ NHL 2-Man Power #1 (3x • $50 / 2u -> $150)** — {calc_slip_hit_summary(_ns1['_prob'].tolist(), 2)}")
+                    st.dataframe(_ns1.drop(columns=["_prob", "_has_book"]), use_container_width=True, hide_index=True)
+                    if len(s_df) >= 4:
+                        _ns2 = s_df.iloc[2:4]
+                        st.markdown(f"**2️⃣ NHL 2-Man Power #2 (3x • $50 / 2u -> $150)** — {calc_slip_hit_summary(_ns2['_prob'].tolist(), 2)}")
+                        st.dataframe(_ns2.drop(columns=["_prob", "_has_book"]), use_container_width=True, hide_index=True)
+                else:
+                    st.info("🛑 Fewer than 2 separate NHL games cleared 60.0% Win Prob today — sitting out ($0 risked).")
+                st.subheader(f"📋 Full NHL Cross-Book Edge Board ({len(ndf_nhl)} Props)")
+                st.dataframe(ndf_nhl.drop(columns=["_prob", "_has_book"]), use_container_width=True, hide_index=True)
+    else:
+        st.info("Click 🔄 Refresh All Models & Odds at the top to load today's cross-book NHL lines.")
