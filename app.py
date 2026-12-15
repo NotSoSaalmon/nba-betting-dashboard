@@ -123,14 +123,28 @@ def render_sport_wl_banner(sport_code, icon_title):
     l = int((_sub["Result"].astype(str).str.upper() == "LOSS").sum())
     wr = round((w / max(1, w + l)) * 100.0, 1)
     st.markdown(f"### {icon_title} Track Record: **{w}W - {l}L ({wr}%)** • `{w + l}` Graded Legs")
-    with st.expander(f"📊 View {sport_code} W/L Breakdown by Stat Category"):
+    with st.expander(f"📊 View {sport_code} W/L Breakdown by Stat Category & Over/Under"):
         st_rows = []
-        for st_name, grp in _sub.groupby("Stat"):
-            sw = int((grp["Result"].astype(str).str.upper() == "WIN").sum())
-            sl = int((grp["Result"].astype(str).str.upper() == "LOSS").sum())
-            st_rows.append({"Stat": st_name, "Wins": sw, "Losses": sl, "Win Rate": f"{round((sw / max(1, sw + sl)) * 100.0, 1)}%"})
-        st.dataframe(pd.DataFrame(st_rows), use_container_width=True, hide_index=True)
-
+        has_pick = "Pick" in _sub.columns
+        grp_cols = ["Stat", "Pick"] if has_pick else ["Stat"]
+        for keys, grp in _sub.groupby(grp_cols):
+            st_nm = keys[0] if has_pick else keys
+            pk_dir = str(keys[1]).upper() if has_pick else "ALL"
+            cw = int((grp["Result"].astype(str).str.upper() == "WIN").sum())
+            cl = int((grp["Result"].astype(str).str.upper() == "LOSS").sum())
+            cwr = round((cw / max(1, cw + cl)) * 100.0, 1)
+            st_rows.append({
+                "Stat": st_nm,
+                "Pick (Over/Under)": pk_dir,
+                "Wins": cw,
+                "Losses": cl,
+                "Win %": f"{cwr:.1f}%",
+                "Total": cw + cl,
+                "_wr": cwr
+            })
+        if st_rows:
+            st_df = pd.DataFrame(st_rows).sort_values(by=["_wr", "Total"], ascending=[False, False]).drop(columns=["_wr"])
+            st.dataframe(st_df, use_container_width=True, hide_index=True)
 
 col_ref1, col_ref2 = st.columns([1.4, 3.6])
 with col_ref1:
