@@ -150,6 +150,7 @@ with col_ref1:
 with col_ref2:
     st.caption("One-click sync for NBA, NFL, and Esports • Auto-filters started games in CST")
 
+shared_nba_cands, shared_nhl_cands = [], []
 tab_nba, tab_nfl, tab_nhl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "🏈 NFL", "🏒 NHL", "🎮 CS2", "🏆 LoL", "🎯 Valorant"])
 
 with tab_nba:
@@ -331,6 +332,7 @@ with tab_nba:
             scored_pool = build_parlay_pool(56.5, 60.0, 0.50)
             tier_used = "🛡️ Protected Light-Slate Mode (58.5%+ Sharp Consensus)"
 
+        shared_nba_cands.extend(scored_pool)
         selected_legs, used_players = [], set()
         for cand in scored_pool:
             p_nm = cand["Player"]
@@ -768,6 +770,7 @@ with tab_nhl:
             if nhl_rows:
                 ndf_nhl = pd.DataFrame(nhl_rows).sort_values(by=["_has_book", "_prob"], ascending=[False, False])
                 cand_nhl = ndf_nhl[ndf_nhl["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
+                shared_nhl_cands.extend(cand_nhl.to_dict("records"))
                 slip_nhl, games_nhl = [], set()
                 for _, sr in cand_nhl.iterrows():
                     gm = str(sr["Matchup"]).strip()
@@ -791,3 +794,63 @@ with tab_nhl:
                 st.dataframe(ndf_nhl.drop(columns=["_prob", "_has_book"]), use_container_width=True, hide_index=True)
     else:
         st.info("Click 🔄 Refresh All Models & Odds at the top to load today's cross-book NHL lines.")
+
+st.divider()
+st.header("🔥 Cross-Sport NBA + NHL 4-Man Power Builder (10x • $25 / 1u -> $250)")
+st.caption("Combines your highest-conviction 60.0%+ NBA & NHL plays • Strictly 1 player per game (full 10x payout) • Break-even is 10.0%")
+
+_nba_4, _nhl_4 = [], []
+_seen_g4, _seen_p4 = set(), set()
+
+for _r in sorted(shared_nba_cands, key=lambda x: (x.get("_has_book", 0), x.get("_sort", 0)), reverse=True):
+    _pn = str(_r.get("Player", "")).strip()
+    _gp = str(_r.get("_game_pair", f"{_r.get('Team','')}-{_r.get('Opponent','')}")).strip()
+    if _pn in _seen_p4 or f"NBA_{_gp}" in _seen_g4:
+        continue
+    _seen_p4.add(_pn)
+    _seen_g4.add(f"NBA_{_gp}")
+    _nba_4.append({
+        "Sport": "🏀 NBA",
+        "Player": _pn,
+        "Matchup": f"{_r.get('Team','')} vs {_r.get('Opponent','')}",
+        "Stat": _r.get("Stat", ""),
+        "Market Edge": _r.get("Market Edge", ""),
+        "Pick": _r.get("Pick", ""),
+        "Line": _r.get("Line", ""),
+        "Proj": _r.get("Proj", ""),
+        "Win Prob": _r.get("Win Prob", ""),
+        "_p": float(_r.get("_sort", 60.0))
+    })
+
+for _r in sorted(shared_nhl_cands, key=lambda x: (x.get("_has_book", 0), x.get("_prob", 0)), reverse=True):
+    _pn = str(_r.get("Player", "")).strip()
+    _gm = str(_r.get("Matchup", "")).strip()
+    if _pn in _seen_p4 or f"NHL_{_gm}" in _seen_g4:
+        continue
+    _seen_p4.add(_pn)
+    _seen_g4.add(f"NHL_{_gm}")
+    _nhl_4.append({
+        "Sport": "🏒 NHL",
+        "Player": _pn,
+        "Matchup": _gm,
+        "Stat": _r.get("Stat", ""),
+        "Market Edge": _r.get("Market Edge", ""),
+        "Pick": _r.get("Pick", ""),
+        "Line": _r.get("Line", ""),
+        "Proj": _r.get("Proj", ""),
+        "Win Prob": _r.get("Win Prob", ""),
+        "_p": float(_r.get("_prob", 60.0))
+    })
+
+# Prioritize balanced 2 NBA + 2 NHL legs, then fill any remaining slot from top available 60.0%+ plays
+_four_legs = _nba_4[:2] + _nhl_4[:2]
+_leftovers = sorted(_nba_4[2:] + _nhl_4[2:], key=lambda x: x["_p"], reverse=True)
+while len(_four_legs) < 4 and _leftovers:
+    _four_legs.append(_leftovers.pop(0))
+
+if len(_four_legs) == 4:
+    _p4_hit = calc_slip_hit_summary([x["_p"] for x in _four_legs], 4)
+    st.subheader(f"🎟️ Daily Cross-Sport 4-Man Power (10x • $25 / 1u -> $250) — {_p4_hit}")
+    st.dataframe(pd.DataFrame(_four_legs).drop(columns=["_p"]), use_container_width=True, hide_index=True)
+else:
+    st.info(f"🛑 Only {len(_four_legs)}/4 separate NBA + NHL games cleared the strict 60.0% bar today — sitting out the 4-Man Power ($0 risked).")
