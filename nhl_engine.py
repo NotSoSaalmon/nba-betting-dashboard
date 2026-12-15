@@ -28,15 +28,22 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
         away_tm, home_tm = parts[0], parts[1]
 
     if t_map and away_tm and home_tm:
-        sa_vals = [float(t_map[tm]["SA_GP"]) for tm in [away_tm, home_tm] if tm in t_map]
+        p_tm_abbr = str(prow.get("TEAM", "")).strip().lower() if prow is not None else ""
+        # Identify strictly the opponent team (never penalize a shooter for their own team's elite defense!)
+        opp_key = ""
+        for tm in [away_tm, home_tm]:
+            if tm in t_map and (not p_tm_abbr or p_tm_abbr not in tm):
+                opp_key = tm
+                break
+        sa_vals = [float(t_map[opp_key]["SA_GP"])] if opp_key else [float(t_map[tm]["SA_GP"]) for tm in [away_tm, home_tm] if tm in t_map]
         if sa_vals:
-            max_sa = max(sa_vals)
-            if max_sa >= 32.2:
-                opp_sa_mult = min(1.07, 1.0 + ((max_sa - 30.0) * 0.015))
-                tags.append(f"🎯 High-Shot Pace ({max_sa:.1f} SA/G)")
-            elif min(sa_vals) <= 27.2:
-                opp_sa_mult = 0.96
-                tags.append(f"🛡️ Tight Suppression ({min(sa_vals):.1f} SA/G)")
+            opp_sa = sa_vals[0]
+            if opp_sa >= 31.8:
+                opp_sa_mult = min(1.07, 1.0 + ((opp_sa - 30.0) * 0.015))
+                tags.append(f"🎯 Soft Opp Shots ({opp_sa:.1f} SA/G)")
+            elif opp_sa <= 27.2:
+                opp_sa_mult = 0.95
+                tags.append(f"🛡️ Tight Opp Defense ({opp_sa:.1f} SA/G)")
 
         # Check B2B Fatigue & Weak Penalty Kill (<77.5% PK) across matchup
         b2b_hit = [tm for tm in [away_tm, home_tm] if tm in t_map and int(t_map[tm].get("IS_B2B", 0)) == 1]
