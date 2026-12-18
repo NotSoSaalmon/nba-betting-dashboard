@@ -91,10 +91,24 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
                 stat_proj = ((l10_v * 0.55) + (split_v * 0.45)) * opp_sa_mult
         elif stat_code == "SAVES":
             l10_sv = float(prow.get("L10_SAVES", 0) or 0)
-            sv_pct = float(prow.get("SV_PCT", 0.905) or 0.905)
+            sv_pct = float(prow.get("SV_PCT", 0.908) or 0.908)
+            # For Goalie SAVES, scale by OPPONENT Shots For/GP (SF_GP) & goalie own-team B2B fatigue
+            goalie_shot_mult = 1.0
+            if opp_key and opp_key in t_map:
+                opp_sf = float(t_map[opp_key].get("SF_GP", 30.0) or 30.0)
+                goalie_shot_mult = max(0.88, min(1.14, opp_sf / 30.0))
+                if opp_sf >= 31.8:
+                    tags.append(f"🔫 High-Volume Opp ({opp_sf:.1f} SF/G)")
+                elif opp_sf <= 27.5:
+                    tags.append(f"🧊 Low-Shot Opp ({opp_sf:.1f} SF/G)")
+            own_tm = away_tm if (opp_key == home_tm) else home_tm
+            if own_tm and own_tm in t_map and int(t_map[own_tm].get("IS_B2B", 0)) == 1:
+                goalie_shot_mult *= 1.06
+                tags.append("🚨 Tired Def Ahead (B2B +6% Shots)")
+            sv_skill_mult = max(0.96, min(1.04, sv_pct / 0.905))
             if l10_sv > 0:
-                stat_proj = l10_sv * opp_sa_mult
-                if sv_pct >= 0.916:
+                stat_proj = ((l10_sv * 0.55) + ((30.0 * goalie_shot_mult * sv_pct) * 0.45)) * sv_skill_mult
+                if sv_pct >= 0.915:
                     tags.append(f"🧤 Elite .9{int(round((sv_pct-0.9)*1000)):02d} SV%")
         elif f"L10_{stat_code}" in prow.index:
             v10 = float(prow.get(f"L10_{stat_code}", 0) or 0)
