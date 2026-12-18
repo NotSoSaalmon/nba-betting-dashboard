@@ -106,6 +106,12 @@ if os.path.exists(f"{BASE}live_odds.csv"):
                     game_total=row.get("GAME_TOTAL", 226.0), spread=row.get("SPREAD", 0.0),
                     market_line=row.get("MARKET_LINE", None)
                 )
+                if all(c in p_df.columns for c in ["PTS", "REB", "AST"]):
+                    p_df = p_df.copy()
+                    p_df["PA"] = p_df["PTS"] + p_df["AST"]
+                    p_df["PR"] = p_df["PTS"] + p_df["REB"]
+                    p_df["RA"] = p_df["REB"] + p_df["AST"]
+                    p_df["PRA"] = p_df["PTS"] + p_df["REB"] + p_df["AST"]
                 raw_candidates.append({
                     "Player": p_name, "Team": t_abbr, "Stat": stat, "Pick": lean, "Line": line,
                     "WinProb": win_prob, "DvP": dvp_label, "Usage": usage_note, "HitPct": ((p_df[p_df['MIN'] >= 15].head(10)[stat] > line).mean() if lean == 'OVER' else (p_df[p_df['MIN'] >= 15].head(10)[stat] < line).mean())

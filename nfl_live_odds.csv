@@ -7,13 +7,13 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Cooper Kupp,REC_YDS,15.5,15.5,50.0,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Eli Stowers,REC_YDS,12.5,12.5,49.36,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Zach Charbonnet,REC_YDS,11.5,11.5,50.21,39.5,11.5
-2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Elijah Moore,REC_YDS,11.5,10.0,50.11,39.5,11.5
+2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Elijah Moore,REC_YDS,11.5,10.0,50.64,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Zach Ertz,REC_YDS,9.5,10.0,50.52,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Saquon Barkley,REC_YDS,4.5,4.0,50.82,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Emanuel Wilson,REC_YDS,2.5,2.5,50.58,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Will Shipley,REC_YDS,0.5,0.5,50.0,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Tory Horton,REC_YDS,0.5,0.5,47.35,39.5,11.5
-2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Zach Charbonnet,RUSH_YDS,74.5,74.0,49.69,39.5,11.5
+2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Zach Charbonnet,RUSH_YDS,74.5,73.5,50.31,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Saquon Barkley,RUSH_YDS,46.5,47.5,49.69,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Emanuel Wilson,RUSH_YDS,35.5,37.0,50.42,39.5,11.5
 2026-12-18,2026-12-19 16:00,Seattle Seahawks @ Philadelphia Eagles,Joe Milton,RUSH_YDS,18.5,18.0,50.21,39.5,11.5
@@ -48,8 +48,8 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Sam Roush,REC_YDS,22.5,22.5,50.11,56.5,-3.0
 2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Keon Coleman,REC_YDS,18.5,18.5,49.64,56.5,-3.0
 2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,D'Andre Swift,REC_YDS,17.5,16.5,50.52,56.5,-3.0
-2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Ty Johnson,REC_YDS,15.5,15.0,50.21,56.5,-3.0
-2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Dawson Knox,REC_YDS,11.5,11.0,50.21,56.5,-3.0
+2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Ty Johnson,REC_YDS,14.5,15.0,50.21,56.5,-3.0
+2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Dawson Knox,REC_YDS,10.5,11.0,50.21,56.5,-3.0
 2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,James Cook,REC_YDS,9.5,9.5,50.64,56.5,-3.0
 2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Zavion Thomas,REC_YDS,8.5,8.5,50.11,56.5,-3.0
 2026-12-18,2026-12-19 19:20,Chicago Bears @ Buffalo Bills,Kyle Monangai,REC_YDS,7.5,8.0,49.49,56.5,-3.0
@@ -267,29 +267,25 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-18,2026-12-20 12:00,Miami Dolphins @ Green Bay Packers,Josh Jacobs,LONGEST_RUSH,15.5,15.5,47.85,42.5,-13.5
 2026-12-18,2026-12-20 12:00,Miami Dolphins @ Green Bay Packers,Ollie Gordon II,LONGEST_RUSH,13.5,13.5,47.15,42.5,-13.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Nico Collins,REC_YDS,65.5,66.0,50.21,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Parker Washington,REC_YDS,53.5,52.5,49.89,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Jakobi Meyers,REC_YDS,38.5,38.5,50.0,40.5,-3.5
+2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Parker Washington,REC_YDS,51.5,52.5,49.89,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Xavier Hutchinson,REC_YDS,34.5,33.0,50.11,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Tank Dell,REC_YDS,31.5,32.0,49.69,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Marvin Harrison Jr.,REC_YDS,27.5,28.0,49.79,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Brenton Strange,REC_YDS,24.5,24.5,50.0,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Dalton Schultz,REC_YDS,21.5,23.0,50.0,40.5,-3.5
+2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Marvin Harrison Jr.,REC_YDS,28.5,28.0,49.79,40.5,-3.5
+2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Dalton Schultz,REC_YDS,22.5,23.0,50.0,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Woody Marks,REC_YDS,14.5,15.0,50.21,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Kayshon Boutte,REC_YDS,13.5,13.5,50.26,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Bhayshul Tuten,REC_YDS,11.5,11.5,50.0,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Marlin Klein,REC_YDS,9.5,9.5,51.05,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Bhayshul Tuten,RUSH_YDS,65.5,67.0,50.11,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Woody Marks,RUSH_YDS,40.5,39.5,50.42,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Jawhar Jordan,RUSH_YDS,28.5,28.5,50.0,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,J.K. Dobbins,RUSH_YDS,25.5,25.5,50.0,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,C.J. Stroud,RUSH_YDS,11.5,11.5,49.58,40.5,-3.5
+2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Bhayshul Tuten,RUSH_ATT,16.5,16.5,49.79,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Woody Marks,RUSH_ATT,11.5,11.5,49.79,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,C.J. Stroud,PASS_ATT,35.5,35.5,51.55,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,C.J. Stroud,PASS_TDS,1.5,1.5,49.13,40.5,-3.5
+2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,C.J. Stroud,PASS_TDS,1.5,1.5,49.02,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Nico Collins,RECEPTIONS,5.0,4.5,56.11,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Xavier Hutchinson,RECEPTIONS,3.0,3.0,50.37,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Marvin Harrison Jr.,RECEPTIONS,2.5,2.5,51.46,40.5,-3.5
-2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Dalton Schultz,RECEPTIONS,2.5,2.5,54.48,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,Tank Dell,RECEPTIONS,2.5,2.5,52.34,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,C.J. Stroud,PASS_COMP,22.0,22.5,46.69,40.5,-3.5
 2026-12-18,2026-12-20 12:00,Jacksonville Jaguars @ Houston Texans,C.J. Stroud,LONGEST_COMP,38.5,38.5,48.97,40.5,-3.5
