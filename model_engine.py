@@ -1,3 +1,52 @@
+
+def build_role_tier_dvp(all_players_df):
+    """Brackets NBA players into Tier 1 (Alpha Engines), Tier 2 (Secondary Connectors), and Tier 3 (Role Finishers)
+    and measures how each defense performs specifically against each player bracket ($0)."""
+    if all_players_df is None or all_players_df.empty or "MATCHUP" not in all_players_df.columns:
+        return {}, {}
+    df = all_players_df[all_players_df["MIN"] >= 14].copy()
+    if df.empty:
+        return {}, {}
+
+    for c in ["PTS", "REB", "AST", "FG3M"]:
+        df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0)
+    df["PRA"] = df["PTS"] + df["REB"] + df["AST"]
+    df["PA"] = df["PTS"] + df["AST"]
+    df["PR"] = df["PTS"] + df["REB"]
+    df["RA"] = df["REB"] + df["AST"]
+
+    # Classify each player into Role Tier based on season per-game averages
+    p_avgs = df.groupby("PLAYER_NAME")[["PTS", "AST"]].mean()
+    player_tier = {}
+    for pname, r in p_avgs.iterrows():
+        if r["PTS"] >= 23.5 or r["AST"] >= 6.5:
+            player_tier[pname] = "T1_Alpha"
+        elif r["PTS"] >= 12.5 or r["AST"] >= 3.2:
+            player_tier[pname] = "T2_Connector"
+        else:
+            player_tier[pname] = "T3_Role"
+
+    df["ROLE_TIER"] = df["PLAYER_NAME"].map(player_tier).fillna("T3_Role")
+    df["OPP_ABBR"] = df["MATCHUP"].astype(str).apply(lambda m: m.split("vs.")[-1].strip() if "vs." in m else (m.split("@")[-1].strip() if "@" in m else ""))
+
+    if "_dt" not in df.columns and "GAME_DATE" in df.columns:
+        df["_dt"] = pd.to_datetime(df["GAME_DATE"], errors="coerce")
+    if "_dt" in df.columns and not pd.isna(df["_dt"].max()):
+        df = df[df["_dt"] >= (df["_dt"].max() - pd.Timedelta(days=30))]
+
+    tier_dvp = {}
+    for st in ["PTS", "REB", "AST", "PRA", "PA", "PR", "RA"]:
+        df[f"{st}_PM"] = df[st] / df["MIN"].clip(lower=1.0)
+        lg_t = df.groupby("ROLE_TIER")[f"{st}_PM"].mean().to_dict()
+        opp_t = df.groupby(["OPP_ABBR", "ROLE_TIER"])[f"{st}_PM"].agg(["mean", "count"]).reset_index()
+        for _, r in opp_t.iterrows():
+            if r["count"] < 5:
+                continue
+            lv = lg_t.get(r["ROLE_TIER"], 0)
+            if lv > 0:
+                tier_dvp[(r["OPP_ABBR"], r["ROLE_TIER"], st)] = round(float(r["mean"]) / float(lv), 3)
+    return player_tier, tier_dvp
+
 import os
 import json
 import math
