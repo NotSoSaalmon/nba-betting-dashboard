@@ -39,10 +39,10 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
         if sa_vals:
             opp_sa = sa_vals[0]
             if opp_sa >= 31.8:
-                opp_sa_mult = min(1.07, 1.0 + ((opp_sa - 30.0) * 0.015))
+                opp_sa_mult = min(1.11, 1.0 + ((opp_sa - 30.0) * 0.024))
                 tags.append(f"🎯 Soft Opp Shots ({opp_sa:.1f} SA/G)")
             elif opp_sa <= 27.2:
-                opp_sa_mult = 0.95
+                opp_sa_mult = max(0.92, 1.0 - ((30.0 - opp_sa) * 0.022))
                 tags.append(f"🛡️ Tight Opp Defense ({opp_sa:.1f} SA/G)")
 
         # Check B2B Fatigue & Weak Penalty Kill (<77.5% PK) across matchup
@@ -124,10 +124,12 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
     # Prioritize weak defenses on SOG Overs (+2.5% boost when facing Soft Opp Shots or Soft Positional DvP)
     is_soft_def = 1 if ("Soft Opp Shots" in " ".join(tags) or "Soft vs" in " ".join(tags)) else 0
     is_tight_def = 1 if ("Tight Opp Defense" in " ".join(tags) or "Tough vs" in " ".join(tags)) else 0
-    if stat_code == "SOG" and lean == "OVER" and is_soft_def:
+    if lean == "OVER" and is_soft_def:
+        raw_side_prob += 3.0
+    elif lean == "OVER" and is_tight_def:
+        raw_side_prob -= 4.0
+    elif lean == "UNDER" and is_tight_def:
         raw_side_prob += 2.5
-    elif stat_code == "SOG" and lean == "OVER" and is_tight_def:
-        raw_side_prob -= 3.5
     win_prob = min(73.5, max(50.5, round(raw_side_prob, 1)))
 
     s_side = sh_over if lean == "OVER" else (100.0 - sh_over)
