@@ -780,7 +780,7 @@ with tab_nhl:
                         "Win Prob": f"{res['WinProb']:.1f}%",
                         "Environment": res["Env"],
                         "_prob": res["WinProb"],
-                        "_has_book": res["HasBook"]
+                        "_has_book": res["HasBook"], "_soft_def": res.get("SoftDef", 0), "_tight_def": res.get("TightDef", 0)
                     })
             if nhl_rows:
                 ndf_nhl = pd.DataFrame(nhl_rows).sort_values(by=["_soft_def", "_has_book", "_prob"], ascending=[False, False, False])
@@ -798,15 +798,15 @@ with tab_nhl:
                     st.subheader("🎟️ Recommended NHL 2-Man Power Slips ($50 / 2u Each • 1 Player Per Game)")
                     _ns1 = s_df.iloc[0:2]
                     st.markdown(f"**1️⃣ NHL 2-Man Power #1 (3x • $50 / 2u -> $150)** — {calc_slip_hit_summary(_ns1['_prob'].tolist(), 2)}")
-                    st.dataframe(_ns1.drop(columns=["_prob", "_has_book"]), use_container_width=True, hide_index=True)
+                    st.dataframe(_ns1.drop(columns=["_prob", "_has_book", "_soft_def", "_tight_def"], errors="ignore"), use_container_width=True, hide_index=True)
                     if len(s_df) >= 4:
                         _ns2 = s_df.iloc[2:4]
                         st.markdown(f"**2️⃣ NHL 2-Man Power #2 (3x • $50 / 2u -> $150)** — {calc_slip_hit_summary(_ns2['_prob'].tolist(), 2)}")
-                        st.dataframe(_ns2.drop(columns=["_prob", "_has_book"]), use_container_width=True, hide_index=True)
+                        st.dataframe(_ns2.drop(columns=["_prob", "_has_book", "_soft_def", "_tight_def"], errors="ignore"), use_container_width=True, hide_index=True)
                 else:
                     st.info("🛑 Fewer than 2 separate NHL games cleared 60.0% Win Prob today — sitting out ($0 risked).")
                 st.subheader(f"📋 Full NHL Cross-Book Edge Board ({len(ndf_nhl)} Props)")
-                st.dataframe(ndf_nhl.drop(columns=["_prob", "_has_book"]), use_container_width=True, hide_index=True)
+                st.dataframe(ndf_nhl.drop(columns=["_prob", "_has_book", "_soft_def", "_tight_def"], errors="ignore"), use_container_width=True, hide_index=True)
     else:
         st.info("Click 🔄 Refresh All Models & Odds at the top to load today's cross-book NHL lines.")
 
