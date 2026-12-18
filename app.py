@@ -815,7 +815,7 @@ st.divider()
 if not shared_nba_cands and "edge_rows" in dir():
     shared_nba_cands = [r for r in edge_rows if r.get("_sort", 0) >= 60.0 and "Tough" not in str(r.get("DvP", ""))]
 if not shared_nhl_cands and "ndf_nhl" in dir() and not ndf_nhl.empty:
-    shared_nhl_cands = ndf_nhl[(ndf_nhl["_prob"] >= 60.0) & ((ndf_nhl["Stat"].isin(["PTS", "SOG", "SAVES"])) | (ndf_nhl["_has_book"] == 1))].to_dict("records")
+    shared_nhl_cands = ndf_nhl[(ndf_nhl["_prob"] >= 60.0) & ((ndf_nhl["Stat"].isin(["PTS", "SAVES"])) | ((ndf_nhl["Stat"] == "SOG") & ((ndf_nhl["_soft_def"] == 1) | (ndf_nhl["_has_book"] == 1) | (ndf_nhl["Pick"] == "UNDER"))) | (ndf_nhl["_has_book"] == 1))].to_dict("records")
 
 with top_combo_slot:
     st.header("🔥 Cross-Sport NBA + NHL 4-Man Power Builder (10x • $25 / 1u -> $250)")
