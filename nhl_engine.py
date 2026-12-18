@@ -94,14 +94,20 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
             sv_pct = float(prow.get("SV_PCT", 0.908) or 0.908)
             # For Goalie SAVES, scale by OPPONENT Shots For/GP (SF_GP) & goalie own-team B2B fatigue
             goalie_shot_mult = 1.0
-            if opp_key and opp_key in t_map:
-                opp_sf = float(t_map[opp_key].get("SF_GP", 30.0) or 30.0)
-                goalie_shot_mult = max(0.88, min(1.14, opp_sf / 30.0))
-                if opp_sf >= 31.8:
-                    tags.append(f"🔫 High-Volume Opp ({opp_sf:.1f} SF/G)")
-                elif opp_sf <= 27.5:
-                    tags.append(f"🧊 Low-Shot Opp ({opp_sf:.1f} SF/G)")
             own_tm = away_tm if (opp_key == home_tm) else home_tm
+            opp_sf = float(t_map[opp_key].get("SF_GP", 30.0) or 30.0) if (opp_key and opp_key in t_map) else 30.0
+            own_sa = float(t_map[own_tm].get("SA_GP", 30.0) or 30.0) if (own_tm and own_tm in t_map) else 30.0
+            # Expected Shots Against blends 50% Opponent Shots For/GP + 50% Goalie Own-Team Shots Against/GP
+            expected_sa = (opp_sf * 0.50) + (own_sa * 0.50)
+            goalie_shot_mult = max(0.86, min(1.16, expected_sa / 30.0))
+            if own_sa >= 31.5:
+                tags.append(f"🕳️ Porous Own Def ({own_sa:.1f} SA/G)")
+            elif own_sa <= 27.5:
+                tags.append(f"🧱 Stingy Own Def ({own_sa:.1f} SA/G)")
+            if opp_sf >= 31.8:
+                tags.append(f"🔫 High-Shot Opp ({opp_sf:.1f} SF/G)")
+            elif opp_sf <= 27.5:
+                tags.append(f"🧊 Low-Shot Opp ({opp_sf:.1f} SF/G)")
             if own_tm and own_tm in t_map and int(t_map[own_tm].get("IS_B2B", 0)) == 1:
                 goalie_shot_mult *= 1.06
                 tags.append("🚨 Tired Def Ahead (B2B +6% Shots)")
