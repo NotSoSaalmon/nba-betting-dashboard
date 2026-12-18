@@ -783,7 +783,7 @@ with tab_nhl:
                         "_has_book": res["HasBook"]
                     })
             if nhl_rows:
-                ndf_nhl = pd.DataFrame(nhl_rows).sort_values(by=["_has_book", "_prob"], ascending=[False, False])
+                ndf_nhl = pd.DataFrame(nhl_rows).sort_values(by=["_soft_def", "_has_book", "_prob"], ascending=[False, False, False])
                 cand_nhl = ndf_nhl[ndf_nhl["_prob"] >= 60.0].drop_duplicates(subset=["Player"])
                 shared_nhl_cands.extend(cand_nhl.to_dict("records"))
                 slip_nhl, games_nhl = [], set()

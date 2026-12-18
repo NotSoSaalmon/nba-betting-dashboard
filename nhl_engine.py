@@ -119,11 +119,19 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
 
     model_over = (stat_over * 0.60) + (emp_over * 0.40)
     blended_over = ((sh_over * 0.52) + (model_over * 0.48)) if sh_over != 50.0 else model_over
-    lean = "OVER" if blended_over >= 50.0 else "UNDER"
-    win_prob = min(73.0, max(50.5, round(blended_over if lean == "OVER" else (100.0 - blended_over), 1)))
+    lean = "OVER" if proj >= lv else "UNDER"
+    raw_side_prob = blended_over if lean == "OVER" else (100.0 - blended_over)
+    # Prioritize weak defenses on SOG Overs (+2.5% boost when facing Soft Opp Shots or Soft Positional DvP)
+    is_soft_def = 1 if ("Soft Opp Shots" in " ".join(tags) or "Soft vs" in " ".join(tags)) else 0
+    is_tight_def = 1 if ("Tight Opp Defense" in " ".join(tags) or "Tough vs" in " ".join(tags)) else 0
+    if stat_code == "SOG" and lean == "OVER" and is_soft_def:
+        raw_side_prob += 2.5
+    elif stat_code == "SOG" and lean == "OVER" and is_tight_def:
+        raw_side_prob -= 3.5
+    win_prob = min(73.5, max(50.5, round(raw_side_prob, 1)))
 
     s_side = sh_over if lean == "OVER" else (100.0 - sh_over)
     has_book = 1 if (((ml - lv) if lean == "OVER" else (lv - ml)) >= 0.40 or s_side >= 55.5) else 0
     badge = f"🔥 Book Edge ({ml} | {s_side:.0f}%)" if has_book else "📊 Model Edge"
     env = " • ".join([f"🏒 Total {gt}"] + tags)
-    return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Badge": badge, "Env": env, "HasBook": has_book, "HitRate": hit_rate_str}
+    return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Badge": badge, "Env": env, "HasBook": has_book, "HitRate": hit_rate_str, "SoftDef": is_soft_def, "TightDef": is_tight_def}
