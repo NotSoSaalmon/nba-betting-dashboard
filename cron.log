@@ -1,0 +1,1384 @@
+Fetching team pace and defensive ratings...
+Saved team_ratings.csv!
+Fetching game logs for ALL NBA players...
+Saved all_player_logs.csv!
+Found 13 NBA games. Fetching player props...
+Saved 316 live player prop lines to live_odds.csv!
+[main f666a54] Daily 5AM data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 2966 insertions(+), 2702 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 79 players currently marked OUT to injuries_out.csv!
+Found 5 NBA games. Fetching player props + game environments...
+Saved 155 live props with Vegas totals & spreads!
+Graded pick history saved (30 total tracked picks)!
+[main 5a6a1b2] Daily 5AM data refresh, injuries, & auto-grading
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 2088 insertions(+), 2064 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 93 players currently marked OUT to injuries_out.csv!
+Found 9 NBA games. Fetching player props + game environments...
+Saved 312 live props with Vegas totals & spreads!
+Graded pick history saved (45 total tracked picks)!
+[main 4e80a83] Daily 5AM data refresh, injuries, & auto-grading
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 3167 insertions(+), 2870 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 88 players currently marked OUT to injuries_out.csv!
+Found 8 NBA games. Fetching player props + game environments...
+Saved 291 live props with Vegas totals & spreads!
+Graded pick history saved (60 total tracked picks)!
+[main 5da21df] Daily 5AM data refresh, injuries, & auto-grading
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 3106 insertions(+), 2914 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 77 players currently marked OUT to injuries_out.csv!
+Found 5 NBA games. Fetching player props + game environments...
+Saved 176 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main 54580d1] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 3205 insertions(+), 3145 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 87 players currently marked OUT to injuries_out.csv!
+Found 12 NBA games. Fetching player props + game environments...
+Saved 382 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main 71844f9] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 3469 insertions(+), 3148 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+Saved 92 players currently marked OUT to injuries_out.csv!
+Found 4 NBA games. Fetching player props + game environments...
+Saved 128 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main 293773f] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 4 files changed, 409 insertions(+), 656 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 83 players currently marked OUT to injuries_out.csv!
+Found 9 NBA games. Fetching player props + game environments...
+Saved 316 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main fcb9926] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 1704 insertions(+), 1155 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+Saved 96 players currently marked OUT to injuries_out.csv!
+Found 6 NBA games. Fetching player props + game environments...
+Saved 187 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main 9f24537] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 223 insertions(+), 339 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 92 players currently marked OUT to injuries_out.csv!
+Found 7 NBA games. Fetching player props + game environments...
+Saved 217 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main 8f553e6] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 6 files changed, 1130 insertions(+), 795 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+Saved 92 players currently marked OUT to injuries_out.csv!
+Found 10 NBA games. Fetching player props + game environments...
+Saved 317 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main 5977295] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 346 insertions(+), 246 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 76 players currently marked OUT to injuries_out.csv!
+Found 7 NBA games. Fetching player props + game environments...
+Saved 133 live props with Vegas totals & spreads!
+Updated model_weights.json: {'PTS_OVER': 1.0, 'PTS_UNDER': 1.0, 'REB_OVER': 1.0, 'REB_UNDER': 1.0, 'AST_OVER': np.float64(0.9856), 'AST_UNDER': 1.0, 'global_bias_adj': np.float64(0.0173), 'sample_size': 44}
+[main d11fe91] Daily 5AM refresh, auto-grading, & self-calibration
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 1650 insertions(+), 1465 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 78 players currently marked OUT to injuries_out.csv!
+Saved 9 scheduled NBA games for 2026-11-25 (0 API credits used)!
+Found 9 NBA games scheduled for 2026-11-25.
+Skipped Miami Heat @ Philadelphia 76ers (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Chicago Bulls @ Charlotte Hornets (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Cleveland Cavaliers @ New York Knicks (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Minnesota Timberwolves @ Oklahoma City Thunder (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Brooklyn Nets @ Milwaukee Bucks (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Los Angeles Clippers @ Memphis Grizzlies (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Phoenix Suns @ Houston Rockets (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Sacramento Kings @ Golden State Warriors (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped San Antonio Spurs @ Portland Trail Blazers (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+0 props returned from API yet for 2026-11-25 — kept existing live_odds.csv.
+Graded pick history saved (180 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.017), 'PTS_UNDER': np.float64(0.9851), 'REB_OVER': np.float64(0.9532), 'REB_UNDER': np.float64(1.0886), 'AST_OVER': np.float64(0.9211), 'AST_UNDER': np.float64(1.107), 'win_rates': {'PTS_OVER': np.float64(60.0), 'PTS_UNDER': np.float64(56.2), 'REB_OVER': np.float64(52.5), 'REB_UNDER': np.float64(68.4), 'AST_OVER': np.float64(48.7), 'AST_UNDER': np.float64(70.6)}, 'global_bias_adj': np.float64(-0.002), 'sample_size': 171}
+Downloading 2026 NFL weekly player stats...
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main abaea66] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 8 files changed, 1560 insertions(+), 1489 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+Saved 77 players currently marked OUT to injuries_out.csv!
+Saved 0 scheduled NBA games for 2026-11-26 (0 API credits used)!
+Found 0 NBA games scheduled for 2026-11-26.
+0 props returned from API yet for 2026-11-26 — kept existing live_odds.csv.
+Graded pick history saved (180 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.017), 'PTS_UNDER': np.float64(0.9851), 'REB_OVER': np.float64(0.9532), 'REB_UNDER': np.float64(1.0886), 'AST_OVER': np.float64(0.9211), 'AST_UNDER': np.float64(1.107), 'win_rates': {'PTS_OVER': np.float64(60.0), 'PTS_UNDER': np.float64(56.2), 'REB_OVER': np.float64(52.5), 'REB_UNDER': np.float64(68.4), 'AST_OVER': np.float64(48.7), 'AST_UNDER': np.float64(70.6)}, 'global_bias_adj': np.float64(-0.002), 'sample_size': 171}
+Downloading 2026 NFL weekly player stats...
+Found 3 NFL game(s) in window (including any Tue/Wed games on Mondays)...
+[main b3111e5] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 22 insertions(+), 32 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+Saved 79 players currently marked OUT to injuries_out.csv!
+Saved 11 scheduled NBA games for 2026-11-27 (0 API credits used)!
+Found 11 NBA games scheduled for 2026-11-27.
+Skipped Miami Heat @ New York Knicks (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Brooklyn Nets @ Toronto Raptors (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Milwaukee Bucks @ Detroit Pistons (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Philadelphia 76ers @ Indiana Pacers (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Atlanta Hawks @ Boston Celtics (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Memphis Grizzlies @ Minnesota Timberwolves (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Dallas Mavericks @ Phoenix Suns (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Denver Nuggets @ Utah Jazz (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Graded pick history saved (180 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.017), 'PTS_UNDER': np.float64(0.9851), 'REB_OVER': np.float64(0.9532), 'REB_UNDER': np.float64(1.0886), 'AST_OVER': np.float64(0.9211), 'AST_UNDER': np.float64(1.107), 'win_rates': {'PTS_OVER': np.float64(60.0), 'PTS_UNDER': np.float64(56.2), 'REB_OVER': np.float64(52.5), 'REB_UNDER': np.float64(68.4), 'AST_OVER': np.float64(48.7), 'AST_UNDER': np.float64(70.6)}, 'global_bias_adj': np.float64(-0.002), 'sample_size': 171}
+Downloading 2026 NFL weekly player stats...
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main 4ff130c] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 18 insertions(+), 5 deletions(-)
+1/6 Fetching team advanced ratings...
+Could not fetch injuries: HTTPSConnectionPool(host='site.api.espn.com', port=443): Max retries exceeded with url: /apis/site/v2/sports/basketball/nba/injuries (Caused by NameResolutionError("HTTPSConnection(host='site.api.espn.com', port=443): Failed to resolve 'site.api.espn.com' ([Errno 8] nodename nor servname provided, or not known)"))
+Graded pick history saved (180 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.017), 'PTS_UNDER': np.float64(0.9851), 'REB_OVER': np.float64(0.9532), 'REB_UNDER': np.float64(1.0886), 'AST_OVER': np.float64(0.9211), 'AST_UNDER': np.float64(1.107), 'win_rates': {'PTS_OVER': np.float64(60.0), 'PTS_UNDER': np.float64(56.2), 'REB_OVER': np.float64(52.5), 'REB_UNDER': np.float64(68.4), 'AST_OVER': np.float64(48.7), 'AST_UNDER': np.float64(70.6)}, 'global_bias_adj': np.float64(-0.002), 'sample_size': 171}
+Downloading 2026 NFL weekly player stats...
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main f3ae0d1] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Rasheeds-MacBook-Air.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 79 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+Saved 79 players currently marked OUT to injuries_out.csv!
+Saved 10 scheduled NBA games for 2026-11-29 (0 API credits used)!
+Found 10 NBA games scheduled for 2026-11-29.
+Skipped Miami Heat @ Cleveland Cavaliers (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Boston Celtics @ San Antonio Spurs (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Los Angeles Lakers @ Memphis Grizzlies (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Phoenix Suns @ Utah Jazz (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Atlanta Hawks @ New York Knicks (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Denver Nuggets @ Toronto Raptors (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Graded pick history saved (180 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.017), 'PTS_UNDER': np.float64(0.9851), 'REB_OVER': np.float64(0.9532), 'REB_UNDER': np.float64(1.0886), 'AST_OVER': np.float64(0.9211), 'AST_UNDER': np.float64(1.107), 'win_rates': {'PTS_OVER': np.float64(60.0), 'PTS_UNDER': np.float64(56.2), 'REB_OVER': np.float64(52.5), 'REB_UNDER': np.float64(68.4), 'AST_OVER': np.float64(48.7), 'AST_UNDER': np.float64(70.6)}, 'global_bias_adj': np.float64(-0.002), 'sample_size': 171}
+Downloading 2026 NFL weekly player stats...
+Found 10 NFL game(s) in window (including any Tue/Wed games on Mondays)...
+[main 532c60c] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 4 files changed, 433 insertions(+), 352 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+Saved 84 players currently marked OUT to injuries_out.csv!
+Saved 7 scheduled NBA games for 2026-11-30 (0 API credits used)!
+Found 7 NBA games scheduled for 2026-11-30.
+Skipped Washington Wizards @ Charlotte Hornets (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Denver Nuggets @ Detroit Pistons (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Oklahoma City Thunder @ Brooklyn Nets (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Los Angeles Lakers @ Houston Rockets (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped Boston Celtics @ Dallas Mavericks (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped San Antonio Spurs @ Milwaukee Bucks (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+Skipped New Orleans Pelicans @ Sacramento Kings (HTTP 401): {"message":"Usage quota has been reached. See usage plans at https://the-odds-api.com","error_code":
+0 props returned from API yet for 2026-11-30 — kept existing live_odds.csv.
+Graded pick history saved (180 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.017), 'PTS_UNDER': np.float64(0.9851), 'REB_OVER': np.float64(0.9532), 'REB_UNDER': np.float64(1.0886), 'AST_OVER': np.float64(0.9211), 'AST_UNDER': np.float64(1.107), 'win_rates': {'PTS_OVER': np.float64(60.0), 'PTS_UNDER': np.float64(56.2), 'REB_OVER': np.float64(52.5), 'REB_UNDER': np.float64(68.4), 'AST_OVER': np.float64(48.7), 'AST_UNDER': np.float64(70.6)}, 'global_bias_adj': np.float64(-0.002), 'sample_size': 171}
+Downloading 2026 NFL weekly player stats...
+Found 1 NFL game(s) in window (including any Tue/Wed games on Mondays)...
+[main 169f64c] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 6 files changed, 587 insertions(+), 581 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+Saved 78 players currently marked OUT to injuries_out.csv!
+Saved 8 scheduled NBA games for 2026-12-01 (0 API credits used)!
+Found 8 NBA games scheduled for 2026-12-01.
+Graded pick history saved (180 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.017), 'PTS_UNDER': np.float64(0.9851), 'REB_OVER': np.float64(0.9532), 'REB_UNDER': np.float64(1.0886), 'AST_OVER': np.float64(0.9211), 'AST_UNDER': np.float64(1.107), 'win_rates': {'PTS_OVER': np.float64(60.0), 'PTS_UNDER': np.float64(56.2), 'REB_OVER': np.float64(52.5), 'REB_UNDER': np.float64(68.4), 'AST_OVER': np.float64(48.7), 'AST_UNDER': np.float64(70.6)}, 'global_bias_adj': np.float64(-0.002), 'sample_size': 171}
+Downloading 2026 NFL weekly player stats...
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main 1a84b4d] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 29 insertions(+), 34 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 87 players currently marked OUT to injuries_out.csv!
+Saved 11 scheduled NBA games for 2026-12-02 (0 API credits used)!
+Found 11 NBA games scheduled for 2026-12-02.
+Saved 538 props (413 from PrizePicks) for 2026-12-02!
+Graded pick history saved (286 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.014), 'PTS_UNDER': np.float64(0.9586), 'REB_OVER': np.float64(0.9851), 'REB_UNDER': np.float64(1.0808), 'AST_OVER': np.float64(0.9419), 'AST_UNDER': np.float64(1.0479), 'win_rates': {'PTS_OVER': np.float64(59.6), 'PTS_UNDER': np.float64(53.1), 'REB_OVER': np.float64(56.2), 'REB_UNDER': np.float64(67.5), 'AST_OVER': np.float64(51.2), 'AST_UNDER': np.float64(63.6)}, 'global_bias_adj': np.float64(0.0007), 'sample_size': 264}
+Downloading 2026 NFL weekly player stats...
+NFL data fetch skipped: [Errno 54] Connection reset by peer
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main 9c6ca99] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 1803 insertions(+), 1729 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+Saved 76 players currently marked OUT to injuries_out.csv!
+Saved 3 scheduled NBA games for 2026-12-03 (0 API credits used)!
+Found 3 NBA games scheduled for 2026-12-03.
+Saved 168 props (118 from PrizePicks) for 2026-12-03!
+Graded pick history saved (302 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.014), 'PTS_UNDER': np.float64(0.9586), 'REB_OVER': np.float64(0.9851), 'REB_UNDER': np.float64(1.0808), 'AST_OVER': np.float64(0.9419), 'AST_UNDER': np.float64(1.0479), 'win_rates': {'PTS_OVER': np.float64(59.6), 'PTS_UNDER': np.float64(53.1), 'REB_OVER': np.float64(56.2), 'REB_UNDER': np.float64(67.5), 'AST_OVER': np.float64(51.2), 'AST_UNDER': np.float64(63.6)}, 'global_bias_adj': np.float64(0.0007), 'sample_size': 264}
+Downloading 2026 NFL weekly player stats...
+Saved 12445 NFL player game rows to nfl_player_logs.csv!
+Found 1 NFL game(s) in window (including any Tue/Wed games on Mondays)...
+Saved 25 NFL player props to nfl_live_odds.csv!
+[main 24989b9] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 8 files changed, 603 insertions(+), 1031 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 75 players currently marked OUT to injuries_out.csv!
+Saved 2 scheduled NBA games for 2026-12-04 (0 API credits used)!
+Found 2 NBA games scheduled for 2026-12-04.
+Saved 101 props (79 from PrizePicks) for 2026-12-04!
+Graded pick history saved (314 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0117), 'PTS_UNDER': np.float64(0.9706), 'REB_OVER': np.float64(0.9927), 'REB_UNDER': np.float64(1.0808), 'AST_OVER': np.float64(0.9407), 'AST_UNDER': np.float64(1.0244), 'win_rates': {'PTS_OVER': np.float64(59.4), 'PTS_UNDER': np.float64(54.5), 'REB_OVER': np.float64(57.1), 'REB_UNDER': np.float64(67.5), 'AST_OVER': np.float64(51.0), 'AST_UNDER': np.float64(60.9)}, 'global_bias_adj': np.float64(0.0021), 'sample_size': 296}
+Downloading 2026 NFL weekly player stats...
+Saved 12511 NFL player game rows to nfl_player_logs.csv!
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main 0b66d05] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 10 files changed, 7419 insertions(+), 7107 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 77 players currently marked OUT to injuries_out.csv!
+Saved 2 scheduled NBA games for 2026-12-05 (0 API credits used)!
+Found 2 NBA games scheduled for 2026-12-05.
+Saved 114 props (81 from PrizePicks) for 2026-12-05!
+Graded pick history saved (326 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0145), 'PTS_UNDER': np.float64(0.9706), 'REB_OVER': np.float64(0.9991), 'REB_UNDER': np.float64(1.0939), 'AST_OVER': np.float64(0.932), 'AST_UNDER': np.float64(1.0244), 'win_rates': {'PTS_OVER': np.float64(59.7), 'PTS_UNDER': np.float64(54.5), 'REB_OVER': np.float64(57.9), 'REB_UNDER': np.float64(69.0), 'AST_OVER': np.float64(50.0), 'AST_UNDER': np.float64(60.9), 'PRA_OVER': np.float64(54.5)}, 'global_bias_adj': np.float64(0.0006), 'sample_size': 308, 'PRA_OVER': np.float64(0.9706)}
+Downloading 2026 NFL weekly player stats...
+Saved 12511 NFL player game rows to nfl_player_logs.csv!
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main 0df7ec4] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 9 files changed, 402 insertions(+), 333 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+Saved 77 players currently marked OUT to injuries_out.csv!
+Saved 7 scheduled NBA games for 2026-12-06 (0 API credits used)!
+Found 7 NBA games scheduled for 2026-12-06.
+Saved 355 props (257 from PrizePicks) for 2026-12-06!
+Graded pick history saved (338 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0145), 'PTS_UNDER': np.float64(0.9706), 'REB_OVER': np.float64(0.9991), 'REB_UNDER': np.float64(1.0939), 'AST_OVER': np.float64(0.932), 'AST_UNDER': np.float64(1.0244), 'win_rates': {'PTS_OVER': np.float64(59.7), 'PTS_UNDER': np.float64(54.5), 'REB_OVER': np.float64(57.9), 'REB_UNDER': np.float64(69.0), 'AST_OVER': np.float64(50.0), 'AST_UNDER': np.float64(60.9), 'PRA_OVER': np.float64(54.5)}, 'global_bias_adj': np.float64(0.0006), 'sample_size': 308, 'PRA_OVER': np.float64(0.9706)}
+Downloading 2026 NFL weekly player stats...
+Saved 12511 NFL player game rows to nfl_player_logs.csv!
+Found 12 NFL game(s) in window (including any Tue/Wed games on Mondays)...
+Saved 258 NFL player props to nfl_live_odds.csv!
+[main 85703b7] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 678 insertions(+), 187 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Saved 73 players currently marked OUT to injuries_out.csv!
+Saved 4 scheduled NBA games for 2026-12-07 (0 API credits used)!
+Found 4 NBA games scheduled for 2026-12-07.
+Saved 206 props (161 from PrizePicks) for 2026-12-07!
+Graded pick history saved (350 total tracked picks)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0383), 'PTS_UNDER': np.float64(0.957), 'REB_OVER': np.float64(1.0005), 'REB_UNDER': np.float64(1.1), 'AST_OVER': np.float64(0.932), 'AST_UNDER': np.float64(1.0383), 'win_rates': {'PTS_OVER': np.float64(62.5), 'PTS_UNDER': np.float64(52.9), 'REB_OVER': np.float64(58.1), 'REB_UNDER': np.float64(69.8), 'AST_OVER': np.float64(50.0), 'AST_UNDER': np.float64(62.5), 'PRA_OVER': np.float64(64.3)}, 'global_bias_adj': np.float64(-0.0005), 'sample_size': 332, 'PRA_OVER': np.float64(1.0534)}
+Downloading 2026 NFL weekly player stats...
+Saved 13318 NFL player game rows to nfl_player_logs.csv!
+Found 1 NFL game(s) in window (including any Tue/Wed games on Mondays)...
+Saved 20 NFL player props to nfl_live_odds.csv!
+[main f9a84f2] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 11 files changed, 1558 insertions(+), 929 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+Saved 76 players currently marked OUT to injuries_out.csv!
+Saved 2 scheduled NBA games for 2026-12-08 (0 API credits used)!
+Found 2 NBA games scheduled for 2026-12-08.
+Saved 116 props (93 from PrizePicks) for 2026-12-08!
+Graded pick history saved (1782 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0099), 'PTS_UNDER': np.float64(1.0259), 'REB_OVER': np.float64(1.0449), 'REB_UNDER': np.float64(1.1349), 'AST_OVER': np.float64(1.0666), 'AST_UNDER': np.float64(1.0702), 'win_rates': {'PTS_OVER': np.float64(59.2), 'PTS_UNDER': np.float64(61.1), 'REB_OVER': np.float64(63.3), 'REB_UNDER': np.float64(73.9), 'AST_OVER': np.float64(65.8), 'AST_UNDER': np.float64(66.3), 'PRA_OVER': np.float64(61.5), 'PRA_UNDER': np.float64(57.1), 'RA_OVER': np.float64(67.9), 'RA_UNDER': np.float64(72.6)}, 'global_bias_adj': np.float64(0.0143), 'sample_size': 1589, 'PRA_OVER': np.float64(1.0295), 'PRA_UNDER': np.float64(0.9927), 'RA_OVER': np.float64(1.0844), 'RA_UNDER': np.float64(1.1245)}
+Saved slip_history.csv (4 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL weekly player stats...
+Saved 13386 NFL player game rows to nfl_player_logs.csv!
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main 2b7a737] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 251 insertions(+), 227 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 0 scheduled NBA games for 2026-12-09 (0 API credits used)!
+Direct PrizePicks feed note: Expecting value: line 1 column 1 (char 0)
+Graded pick history saved (1782 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0007), 'PTS_UNDER': np.float64(0.9974), 'REB_OVER': np.float64(1.044), 'REB_UNDER': np.float64(1.122), 'AST_OVER': np.float64(1.0652), 'AST_UNDER': np.float64(1.072), 'win_rates': {'PTS_OVER': np.float64(58.1), 'PTS_UNDER': np.float64(57.7), 'REB_OVER': np.float64(63.2), 'REB_UNDER': np.float64(72.4), 'AST_OVER': np.float64(65.7), 'AST_UNDER': np.float64(66.5), 'PRA_OVER': np.float64(60.7), 'PRA_UNDER': np.float64(55.6), 'RA_OVER': np.float64(67.9), 'RA_UNDER': np.float64(72.6)}, 'global_bias_adj': np.float64(0.0137), 'sample_size': 1693, 'PRA_OVER': np.float64(1.0228), 'PRA_UNDER': np.float64(0.9792), 'RA_OVER': np.float64(1.0844), 'RA_UNDER': np.float64(1.1245)}
+Saved slip_history.csv (2 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL weekly player stats...
+Saved 13386 NFL player game rows to nfl_player_logs.csv!
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+[main 5059e39] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 103 insertions(+), 103 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 0 NBA games scheduled for 2026-12-09.
+0 props returned for 2026-12-09 (Credits Remaining: 19961).
+Saved slip_history.csv (2 total $25 6-Man Flex slips tracked)!
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   fetch_cs2_data.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.agents/
+	cron.log
+	cron_error.log
+
+no changes added to commit (use "git add" and/or "git commit -a")
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 13 scheduled NBA games for 2026-12-10 (0 API credits used)!
+Found 13 NBA games scheduled for 2026-12-10.
+✅ Credits Remaining: 19770 | Saved 811 standard lines (628 PrizePicks) with No-Vig +EV for 2026-12-10!
+Graded pick history saved (1857 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0007), 'PTS_UNDER': np.float64(0.9974), 'REB_OVER': np.float64(1.044), 'REB_UNDER': np.float64(1.122), 'AST_OVER': np.float64(1.0652), 'AST_UNDER': np.float64(1.072), 'win_rates': {'PTS_OVER': np.float64(58.1), 'PTS_UNDER': np.float64(57.7), 'REB_OVER': np.float64(63.2), 'REB_UNDER': np.float64(72.4), 'AST_OVER': np.float64(65.7), 'AST_UNDER': np.float64(66.5), 'PRA_OVER': np.float64(60.7), 'PRA_UNDER': np.float64(55.6), 'RA_OVER': np.float64(67.9), 'RA_UNDER': np.float64(72.6)}, 'global_bias_adj': np.float64(0.0137), 'sample_size': 1693, 'PRA_OVER': np.float64(1.0228), 'PRA_UNDER': np.float64(0.9792), 'RA_OVER': np.float64(1.0844), 'RA_UNDER': np.float64(1.1245)}
+Saved slip_history.csv (5 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL weekly player stats...
+Saved 13386 NFL player game rows to nfl_player_logs.csv!
+Found 1 NFL game(s) in window (including any Tue/Wed games on Mondays)...
+Saved 23 NFL player props to nfl_live_odds.csv!
+✅ Saved 127 verified Maps 1-2 CS2 lines with CST start times!
+[main f70e148] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 9 files changed, 1081 insertions(+), 969 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 13 NBA games scheduled for 2026-12-10.
+✅ Credits Remaining: 19565 | Saved 854 standard lines (668 PrizePicks) with No-Vig +EV for 2026-12-10!
+Saved slip_history.csv (5 total $25 6-Man Flex slips tracked)!
+✅ Saved 116 verified Maps 1-2 CS2 lines with CST start times!
+[main 12c46bd] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 847 insertions(+), 804 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 1 scheduled NBA games for 2026-12-11 (0 API credits used)!
+Found 1 NBA games scheduled for 2026-12-11.
+✅ Credits Remaining: 19551 | Saved 62 standard lines (48 PrizePicks) with No-Vig +EV for 2026-12-11!
+Graded pick history saved (1888 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(0.9963), 'PTS_UNDER': np.float64(0.9995), 'REB_OVER': np.float64(1.0482), 'REB_UNDER': np.float64(1.119), 'AST_OVER': np.float64(1.0505), 'AST_UNDER': np.float64(1.0704), 'win_rates': {'PTS_OVER': np.float64(57.6), 'PTS_UNDER': np.float64(57.9), 'REB_OVER': np.float64(63.7), 'REB_UNDER': np.float64(72.0), 'AST_OVER': np.float64(63.9), 'AST_UNDER': np.float64(66.3), 'PRA_OVER': np.float64(60.1), 'PRA_UNDER': np.float64(55.4), 'RA_OVER': np.float64(66.2), 'RA_UNDER': np.float64(72.5)}, 'global_bias_adj': np.float64(0.0122), 'sample_size': 1767, 'PRA_OVER': np.float64(1.0182), 'PRA_UNDER': np.float64(0.9783), 'RA_OVER': np.float64(1.0698), 'RA_UNDER': np.float64(1.1231)}
+Saved slip_history.csv (6 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL weekly player stats...
+Saved 13455 NFL player game rows to nfl_player_logs.csv!
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+✅ Saved 67 verified Maps 1-2 CS2 lines with CST start times!
+[main f4cb4cc] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 4 files changed, 92 insertions(+), 121 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 1 NBA games scheduled for 2026-12-11.
+✅ Credits Remaining: 19544 | Saved 61 standard lines (56 PrizePicks) with No-Vig +EV for 2026-12-11!
+Saved slip_history.csv (5 total $25 6-Man Flex slips tracked)!
+✅ Saved 87 verified Maps 1-2 CS2 lines with CST start times!
+[main 490325f] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 62 insertions(+), 64 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 8 scheduled NBA games for 2026-12-12 (0 API credits used)!
+Found 8 NBA games scheduled for 2026-12-12.
+✅ Credits Remaining: 19502 | Saved 501 standard lines (377 PrizePicks) with No-Vig +EV for 2026-12-12!
+Graded pick history saved (1963 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(0.9963), 'PTS_UNDER': np.float64(0.9995), 'REB_OVER': np.float64(1.0482), 'REB_UNDER': np.float64(1.119), 'AST_OVER': np.float64(1.0505), 'AST_UNDER': np.float64(1.0704), 'win_rates': {'PTS_OVER': np.float64(57.6), 'PTS_UNDER': np.float64(57.9), 'REB_OVER': np.float64(63.7), 'REB_UNDER': np.float64(72.0), 'AST_OVER': np.float64(63.9), 'AST_UNDER': np.float64(66.3), 'PRA_OVER': np.float64(60.1), 'PRA_UNDER': np.float64(55.4), 'RA_OVER': np.float64(66.2), 'RA_UNDER': np.float64(72.5)}, 'global_bias_adj': np.float64(0.0122), 'sample_size': 1767, 'PRA_OVER': np.float64(1.0182), 'PRA_UNDER': np.float64(0.9783), 'RA_OVER': np.float64(1.0698), 'RA_UNDER': np.float64(1.1231)}
+Saved slip_history.csv (6 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL weekly player stats...
+Saved 13455 NFL player game rows to nfl_player_logs.csv!
+Not Mon/Thu/Sun — skipping NFL odds to save API credits.
+✅ Saved 27 verified Maps 1-2 CS2 lines with CST start times!
+[main 3f32feb] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 5 files changed, 600 insertions(+), 137 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved slip_history.csv (5 total $25 6-Man Flex slips tracked)!
+✅ Saved 39 verified Maps 1-2 CS2 lines with CST start times!
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.agents/
+	cron.log
+	cron_error.log
+
+nothing added to commit but untracked files present (use "git add" to track)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 6 scheduled NBA games for 2026-12-13 (0 API credits used)!
+Found 6 NBA games scheduled for 2026-12-13.
+✅ Credits Remaining: 18326 | Saved 368 standard lines (281 PrizePicks) with No-Vig +EV for 2026-12-13!
+Graded pick history saved (3614 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(0.9931), 'PTS_UNDER': np.float64(0.995), 'REB_OVER': np.float64(1.0444), 'REB_UNDER': np.float64(1.1059), 'AST_OVER': np.float64(1.0396), 'AST_UNDER': np.float64(1.0689), 'win_rates': {'PTS_OVER': np.float64(57.2), 'PTS_UNDER': np.float64(57.4), 'REB_OVER': np.float64(63.2), 'REB_UNDER': np.float64(70.5), 'AST_OVER': np.float64(62.7), 'AST_UNDER': np.float64(66.1), 'PRA_OVER': np.float64(60.3), 'PRA_UNDER': np.float64(55.2), 'RA_OVER': np.float64(66.2), 'RA_UNDER': np.float64(70.7)}, 'global_bias_adj': np.float64(0.002), 'sample_size': 3420, 'PRA_OVER': np.float64(1.0194), 'PRA_UNDER': np.float64(0.9765), 'RA_OVER': np.float64(1.07), 'RA_UNDER': np.float64(1.1079)}
+Saved slip_history.csv (6 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+nflverse download note: [Errno 54] Connection reset by peer
+Found 30 NFL events. Pulling all open prop categories...
+✅ Saved 632 cross-book NFL lines across 10 categories!
+STAT
+REC_YDS         205
+RECEPTIONS      102
+RUSH_YDS         90
+LONGEST_RUSH     81
+RUSH_ATT         58
+PASS_ATT         28
+PASS_COMP        28
+LONGEST_COMP     28
+FG_MADE          10
+PASS_TDS          2
+✅ Saved 10 verified Maps 1-2 CS2 lines with CST start times!
+[main 5149d66] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 8 files changed, 977 insertions(+), 901 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 4 NBA games scheduled for 2026-12-13.
+✅ Credits Remaining: 17764 | Saved 208 standard lines (146 PrizePicks) with No-Vig +EV for 2026-12-13!
+Saved slip_history.csv (6 total $25 6-Man Flex slips tracked)!
+✅ Saved 47 verified Maps 1-2 CS2 lines with CST start times!
+[main c3f4679] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 251 insertions(+), 337 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 11 scheduled NBA games for 2026-12-14 (0 API credits used)!
+Found 11 NBA games scheduled for 2026-12-14.
+✅ Credits Remaining: 17679 | Saved 629 standard lines (436 PrizePicks) with No-Vig +EV for 2026-12-14!
+Graded pick history saved (3689 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(0.9931), 'PTS_UNDER': np.float64(0.995), 'REB_OVER': np.float64(1.0444), 'REB_UNDER': np.float64(1.1059), 'AST_OVER': np.float64(1.0396), 'AST_UNDER': np.float64(1.0689), 'win_rates': {'PTS_OVER': np.float64(57.2), 'PTS_UNDER': np.float64(57.4), 'REB_OVER': np.float64(63.2), 'REB_UNDER': np.float64(70.5), 'AST_OVER': np.float64(62.7), 'AST_UNDER': np.float64(66.1), 'PRA_OVER': np.float64(60.3), 'PRA_UNDER': np.float64(55.2), 'RA_OVER': np.float64(66.2), 'RA_UNDER': np.float64(70.7)}, 'global_bias_adj': np.float64(0.002), 'sample_size': 3420, 'PRA_OVER': np.float64(1.0194), 'PRA_UNDER': np.float64(0.9765), 'RA_OVER': np.float64(1.07), 'RA_UNDER': np.float64(1.1079)}
+Saved slip_history.csv (8 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+⚠️ 2026 parquet returned 0 rows — keeping existing logs.
+Found 17 NFL events. Pulling all open prop categories...
+✅ Saved 47 verified Maps 1-2 CS2 lines with CST start times!
+[main c641d80] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 7 files changed, 842 insertions(+), 337 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 11 NBA games scheduled for 2026-12-14.
+✅ Saved 78 verified Maps 1-2 CS2 lines with CST start times!
+[main c2b5cf1] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 78 insertions(+), 50 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 2 scheduled NBA games for 2026-12-15 (0 API credits used)!
+Found 2 NBA games scheduled for 2026-12-15.
+✅ Credits Remaining: 16721 | Saved 168 standard lines (137 PrizePicks) with No-Vig +EV for 2026-12-15!
+Graded pick history saved (4090 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0378), 'PTS_UNDER': np.float64(0.9784), 'REB_OVER': np.float64(1.0459), 'REB_UNDER': np.float64(1.1032), 'AST_OVER': np.float64(1.0264), 'AST_UNDER': np.float64(1.0575), 'win_rates': {'PTS_OVER': np.float64(62.4), 'PTS_UNDER': np.float64(55.5), 'REB_OVER': np.float64(63.4), 'REB_UNDER': np.float64(70.1), 'AST_OVER': np.float64(61.1), 'AST_UNDER': np.float64(64.8), 'PRA_OVER': np.float64(59.9), 'PRA_UNDER': np.float64(52.9), 'RA_OVER': np.float64(64.6), 'RA_UNDER': np.float64(68.4)}, 'global_bias_adj': np.float64(0.0033), 'sample_size': 3940, 'PRA_OVER': np.float64(1.0159), 'PRA_UNDER': np.float64(0.957), 'RA_OVER': np.float64(1.0564), 'RA_UNDER': np.float64(1.0886)}
+Downloading 2026 NFL regular-season logs from nflverse...
+⚠️ 2026 parquet returned 0 rows — keeping existing logs.
+Found 16 NFL events. Pulling all open prop categories...
+✅ Saved 431 cross-book NFL lines across 10 categories!
+STAT
+REC_YDS         136
+RUSH_YDS         71
+LONGEST_RUSH     59
+RECEPTIONS       42
+RUSH_ATT         38
+PASS_ATT         26
+LONGEST_COMP     26
+PASS_COMP        20
+FG_MADE           8
+PASS_TDS          5
+✅ Saved 30 verified Maps 1-2 CS2 lines with CST start times!
+[main b22f47b] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 11 files changed, 1797 insertions(+), 1048 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 2 NBA games scheduled for 2026-12-15.
+✅ Credits Remaining: 16335 | Saved 176 standard lines (158 PrizePicks) with No-Vig +EV for 2026-12-15!
+✅ Saved 231 verified Maps 1-2 CS2 lines with CST start times!
+[main 6322719] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 4 files changed, 414 insertions(+), 202 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 13 scheduled NBA games for 2026-12-16 (0 API credits used)!
+Found 13 NBA games scheduled for 2026-12-16.
+✅ Credits Remaining: 16242 | Saved 1094 standard lines (894 PrizePicks) with No-Vig +EV for 2026-12-16!
+Graded pick history saved (4165 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0354), 'PTS_UNDER': np.float64(0.9838), 'REB_OVER': np.float64(1.039), 'REB_UNDER': np.float64(1.0991), 'AST_OVER': np.float64(1.0236), 'AST_UNDER': np.float64(1.0562), 'win_rates': {'PTS_OVER': np.float64(62.2), 'PTS_UNDER': np.float64(56.1), 'REB_OVER': np.float64(62.6), 'REB_UNDER': np.float64(69.7), 'AST_OVER': np.float64(60.8), 'AST_UNDER': np.float64(64.6), 'PRA_OVER': np.float64(59.4), 'PRA_UNDER': np.float64(52.1), 'RA_OVER': np.float64(64.3), 'RA_UNDER': np.float64(68.7)}, 'global_bias_adj': np.float64(0.0029), 'sample_size': 3984, 'PRA_OVER': np.float64(1.0115), 'PRA_UNDER': np.float64(0.9496), 'RA_OVER': np.float64(1.0532), 'RA_UNDER': np.float64(1.0906)}
+Downloading 2026 NFL regular-season logs from nflverse...
+nflverse download note: [Errno 54] Connection reset by peer
+Found 32 NFL events. Pulling all open prop categories...
+✅ Saved 144 verified Maps 1-2 CS2 lines with CST start times!
+[main 88c0bc3] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 9 files changed, 1645 insertions(+), 683 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 13 NBA games scheduled for 2026-12-16.
+✅ Credits Remaining: 16141 | Saved 1164 standard lines (964 PrizePicks) with No-Vig +EV for 2026-12-16!
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main b909e66] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 1162 insertions(+), 1236 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 3 scheduled NBA games for 2026-12-17 (0 API credits used)!
+Found 3 NBA games scheduled for 2026-12-17.
+✅ Credits Remaining: 16118 | Saved 266 standard lines (188 PrizePicks) with No-Vig +EV for 2026-12-17!
+Graded pick history saved (4234 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0309), 'PTS_UNDER': np.float64(0.9868), 'REB_OVER': np.float64(1.0305), 'REB_UNDER': np.float64(1.102), 'AST_OVER': np.float64(1.0207), 'AST_UNDER': np.float64(1.058), 'win_rates': {'PTS_OVER': np.float64(61.6), 'PTS_UNDER': np.float64(56.5), 'REB_OVER': np.float64(61.6), 'REB_UNDER': np.float64(70.0), 'AST_OVER': np.float64(60.4), 'AST_UNDER': np.float64(64.8), 'PRA_OVER': np.float64(59.1), 'PRA_UNDER': np.float64(52.4), 'RA_OVER': np.float64(63.9), 'RA_UNDER': np.float64(67.4)}, 'global_bias_adj': np.float64(0.0023), 'sample_size': 4061, 'PRA_OVER': np.float64(1.0096), 'PRA_UNDER': np.float64(0.9526), 'RA_OVER': np.float64(1.0503), 'RA_UNDER': np.float64(1.0796)}
+Downloading 2026 NFL regular-season logs from nflverse...
+⚠️ 2026 parquet returned 0 rows — keeping existing logs.
+Found 32 NFL events. Pulling all open prop categories...
+✅ Saved 500 cross-book NFL lines across 10 categories!
+STAT
+REC_YDS         185
+RUSH_YDS         84
+RECEPTIONS       84
+LONGEST_RUSH     36
+RUSH_ATT         30
+PASS_ATT         30
+PASS_COMP        25
+LONGEST_COMP     15
+PASS_TDS          6
+FG_MADE           5
+✅ Saved 164 verified Maps 1-2 CS2 lines with CST start times!
+[main 9d63f90] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 10 files changed, 1738 insertions(+), 2041 deletions(-)
+Injury fetch warning: HTTPSConnectionPool(host='espn.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='espn.com', port=443): Failed to resolve 'espn.com' ([Errno 8] nodename nor servname provided, or not known)"))
+Saved 0 OUT players and 0 GTD/Questionable players!
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main eb64934] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 164 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 12 scheduled NBA games for 2026-12-18 (0 API credits used)!
+Found 12 NBA games scheduled for 2026-12-18.
+Graded pick history saved (4234 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0309), 'PTS_UNDER': np.float64(0.9868), 'REB_OVER': np.float64(1.0305), 'REB_UNDER': np.float64(1.102), 'AST_OVER': np.float64(1.0207), 'AST_UNDER': np.float64(1.058), 'win_rates': {'PTS_OVER': np.float64(61.6), 'PTS_UNDER': np.float64(56.5), 'REB_OVER': np.float64(61.6), 'REB_UNDER': np.float64(70.0), 'AST_OVER': np.float64(60.4), 'AST_UNDER': np.float64(64.8), 'PRA_OVER': np.float64(59.1), 'PRA_UNDER': np.float64(52.4), 'RA_OVER': np.float64(63.9), 'RA_UNDER': np.float64(67.4)}, 'global_bias_adj': np.float64(0.0023), 'sample_size': 4061, 'PRA_OVER': np.float64(1.0096), 'PRA_UNDER': np.float64(0.9526), 'RA_OVER': np.float64(1.0503), 'RA_UNDER': np.float64(1.0796)}
+Downloading 2026 NFL regular-season logs from nflverse...
+nflverse download note: [Errno 54] Connection reset by peer
+Found 30 NFL events. Pulling all open prop categories...
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main 1c97480] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+Injury fetch warning: HTTPSConnectionPool(host='espn.com', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1082)')))
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved slip_history.csv (8 total $25 6-Man Flex slips tracked)!
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main fb61b4c] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 3 insertions(+), 87 deletions(-)
+1/6 Fetching team advanced ratings...
+Injury fetch warning: HTTPSConnectionPool(host='espn.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='espn.com', port=443): Failed to resolve 'espn.com' ([Errno 8] nodename nor servname provided, or not known)"))
+Saved 0 OUT players and 0 GTD/Questionable players!
+Graded pick history saved (4281 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.033), 'PTS_UNDER': np.float64(0.9825), 'REB_OVER': np.float64(1.0279), 'REB_UNDER': np.float64(1.09), 'AST_OVER': np.float64(1.0281), 'AST_UNDER': np.float64(1.057), 'win_rates': {'PTS_OVER': np.float64(61.9), 'PTS_UNDER': np.float64(55.9), 'REB_OVER': np.float64(61.3), 'REB_UNDER': np.float64(68.6), 'AST_OVER': np.float64(61.3), 'AST_UNDER': np.float64(64.7), 'PRA_OVER': np.float64(59.2), 'PRA_UNDER': np.float64(53.5), 'RA_OVER': np.float64(62.6), 'RA_UNDER': np.float64(67.3)}, 'global_bias_adj': np.float64(0.0022), 'sample_size': 4100, 'PRA_OVER': np.float64(1.0099), 'PRA_UNDER': np.float64(0.9617), 'RA_OVER': np.float64(1.0391), 'RA_UNDER': np.float64(1.0793)}
+Saved slip_history.csv (8 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+nflverse download note: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main 4bcc443] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Rasheeds-MacBook-Air.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+Injury fetch warning: HTTPSConnectionPool(host='espn.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='espn.com', port=443): Failed to resolve 'espn.com' ([Errno 8] nodename nor servname provided, or not known)"))
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved slip_history.csv (9 total $25 6-Man Flex slips tracked)!
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main a3e8912] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Rasheeds-MacBook-Air.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 2 files changed, 41 deletions(-)
+1/6 Fetching team advanced ratings...
+Injury fetch warning: HTTPSConnectionPool(host='espn.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='espn.com', port=443): Failed to resolve 'espn.com' ([Errno 8] nodename nor servname provided, or not known)"))
+Saved 0 OUT players and 0 GTD/Questionable players!
+Graded pick history saved (4356 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0311), 'PTS_UNDER': np.float64(0.9722), 'REB_OVER': np.float64(1.022), 'REB_UNDER': np.float64(1.0844), 'AST_OVER': np.float64(1.0298), 'AST_UNDER': np.float64(1.0517), 'win_rates': {'PTS_OVER': np.float64(61.7), 'PTS_UNDER': np.float64(54.7), 'REB_OVER': np.float64(60.6), 'REB_UNDER': np.float64(67.9), 'AST_OVER': np.float64(61.5), 'AST_UNDER': np.float64(64.1), 'PRA_OVER': np.float64(58.6), 'PRA_UNDER': np.float64(53.0), 'RA_OVER': np.float64(63.3), 'RA_UNDER': np.float64(66.9)}, 'global_bias_adj': np.float64(0.0027), 'sample_size': 4176, 'PRA_OVER': np.float64(1.0051), 'PRA_UNDER': np.float64(0.9574), 'RA_OVER': np.float64(1.0448), 'RA_UNDER': np.float64(1.0755)}
+Saved slip_history.csv (9 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+nflverse download note: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.agents/
+	cron.log
+	cron_error.log
+
+nothing added to commit but untracked files present (use "git add" to track)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 7 NBA games scheduled for 2026-12-20.
+✅ Credits Remaining: 13421 | Saved 565 standard lines (445 PrizePicks) with No-Vig +EV for 2026-12-20!
+Saved slip_history.csv (9 total $25 6-Man Flex slips tracked)!
+✅ Saved 25 verified Maps 1-2 CS2 lines with CST start times!
+[main 4be89b4] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 592 insertions(+), 348 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 10 scheduled NBA games for 2026-12-21 (0 API credits used)!
+Found 10 NBA games scheduled for 2026-12-21.
+✅ Credits Remaining: 13349 | Saved 849 standard lines (696 PrizePicks) with No-Vig +EV for 2026-12-21!
+Graded pick history saved (4431 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.028), 'PTS_UNDER': np.float64(0.9828), 'REB_OVER': np.float64(1.0267), 'REB_UNDER': np.float64(1.072), 'AST_OVER': np.float64(1.0286), 'AST_UNDER': np.float64(1.0497), 'win_rates': {'PTS_OVER': np.float64(61.3), 'PTS_UNDER': np.float64(56.0), 'REB_OVER': np.float64(61.1), 'REB_UNDER': np.float64(66.5), 'AST_OVER': np.float64(61.4), 'AST_UNDER': np.float64(63.8), 'PRA_OVER': np.float64(58.2), 'PRA_UNDER': np.float64(54.1), 'RA_OVER': np.float64(62.9), 'RA_UNDER': np.float64(65.2)}, 'global_bias_adj': np.float64(0.0027), 'sample_size': 4252, 'PRA_OVER': np.float64(1.0018), 'PRA_UNDER': np.float64(0.9669), 'RA_OVER': np.float64(1.0413), 'RA_UNDER': np.float64(1.0616)}
+Saved slip_history.csv (12 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+⚠️ 2026 parquet returned 0 rows — keeping existing logs.
+Found 17 NFL events. Pulling all open prop categories...
+✅ Saved 19 verified Maps 1-2 CS2 lines with CST start times!
+[main 86bed70] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Mac.attlocal.net>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 11 files changed, 1706 insertions(+), 1059 deletions(-)

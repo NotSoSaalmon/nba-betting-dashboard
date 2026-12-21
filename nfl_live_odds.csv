@@ -82,8 +82,8 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-21,2026-12-25 12:00,Green Bay Packers @ Chicago Bears,Christian Watson,RECEPTIONS,4.5,4.5,52.61,49.5,-3.5
 2026-12-21,2026-12-25 12:00,Green Bay Packers @ Chicago Bears,Savion Williams,RECEPTIONS,2.5,2.5,52.25,49.5,-3.5
 2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,DJ Moore,REC_YDS,56.5,54.0,50.21,51.5,3.0
-2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Pat Bryant,REC_YDS,56.5,57.0,49.79,51.5,3.0
-2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Khalil Shakir,REC_YDS,46.5,47.5,49.69,51.5,3.0
+2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Pat Bryant,REC_YDS,56.5,56.5,50.21,51.5,3.0
+2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Khalil Shakir,REC_YDS,46.5,47.0,50.21,51.5,3.0
 2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Jaylen Waddle,REC_YDS,40.5,40.0,49.79,51.5,3.0
 2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Dalton Kincaid,REC_YDS,37.5,37.5,50.21,51.5,3.0
 2026-12-21,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,RJ Harvey,REC_YDS,29.5,29.5,49.79,51.5,3.0
