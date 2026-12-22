@@ -72,7 +72,9 @@ def load_team_ratings():
                         continue
                     net = float(r[net_col]) if (net_col and pd.notna(r[net_col])) else (float(r[off_col]) - float(r[def_col]))
                     pace = float(r[pace_col]) if (pace_col and pd.notna(r[pace_col])) else 99.5
-                    out[tname] = (net, pace)
+                    ortg = float(r[off_col]) if (off_col and pd.notna(r[off_col])) else (114.0 + net * 0.5)
+                    drtg = float(r[def_col]) if (def_col and pd.notna(r[def_col])) else (114.0 - net * 0.5)
+                    out[tname] = (net, pace, ortg, drtg)
                 if out:
                     return out
         except Exception:
@@ -215,6 +217,22 @@ def run():
             "Model Spread": model_sp_str,
             "Best Home Spread": best_sp_str,
             "O/U Total": cons_total,
+            "Model Total": (
+                (lambda raw_t: (
+                    (lambda blend_t: (
+                        f"{blend_t:.1f} ({'OVER' if blend_t > cons_total else 'UNDER'} {cons_total:g}, {abs(blend_t - cons_total):.1f} pt edge)"
+                        if abs(blend_t - cons_total) >= 1.0
+                        else f"{blend_t:.1f} (In line)"
+                    ))(round(((cons_total * locals().get("mkt_wt", 0.70)) + (raw_t * (1.0 - locals().get("mkt_wt", 0.70)))) * 2.0) / 2.0)
+                ))(
+                    (((hr[2] + ar[3] - 114.0) + (ar[2] + hr[3] - 114.0)) * (((hr[1] + ar[1]) * 0.5) / 100.0))
+                    - (1.2 if home_b2b else 0.0)
+                    - (1.2 if away_b2b else 0.0)
+                    - (0.65 * (locals().get("h_pen", 0.0) + locals().get("a_pen", 0.0)))
+                )
+                if (hr and ar and cons_total > 0)
+                else "Ratings CSV N/A"
+            ),
             "Pricing / Rest": sharp_note,
             "_ev": sort_ev,
         })
