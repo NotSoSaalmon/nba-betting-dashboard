@@ -79,11 +79,20 @@ def match_nhl_team(team_name, ratings):
             return v
     return None
 
+
+def load_nhl_splits():
+    path = "nhl_home_road_splits.csv"
+    if not os.path.exists(path) or os.path.getsize(path) <= 5:
+        return {}
+    df = pd.read_csv(path)
+    return {" ".join(str(r["TEAM_NAME"]).strip().lower().split()): r for _, r in df.iterrows()}
+
 def run():
     if not ODDS_KEY:
         print("ODDS_API_KEY missing in secrets.toml")
         return
     ratings = load_nhl_team_ratings()
+    splits = load_nhl_splits()
     lg_goals = (sum(v[0] for v in ratings.values()) / len(ratings)) if ratings else 3.05
     s = chr(47)
     url = "https:" + s + s + ".".join(["api", "the-odds-api", "com"]) + s + "v4" + s + "sports" + s + "icehockey_nhl" + s + "odds"
@@ -160,8 +169,20 @@ def run():
                 flags.append(f"{away.split()[-1]} B2B")
             if h_b2b:
                 flags.append(f"{home.split()[-1]} B2B")
-            exp_home_g = max(1.2, (h_gf + a_ga - lg_goals) + (HCA_GOALS * 0.5) - (B2B_GOAL_PEN if h_b2b else 0.0) + (0.14 if a_pk < 77.5 else 0.0))
-            exp_away_g = max(1.2, (a_gf + h_ga - lg_goals) - (HCA_GOALS * 0.5) - (B2B_GOAL_PEN if a_b2b else 0.0) + (0.14 if h_pk < 77.5 else 0.0))
+            hs = match_nhl_team(home, splits)
+            as_ = match_nhl_team(away, splits)
+            if hs is not None and as_ is not None:
+                h_gf_u = (float(hs["HOME_GF_GP"]) * 0.60) + (h_gf * 0.40)
+                h_ga_u = (float(hs["HOME_GA_GP"]) * 0.60) + (h_ga * 0.40)
+                a_gf_u = (float(as_["ROAD_GF_GP"]) * 0.60) + (a_gf * 0.40)
+                a_ga_u = (float(as_["ROAD_GA_GP"]) * 0.60) + (a_ga * 0.40)
+                rec_edge = (float(hs["HOME_PTS_PCT"]) - float(as_["ROAD_PTS_PCT"])) * 0.45
+                flags.append(f"Home {hs['HOME_REC']} vs Road {as_['ROAD_REC']}")
+                hca_adj = 0.0
+            else:
+                h_gf_u, h_ga_u, a_gf_u, a_ga_u, rec_edge, hca_adj = h_gf, h_ga, a_gf, a_ga, 0.0, HCA_GOALS
+            exp_home_g = max(1.2, (h_gf_u + a_ga_u - lg_goals) + (hca_adj * 0.5) + (rec_edge * 0.5) - (B2B_GOAL_PEN if h_b2b else 0.0) + (0.14 if a_pk < 77.5 else 0.0))
+            exp_away_g = max(1.2, (a_gf_u + h_ga_u - lg_goals) - (hca_adj * 0.5) - (rec_edge * 0.5) - (B2B_GOAL_PEN if a_b2b else 0.0) + (0.14 if h_pk < 77.5 else 0.0))
             proj_diff = round(exp_home_g - exp_away_g, 2)
             raw_tot = round(exp_home_g + exp_away_g + (0.18 if (h_b2b or a_b2b) else 0.0), 2)
             mod_h = goal_margin_to_prob(proj_diff)
