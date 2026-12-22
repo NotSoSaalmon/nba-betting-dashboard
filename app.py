@@ -151,7 +151,7 @@ with col_ref1:
     if st.button("🔄 Refresh All Models & Odds", use_container_width=True):
         import sys, subprocess
         with st.spinner("Pulling fresh NBA, NFL & Esports odds and recalculating projections..."):
-            for script_nm in ["fetch_odds.py", "fetch_nba_game_lines.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_nhl_stats.py", "fetch_pandascore_vetoes.py"]:
+            for script_nm in ["fetch_odds.py", "fetch_nba_game_lines.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_nhl_game_lines.py", "fetch_nhl_stats.py", "fetch_pandascore_vetoes.py"]:
                 if os.path.exists(script_nm):
                     subprocess.run([sys.executable, script_nm], timeout=60)
             if sys.platform == "darwin":
@@ -756,6 +756,16 @@ with tab_val:
         st.info("⏸️ Valorant VCT off-season — run `fetch_esports_chrome.py` once VCT matches go live.")
 
 with tab_nhl:
+    with st.expander("💰 NHL Moneylines, Puck Lines & Totals (No-Vig Fair Probabilities)", expanded=True):
+        _ngl = pd.read_csv("nhl_game_lines.csv") if (os.path.exists("nhl_game_lines.csv") and os.path.getsize("nhl_game_lines.csv") > 5) else pd.DataFrame()
+        if not _ngl.empty and "Start (CST)" in _ngl.columns:
+            _today_n = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
+            _ngl = _ngl[_ngl["Start (CST)"].astype(str).str.startswith(_today_n) & _ngl["Start (CST)"].apply(is_unstarted_cst)]
+        if _ngl.empty:
+            st.caption("No unstarted same-day NHL game lines left today — click 🔄 Refresh All Models & Odds tomorrow.")
+        else:
+            st.dataframe(_ngl.drop(columns=["_ev"], errors="ignore"), use_container_width=True, hide_index=True)
+
     render_sport_wl_banner("NHL", "🏒 NHL")
     st.header("🏒 NHL Cross-Book Sharp Edge Engine (SOG • Points • Goals • Assists • Saves)")
     st.caption("PrizePicks vs. DraftKings & FanDuel Sharp Consensus • Strict 60.0%+ Minimum Win Prob • 1 Player Per Game ($50 / 2u 2-Man Power)")
