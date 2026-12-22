@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 tz = ZoneInfo("America/Chicago")
 now_utc = datetime.now(timezone.utc)
 now_cst = now_utc.astimezone(tz)
+today_cst = now_cst.strftime("%Y-%m-%d")
 
 secrets_path = (
     ".streamlit/secrets.toml"
@@ -135,7 +136,10 @@ def run():
         ct_raw = str(g.get("commence_time", ""))
         if not ct_raw or ct_raw <= now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"):
             continue
-        ct_cst = datetime.fromisoformat(ct_raw.replace("Z", "+00:00")).astimezone(tz).strftime("%Y-%m-%d %H:%M")
+        dt_cst = datetime.fromisoformat(ct_raw.replace("Z", "+00:00")).astimezone(tz)
+        if dt_cst.strftime("%Y-%m-%d") != today_cst:
+            continue
+        ct_cst = dt_cst.strftime("%Y-%m-%d %H:%M")
         home, away = g.get("home_team", ""), g.get("away_team", "")
         matchup = f"{away} @ {home}"
         w_h_sum = w_a_sum = w_ml_tot = w_sp_sum = w_sp_tot = w_tot_sum = w_tot_n = 0.0
@@ -156,7 +160,7 @@ def run():
                     w_h_sum += fh * wt
                     w_a_sum += fa * wt
                     w_ml_tot += wt
-                    if bkey in RETAIL_BOOKS:
+                    if bkey in RETAIL_BOOKS or bkey in BOOK_WEIGHTS:
                         if best_home_ml is None or hp > best_home_ml[0]:
                             best_home_ml = (hp, bname)
                         if best_away_ml is None or ap > best_away_ml[0]:
@@ -165,7 +169,7 @@ def run():
                     pt, hp = float(outs[home].get("point", 0.0)), float(outs[home]["price"])
                     w_sp_sum += pt * wt
                     w_sp_tot += wt
-                    if bkey in RETAIL_BOOKS:
+                    if bkey in RETAIL_BOOKS or bkey in BOOK_WEIGHTS:
                         if best_home_spread is None or pt > best_home_spread[0] or (pt == best_home_spread[0] and hp > best_home_spread[1]):
                             best_home_spread = (pt, hp, bname)
                 elif mk == "totals" and "Over" in outs:
