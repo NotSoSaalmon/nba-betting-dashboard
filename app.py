@@ -170,7 +170,7 @@ tab_nba, tab_nfl, tab_nhl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "�
 
 with tab_nba:
     with st.expander("💰 NBA Moneylines, Spreads & Totals (No-Vig Fair Probabilities)", expanded=True):
-        _gl = fast_csv("nba_game_lines.csv")
+        _gl = pd.read_csv("nba_game_lines.csv") if (os.path.exists("nba_game_lines.csv") and os.path.getsize("nba_game_lines.csv") > 5) else pd.DataFrame()
         if not _gl.empty and "Start (CST)" in _gl.columns:
             _gl = _gl[_gl["Start (CST)"].apply(is_unstarted_cst)]
         if _gl.empty:
