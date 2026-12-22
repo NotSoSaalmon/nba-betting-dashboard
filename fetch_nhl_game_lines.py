@@ -167,8 +167,12 @@ def run():
             a_gf, a_ga, a_pk, a_b2b = ar
             if a_b2b:
                 flags.append(f"{away.split()[-1]} B2B")
+                if not h_b2b and proj_diff > 0:
+                    flags.insert(0, "🔥 B2B Spot (62.0% BT)")
             if h_b2b:
                 flags.append(f"{home.split()[-1]} B2B")
+                if not a_b2b and proj_diff < 0:
+                    flags.insert(0, "🔥 B2B Spot (62.0% BT)")
             hs = match_nhl_team(home, splits)
             as_ = match_nhl_team(away, splits)
             if hs is not None and as_ is not None:
@@ -193,7 +197,7 @@ def run():
             tot_diff = round(raw_tot - cons_tot, 2)
             model_tot_str = (
                 f"{raw_tot:.2f} ({'OVER' if tot_diff > 0 else 'UNDER'} {cons_tot:g}, {abs(tot_diff):.2f}g edge)"
-                if abs(tot_diff) >= 0.25
+                if abs(tot_diff) >= 0.50
                 else f"{raw_tot:.2f} (In line)"
             )
         else:
