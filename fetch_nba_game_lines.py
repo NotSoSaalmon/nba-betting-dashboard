@@ -79,12 +79,14 @@ def load_team_ratings():
     return {}
 
 def match_rating(team_name, ratings):
-    key = str(team_name).strip().lower()
+    key = " ".join(str(team_name).strip().lower().replace("la clippers", "los angeles clippers").split())
     if key in ratings:
         return ratings[key]
     mascot = key.split()[-1] if key.split() else ""
     for k, v in ratings.items():
-        if k in key or key in k or (mascot and mascot in k):
+        k_norm = " ".join(k.strip().lower().replace("la clippers", "los angeles clippers").split())
+        k_mascot = k_norm.split()[-1] if k_norm.split() else ""
+        if mascot and k_mascot and mascot == k_mascot and len(mascot) >= 4:
             return v
     return None
 
