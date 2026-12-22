@@ -151,7 +151,7 @@ with col_ref1:
     if st.button("🔄 Refresh All Models & Odds", use_container_width=True):
         import sys, subprocess
         with st.spinner("Pulling fresh NBA, NFL & Esports odds and recalculating projections..."):
-            for script_nm in ["fetch_odds.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_nhl_stats.py", "fetch_pandascore_vetoes.py"]:
+            for script_nm in ["fetch_odds.py", "fetch_nba_game_lines.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_nhl_stats.py", "fetch_pandascore_vetoes.py"]:
                 if os.path.exists(script_nm):
                     subprocess.run([sys.executable, script_nm], timeout=60)
             if sys.platform == "darwin":
@@ -169,6 +169,15 @@ top_combo_slot = st.container()
 tab_nba, tab_nfl, tab_nhl, tab_cs2, tab_lol, tab_val = st.tabs(["🏀 NBA", "🏈 NFL", "🏒 NHL", "🎮 CS2", "🏆 LoL", "🎯 Valorant"])
 
 with tab_nba:
+    with st.expander("💰 NBA Moneylines, Spreads & Totals (No-Vig Fair Probabilities)", expanded=True):
+        _gl = fast_csv("nba_game_lines.csv")
+        if not _gl.empty and "Start (CST)" in _gl.columns:
+            _gl = _gl[_gl["Start (CST)"].apply(is_unstarted_cst)]
+        if _gl.empty:
+            st.caption("No unstarted NBA game lines loaded yet — click 🔄 Refresh All Models & Odds above.")
+        else:
+            st.dataframe(_gl.drop(columns=["_ev"], errors="ignore"), use_container_width=True, hide_index=True)
+
     render_sport_wl_banner("NBA", "🏀 NBA")
     all_players_df, teams_df, shot_df, track_df, dvp_table, inj_df = load_all_data()
     all_names = sorted(all_players_df["PLAYER_NAME"].unique())
