@@ -172,7 +172,8 @@ with tab_nba:
     with st.expander("💰 NBA Moneylines, Spreads & Totals (No-Vig Fair Probabilities)", expanded=True):
         _gl = pd.read_csv("nba_game_lines.csv") if (os.path.exists("nba_game_lines.csv") and os.path.getsize("nba_game_lines.csv") > 5) else pd.DataFrame()
         if not _gl.empty and "Start (CST)" in _gl.columns:
-            _gl = _gl[_gl["Start (CST)"].apply(is_unstarted_cst)]
+            _today_s = datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
+            _gl = _gl[_gl["Start (CST)"].astype(str).str.startswith(_today_s) & _gl["Start (CST)"].apply(is_unstarted_cst)]
         if _gl.empty:
             st.caption("No unstarted NBA game lines loaded yet — click 🔄 Refresh All Models & Odds above.")
         else:
