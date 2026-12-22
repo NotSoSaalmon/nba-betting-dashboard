@@ -221,9 +221,9 @@ def run():
                 (lambda raw_t: (
                     (lambda blend_t: (
                         f"{blend_t:.1f} ({'OVER' if blend_t > cons_total else 'UNDER'} {cons_total:g}, {abs(blend_t - cons_total):.1f} pt edge)"
-                        if abs(blend_t - cons_total) >= 1.0
+                        if abs(blend_t - cons_total) >= 0.3
                         else f"{blend_t:.1f} (In line)"
-                    ))(round(((cons_total * locals().get("mkt_wt", 0.70)) + (raw_t * (1.0 - locals().get("mkt_wt", 0.70)))) * 2.0) / 2.0)
+                    ))(round(raw_t, 1))
                 ))(
                     (((hr[2] + ar[3] - 114.0) + (ar[2] + hr[3] - 114.0)) * (((hr[1] + ar[1]) * 0.5) / 100.0))
                     - (1.2 if home_b2b else 0.0)
