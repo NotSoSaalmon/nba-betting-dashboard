@@ -25,8 +25,9 @@ BOOK_WEIGHTS = {
     "caesars": 1.0,
     "espnbet": 1.0,
 }
-HCA_GOALS = 0.22
-B2B_GOAL_PEN = 0.28
+HCA_GOALS = 0.14
+B2B_GOAL_PEN = 0.32
+PRIOR_GP = 8.0
 
 def american_to_prob(odds):
     o = float(odds)
@@ -168,36 +169,37 @@ def run():
             if a_b2b:
                 flags.append(f"{away.split()[-1]} B2B")
                 if not h_b2b and proj_diff > 0:
-                    flags.insert(0, "🔥 B2B Spot (62.0% BT)")
+                    flags.insert(0, "🔥 B2B Spot (65.5% BT)")
             if h_b2b:
                 flags.append(f"{home.split()[-1]} B2B")
                 if not a_b2b and proj_diff < 0:
-                    flags.insert(0, "🔥 B2B Spot (62.0% BT)")
+                    flags.insert(0, "🔥 B2B Spot (65.5% BT)")
             hs = match_nhl_team(home, splits)
             as_ = match_nhl_team(away, splits)
+            def _reg_rate(rate, gp_est=24.0):
+                return ((rate * gp_est) + (PRIOR_GP * lg_goals)) / (gp_est + PRIOR_GP)
             if hs is not None and as_ is not None:
-                h_gf_u = (float(hs["HOME_GF_GP"]) * 0.60) + (h_gf * 0.40)
-                h_ga_u = (float(hs["HOME_GA_GP"]) * 0.60) + (h_ga * 0.40)
-                a_gf_u = (float(as_["ROAD_GF_GP"]) * 0.60) + (a_gf * 0.40)
-                a_ga_u = (float(as_["ROAD_GA_GP"]) * 0.60) + (a_ga * 0.40)
-                rec_edge = (float(hs["HOME_PTS_PCT"]) - float(as_["ROAD_PTS_PCT"])) * 0.45
+                h_gf_u = 0.55 * _reg_rate(float(hs["HOME_GF_GP"]), 14.0) + 0.45 * _reg_rate(h_gf, 28.0)
+                h_ga_u = 0.55 * _reg_rate(float(hs["HOME_GA_GP"]), 14.0) + 0.45 * _reg_rate(h_ga, 28.0)
+                a_gf_u = 0.55 * _reg_rate(float(as_["ROAD_GF_GP"]), 14.0) + 0.45 * _reg_rate(a_gf, 28.0)
+                a_ga_u = 0.55 * _reg_rate(float(as_["ROAD_GA_GP"]), 14.0) + 0.45 * _reg_rate(a_ga, 28.0)
                 flags.append(f"Home {hs['HOME_REC']} vs Road {as_['ROAD_REC']}")
-                hca_adj = 0.0
             else:
-                h_gf_u, h_ga_u, a_gf_u, a_ga_u, rec_edge, hca_adj = h_gf, h_ga, a_gf, a_ga, 0.0, HCA_GOALS
-            exp_home_g = max(1.2, (h_gf_u + a_ga_u - lg_goals) + (hca_adj * 0.5) + (rec_edge * 0.5) - (B2B_GOAL_PEN if h_b2b else 0.0) + (0.14 if a_pk < 77.5 else 0.0))
-            exp_away_g = max(1.2, (a_gf_u + h_ga_u - lg_goals) - (hca_adj * 0.5) - (rec_edge * 0.5) - (B2B_GOAL_PEN if a_b2b else 0.0) + (0.14 if h_pk < 77.5 else 0.0))
+                h_gf_u, h_ga_u = _reg_rate(h_gf, 28.0), _reg_rate(h_ga, 28.0)
+                a_gf_u, a_ga_u = _reg_rate(a_gf, 28.0), _reg_rate(a_ga, 28.0)
+            exp_home_g = max(1.2, ((h_gf_u * a_ga_u) / lg_goals) + (HCA_GOALS * 0.5) - (B2B_GOAL_PEN if h_b2b else 0.0) + (0.14 if a_pk < 77.5 else 0.0))
+            exp_away_g = max(1.2, ((a_gf_u * h_ga_u) / lg_goals) - (HCA_GOALS * 0.5) - (B2B_GOAL_PEN if a_b2b else 0.0) + (0.14 if h_pk < 77.5 else 0.0))
             proj_diff = round(exp_home_g - exp_away_g, 2)
-            raw_tot = round(exp_home_g + exp_away_g + (0.18 if (h_b2b or a_b2b) else 0.0), 2)
+            raw_tot = round(exp_home_g + exp_away_g, 2)
             mod_h = goal_margin_to_prob(proj_diff)
             fair_h = round((mkt_h * 0.70) + (mod_h * 0.30), 1)
             fair_a = round(100.0 - fair_h, 1)
             sp_side = f"{home} {cons_sp:+g}" if (-proj_diff) < cons_sp else f"{away} {-cons_sp:+g}"
-            model_sp_str = f"{home} {-proj_diff:+.2f} ({sp_side})"
+            model_sp_str = f"{home} {-proj_diff:+.2f} ({sp_side})" if abs(proj_diff) >= 0.35 else f"{home} {-proj_diff:+.2f} (Pass <0.35g)"
             tot_diff = round(raw_tot - cons_tot, 2)
             model_tot_str = (
                 f"{raw_tot:.2f} ({'OVER' if tot_diff > 0 else 'UNDER'} {cons_tot:g}, {abs(tot_diff):.2f}g edge)"
-                if abs(tot_diff) >= 0.50
+                if abs(tot_diff) >= 0.45
                 else f"{raw_tot:.2f} (In line)"
             )
         else:
