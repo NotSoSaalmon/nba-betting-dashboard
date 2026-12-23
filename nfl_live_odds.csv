@@ -71,7 +71,7 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-23,2026-12-25 12:00,Green Bay Packers @ Chicago Bears,Caleb Williams,LONGEST_COMP,35.5,35.5,51.03,48.5,-3.5
 2026-12-23,2026-12-25 12:00,Green Bay Packers @ Chicago Bears,Josh Jacobs,LONGEST_RUSH,12.5,12.5,47.94,48.5,-3.5
 2026-12-23,2026-12-25 12:00,Green Bay Packers @ Chicago Bears,D'Andre Swift,LONGEST_RUSH,12.5,12.5,52.15,48.5,-3.5
-2026-12-23,2026-12-25 12:00,Green Bay Packers @ Chicago Bears,Kyle Monangai,LONGEST_RUSH,11.5,12.5,47.44,48.5,-3.5
+2026-12-23,2026-12-25 12:00,Green Bay Packers @ Chicago Bears,Kyle Monangai,LONGEST_RUSH,12.5,12.5,47.44,48.5,-3.5
 2026-12-23,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Pat Bryant,REC_YDS,60.5,59.0,49.79,52.5,3.0
 2026-12-23,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,DJ Moore,REC_YDS,54.5,55.0,49.89,52.5,3.0
 2026-12-23,2026-12-25 15:30,Buffalo Bills @ Denver Broncos,Khalil Shakir,REC_YDS,52.5,53.0,50.0,52.5,3.0
@@ -261,7 +261,7 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Cade Otton,REC_YDS,27.5,26.5,49.64,42.5,3.0
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Josh Williams,REC_YDS,17.5,18.0,49.58,42.5,3.0
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Tez Johnson,REC_YDS,10.5,10.5,49.69,42.5,3.0
-2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Sean Tucker,REC_YDS,9.5,9.5,50.0,42.5,3.0
+2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Sean Tucker,REC_YDS,8.5,8.5,50.0,42.5,3.0
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Sean Tucker,RUSH_YDS,71.5,73.5,50.11,42.5,3.0
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Baker Mayfield,RUSH_YDS,15.5,15.0,50.31,42.5,3.0
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Josh Williams,RUSH_YDS,9.5,10.5,49.32,42.5,3.0
@@ -275,17 +275,17 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Daniel Jones,PASS_COMP,19.5,19.5,47.82,42.5,3.0
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Baker Mayfield,PASS_COMP,19.5,19.5,53.31,42.5,3.0
 2026-12-23,2026-12-27 12:00,Tampa Bay Buccaneers @ Atlanta Falcons,Sean Tucker,LONGEST_RUSH,14.5,14.5,50.31,42.5,3.0
-2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Zay Flowers,REC_YDS,68.5,69.0,50.0,41.5,-3.0
+2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Zay Flowers,REC_YDS,69.5,69.0,50.0,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Harold Fannin Jr.,REC_YDS,48.5,50.0,49.79,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,KC Concepcion,REC_YDS,44.5,45.0,50.11,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Ja'Kobi Lane,REC_YDS,40.5,40.5,50.0,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Denzel Boston,REC_YDS,34.5,34.5,49.74,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Mark Andrews,REC_YDS,24.5,24.0,49.89,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Jerry Jeudy,REC_YDS,21.5,21.5,50.0,41.5,-3.0
-2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Justice Hill,REC_YDS,19.5,19.5,50.0,41.5,-3.0
+2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Justice Hill,REC_YDS,18.5,18.5,50.0,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Matthew Hibner,REC_YDS,9.5,9.5,50.0,41.5,-3.0
-2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Derrick Henry,REC_YDS,6.5,6.5,50.0,41.5,-3.0
-2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Derrick Henry,RUSH_YDS,60.5,60.0,50.0,41.5,-3.0
+2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Derrick Henry,REC_YDS,7.5,7.5,50.0,41.5,-3.0
+2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Derrick Henry,RUSH_YDS,59.5,60.0,50.0,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Shedeur Sanders,RUSH_YDS,26.5,26.0,50.21,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Justice Hill,RUSH_YDS,22.5,23.0,49.58,41.5,-3.0
 2026-12-23,2026-12-27 12:00,Cleveland Browns @ Baltimore Ravens,Jacoby Brissett,RUSH_YDS,5.5,6.0,49.08,41.5,-3.0
@@ -307,8 +307,8 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Pat Freiermuth,REC_YDS,26.5,25.0,50.31,42.5,3.0
 2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Chuba Hubbard,REC_YDS,19.5,18.5,50.26,42.5,3.0
 2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Jaylen Warren,REC_YDS,18.5,18.0,50.42,42.5,3.0
-2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Darnell Washington,REC_YDS,11.5,11.0,49.79,42.5,3.0
 2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Michael Pittman Jr.,REC_YDS,10.5,9.0,50.58,42.5,3.0
+2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Darnell Washington,REC_YDS,10.5,11.0,49.79,42.5,3.0
 2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Rico Dowdle,REC_YDS,7.5,8.0,50.64,42.5,3.0
 2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Roman Wilson,REC_YDS,5.5,5.5,48.78,42.5,3.0
 2026-12-23,2026-12-27 12:00,Carolina Panthers @ Pittsburgh Steelers,Jonathon Brooks,REC_YDS,3.5,3.5,50.0,42.5,3.0
@@ -338,8 +338,8 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Caleb Douglas,REC_YDS,43.5,40.5,49.69,41.5,3.5
 2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Chris Bell,REC_YDS,27.5,29.5,50.11,41.5,3.5
 2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Greg Dulcich,REC_YDS,27.5,27.5,50.84,41.5,3.5
+2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Ollie Gordon II,REC_YDS,13.5,13.5,50.0,41.5,3.5
 2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Kevin Coleman Jr.,REC_YDS,13.5,13.5,50.0,41.5,3.5
-2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Ollie Gordon II,REC_YDS,12.5,12.5,50.0,41.5,3.5
 2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Omarion Hampton,REC_YDS,8.5,8.5,50.0,41.5,3.5
 2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Omarion Hampton,RUSH_YDS,64.5,65.0,50.21,41.5,3.5
 2026-12-23,2026-12-27 12:00,Los Angeles Chargers @ Miami Dolphins,Ollie Gordon II,RUSH_YDS,53.5,53.5,50.0,41.5,3.5
@@ -362,7 +362,7 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Mason Taylor,REC_YDS,22.5,22.0,50.31,40.5,-2.5
 2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Kenyon Sadiq,REC_YDS,20.5,21.0,50.0,40.5,-2.5
 2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Rhamondre Stevenson,REC_YDS,19.5,19.5,50.0,40.5,-2.5
-2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Breece Hall,REC_YDS,15.5,16.0,50.47,40.5,-2.5
+2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Breece Hall,REC_YDS,16.5,16.0,50.47,40.5,-2.5
 2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Braelon Allen,REC_YDS,6.5,7.0,49.22,40.5,-2.5
 2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Rhamondre Stevenson,RUSH_YDS,62.5,62.5,50.0,40.5,-2.5
 2026-12-23,2026-12-27 12:00,New England Patriots @ New York Jets,Braelon Allen,RUSH_YDS,54.5,59.0,50.0,40.5,-2.5
@@ -458,7 +458,6 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-23,2026-12-27 19:20,Jacksonville Jaguars @ Dallas Cowboys,Brian Thomas Jr,REC_YDS,13.5,13.5,50.21,54.5,3.5
 2026-12-23,2026-12-27 19:20,Jacksonville Jaguars @ Dallas Cowboys,Javonte Williams,REC_YDS,12.5,12.5,50.21,54.5,3.5
 2026-12-23,2026-12-27 19:20,Jacksonville Jaguars @ Dallas Cowboys,Nate Boerkircher,REC_YDS,8.5,8.5,50.52,54.5,3.5
-2026-12-23,2026-12-27 19:20,Jacksonville Jaguars @ Dallas Cowboys,KaVontae Turpin,REC_YDS,0.5,0.5,50.0,54.5,3.5
 2026-12-23,2026-12-27 19:20,Jacksonville Jaguars @ Dallas Cowboys,Bhayshul Tuten,RUSH_YDS,64.5,66.5,50.21,54.5,3.5
 2026-12-23,2026-12-27 19:20,Jacksonville Jaguars @ Dallas Cowboys,Javonte Williams,RUSH_YDS,59.5,58.5,49.69,54.5,3.5
 2026-12-23,2026-12-27 19:20,Jacksonville Jaguars @ Dallas Cowboys,J.K. Dobbins,RUSH_YDS,32.5,30.5,49.89,54.5,3.5
