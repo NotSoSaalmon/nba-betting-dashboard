@@ -88,12 +88,55 @@ def load_nhl_splits():
     df = pd.read_csv(path)
     return {" ".join(str(r["TEAM_NAME"]).strip().lower().split()): r for _, r in df.iterrows()}
 
+
+NHL_NAME_TO_ABBR = {
+    "ducks": "ANA", "bruins": "BOS", "sabres": "BUF", "flames": "CGY",
+    "hurricanes": "CAR", "blackhawks": "CHI", "avalanche": "COL", "blue jackets": "CBJ",
+    "stars": "DAL", "red wings": "DET", "oilers": "EDM", "panthers": "FLA",
+    "kings": "LAK", "wild": "MIN", "canadiens": "MTL", "predators": "NSH",
+    "devils": "NJD", "islanders": "NYI", "rangers": "NYR", "senators": "OTT",
+    "flyers": "PHI", "penguins": "PIT", "sharks": "SJS", "kraken": "SEA",
+    "blues": "STL", "lightning": "TBL", "maple leafs": "TOR", "mammoth": "UTA",
+    "utah": "UTA", "canucks": "VAN", "golden knights": "VGK", "capitals": "WSH", "jets": "WPG",
+}
+
+def _nhl_abbr(team_name):
+    low = " ".join(str(team_name).strip().lower().split())
+    for k, ab in NHL_NAME_TO_ABBR.items():
+        if low.endswith(k):
+            return ab
+    return low[:3].upper()
+
+def load_nhl_h2h():
+    path = "nhl_h2h_records.csv"
+    if not os.path.exists(path) or os.path.getsize(path) <= 5:
+        return {}
+    df = pd.read_csv(path)
+    out = {}
+    for _, r in df.iterrows():
+        a, b = str(r["TEAM_A"]).strip().upper(), str(r["TEAM_B"]).strip().upper()
+        out[(a, b)] = (int(r["A_WINS"]), int(r["B_WINS"]), float(r["A_GOAL_DIFF"]), int(r["GP"]))
+    return out
+
+def h2h_adjustment(home_name, away_name, h2h_map, prior_gp=4.0):
+    ha, aa = _nhl_abbr(home_name), _nhl_abbr(away_name)
+    a, b = sorted([ha, aa])
+    rec = h2h_map.get((a, b))
+    if not rec:
+        return 0.0, ""
+    aw, bw, agd, gp = rec
+    hw, lw, hgd = (aw, bw, agd) if ha == a else (bw, aw, -agd)
+    reg_gd = hgd / (gp + prior_gp)
+    adj = max(-0.18, min(0.18, reg_gd * 0.25))
+    return round(adj, 3), f"H2H {hw}-{lw} ({adj:+.2f}g)"
+
 def run():
     if not ODDS_KEY:
         print("ODDS_API_KEY missing in secrets.toml")
         return
     ratings = load_nhl_team_ratings()
     splits = load_nhl_splits()
+    h2h_map = load_nhl_h2h()
     lg_goals = (sum(v[0] for v in ratings.values()) / len(ratings)) if ratings else 3.05
     s = chr(47)
     url = "https:" + s + s + ".".join(["api", "the-odds-api", "com"]) + s + "v4" + s + "sports" + s + "icehockey_nhl" + s + "odds"
@@ -189,6 +232,11 @@ def run():
                 a_gf_u, a_ga_u = _reg_rate(a_gf, 28.0), _reg_rate(a_ga, 28.0)
             exp_home_g = max(1.2, ((h_gf_u * a_ga_u) / lg_goals) + (HCA_GOALS * 0.5) - (B2B_GOAL_PEN if h_b2b else 0.0) + (0.14 if a_pk < 77.5 else 0.0))
             exp_away_g = max(1.2, ((a_gf_u * h_ga_u) / lg_goals) - (HCA_GOALS * 0.5) - (B2B_GOAL_PEN if a_b2b else 0.0) + (0.14 if h_pk < 77.5 else 0.0))
+            h2h_adj, h2h_tag = h2h_adjustment(home, away, h2h_map)
+            exp_home_g = max(1.2, exp_home_g + (h2h_adj * 0.5))
+            exp_away_g = max(1.2, exp_away_g - (h2h_adj * 0.5))
+            if h2h_tag:
+                flags.append(h2h_tag)
             proj_diff = round(exp_home_g - exp_away_g, 2)
             raw_tot = round(exp_home_g + exp_away_g, 2)
             mod_h = goal_margin_to_prob(proj_diff)

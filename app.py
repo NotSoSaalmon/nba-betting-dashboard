@@ -151,7 +151,7 @@ with col_ref1:
     if st.button("🔄 Refresh All Models & Odds", use_container_width=True):
         import sys, subprocess
         with st.spinner("Pulling fresh NBA, NFL & Esports odds and recalculating projections..."):
-            for script_nm in ["fetch_odds.py", "fetch_nba_game_lines.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_nhl_home_road.py", "fetch_nhl_game_lines.py", "fetch_nhl_stats.py", "fetch_pandascore_vetoes.py"]:
+            for script_nm in ["fetch_odds.py", "fetch_nba_game_lines.py", "fetch_nfl_odds.py", "fetch_nhl_odds.py", "fetch_nhl_home_road.py", "fetch_nhl_h2h.py", "fetch_nhl_game_lines.py", "fetch_nhl_stats.py", "fetch_pandascore_vetoes.py"]:
                 if os.path.exists(script_nm):
                     subprocess.run([sys.executable, script_nm], timeout=60)
             if sys.platform == "darwin":
