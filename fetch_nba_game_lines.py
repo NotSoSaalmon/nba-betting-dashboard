@@ -211,6 +211,7 @@ def run():
             "Start (CST)": ct_cst,
             "Matchup": matchup,
             "Fair ML (Away / Home)": f"{fair_a:.1f}% / {fair_h:.1f}%",
+            "Take": (f"TAKE: {ml_lean}" if sort_ev >= 1.5 else f"PASS ({sort_ev:+.1f}% EV)"),
             "Best ML Edge": ml_lean,
             "ML EV": ml_edge_str,
             "Consensus Spread": f"{away} {-cons_spread:+g} | {home} {cons_spread:+g}",

@@ -267,6 +267,7 @@ def run():
             "Start (CST)": ct_cst,
             "Matchup": matchup,
             "Fair ML (Away / Home)": f"{fair_a:.1f}% / {fair_h:.1f}%",
+            "Take": (f"TAKE: {ml_lean}" if (sort_ev >= 1.5 and ("Pass <0.35g" not in model_sp_str)) else f"PASS ({sort_ev:+.1f}% EV)"),
             "Best ML Edge": ml_lean,
             "ML EV": ml_ev_str,
             "Consensus Puck Line": f"{away} {-cons_sp:+g} | {home} {cons_sp:+g}",
