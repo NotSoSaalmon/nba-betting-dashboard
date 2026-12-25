@@ -1,26 +1,121 @@
 FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,GAME_TOTAL
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,John Carlson,SOG,2.5,2.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Anton Lundell,SOG,1.5,1.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Brad Marchand,SOG,1.5,1.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Brayden Point,PTS,0.5,0.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Sam Bennett,PTS,0.5,0.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Carter Verhaeghe,PTS,0.5,0.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Nikita Kucherov,AST,0.5,0.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Aleksander Barkov,AST,0.5,0.5,50.0,5.5
-2026-12-23,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Matthew Tkachuk,AST,0.5,0.5,50.0,5.5
-2026-12-23,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Seth Jarvis,SOG,2.5,2.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Nikolaj Ehlers,SOG,2.5,2.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Jackson Blake,SOG,2.5,2.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Tommy Novak,SOG,1.5,1.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Logan Stankoven,PTS,0.5,0.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Taylor Hall,PTS,0.5,0.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Cole Caufield,SOG,3.5,3.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Auston Matthews,SOG,3.5,3.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Nick Suzuki,SOG,2.5,2.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Dylan Larkin,SOG,2.5,2.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,John Tavares,SOG,1.5,1.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Jack Roslovic,SOG,1.5,1.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Jack Roslovic,PTS,0.5,0.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Darren Raddysh,PTS,0.5,0.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Kirill Marchenko,PTS,0.5,0.5,50.0,6.5
-2026-12-23,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Nick Suzuki,AST,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Brady Tkachuk,SOG,3.0,3.0,49.22,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Jake Guentzel,SOG,2.5,2.5,47.54,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,John Carlson,SOG,2.0,2.5,39.6,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Sam Bennett,SOG,2.0,2.0,50.33,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Carter Verhaeghe,SOG,2.0,2.0,50.41,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Brayden Point,SOG,2.0,2.5,38.87,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Brad Marchand,SOG,1.5,1.5,52.46,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Brayden Point,PTS,0.5,0.5,51.47,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,John Carlson,PTS,0.5,0.5,47.54,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Aleksander Barkov,AST,0.5,0.5,46.53,5.5
+2026-12-25,2026-12-26 17:00,Tampa Bay Lightning @ Florida Panthers,Matthew Tkachuk,AST,0.5,0.5,46.53,5.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,David Pastrnak,SOG,3.0,3.5,44.7,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,JJ Peterka,SOG,2.0,1.5,61.13,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,Casey Mittelstadt,PTS,0.5,0.5,49.51,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,Brayden Schenn,PTS,0.5,0.5,48.53,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,JJ Peterka,PTS,0.5,0.5,52.03,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,Victor Eklund,PTS,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,Charlie McAvoy,AST,0.5,0.5,46.53,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,Matthew Schaefer,AST,0.5,0.5,48.53,6.5
+2026-12-25,2026-12-26 18:00,New York Islanders @ Boston Bruins,Mathew Barzal,AST,0.5,0.5,45.18,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Jack Hughes,SOG,3.5,3.5,49.67,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Tage Thompson,SOG,3.0,3.5,43.02,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Jesper Bratt,SOG,1.5,1.5,48.99,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Connor Brown,PTS,0.5,0.5,49.51,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Timo Meier,PTS,0.5,0.5,51.01,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Arseny Gritsyuk,PTS,0.5,0.5,48.53,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Luke Hughes,PTS,0.5,0.5,53.47,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Josh Doan,PTS,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Jesper Bratt,PTS,0.5,0.5,47.54,6.5
+2026-12-25,2026-12-26 18:00,New Jersey Devils @ Buffalo Sabres,Zach Benson,AST,0.5,0.5,46.53,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Andrei Svechnikov,SOG,2.5,2.5,52.05,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Sidney Crosby,SOG,2.0,1.5,61.19,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Bryan Rust,SOG,2.0,1.5,61.19,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Erik Karlsson,SOG,2.0,1.5,57.77,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Tommy Novak,SOG,1.5,1.5,50.41,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Ben Kindel,SOG,1.5,1.5,52.46,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Sean Walker,SOG,1.5,1.5,51.01,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Logan Stankoven,PTS,0.5,0.5,48.99,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Erik Karlsson,PTS,0.5,0.5,47.54,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Sidney Crosby,PTS,0.5,0.5,51.01,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Shayne Gostisbehere,PTS,0.5,0.5,52.46,6.5
+2026-12-25,2026-12-26 18:00,Pittsburgh Penguins @ Carolina Hurricanes,Bryan Rust,PTS,0.5,0.5,47.54,6.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Viktor Arvidsson,SOG,2.5,2.5,50.0,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Roman Josi,SOG,2.5,2.5,47.95,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Moritz Seider,SOG,2.0,1.5,61.35,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Michael Brandsegg-Nygard,SOG,1.5,1.5,48.53,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Emmitt Finnie,SOG,1.5,1.5,52.03,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Andrew Copp,SOG,1.5,1.5,48.53,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Ross Colton,SOG,1.5,1.5,50.0,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Jonathan Marchessault,PTS,0.5,0.5,48.99,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Emmitt Finnie,PTS,0.5,0.5,48.53,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Moritz Seider,PTS,0.5,0.5,50.49,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Filip Forsberg,AST,0.5,0.5,48.53,5.5
+2026-12-25,2026-12-26 18:00,Detroit Red Wings @ Nashville Predators,Ryan O'Reilly,AST,0.5,0.5,48.99,5.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Matt Boldy,SOG,3.5,3.5,48.67,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Kirill Kaprizov,SOG,3.0,3.0,49.97,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Kyle Connor,SOG,3.0,3.5,41.82,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Quinn Hughes,SOG,2.5,2.5,52.46,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Mark Scheifele,SOG,2.0,1.5,61.34,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Cole Perfetti,SOG,1.5,1.5,53.47,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Gabriel Vilardi,SOG,1.5,1.5,50.49,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Maxim Shabanov,SOG,1.5,1.5,52.46,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Josh Morrissey,PTS,0.5,0.5,49.51,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Cole Perfetti,PTS,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Matt Boldy,AST,0.5,0.5,50.49,6.5
+2026-12-25,2026-12-26 18:00,Winnipeg Jets @ Minnesota Wild,Mark Scheifele,AST,0.5,0.5,49.51,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Cole Caufield,SOG,3.0,3.5,41.38,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Auston Matthews,SOG,3.0,3.5,44.46,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Dylan Larkin,SOG,2.5,2.5,52.46,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Juraj Slafkovsky,SOG,2.5,2.5,48.53,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Kirill Marchenko,SOG,2.0,2.0,49.49,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Darren Raddysh,PTS,0.5,0.5,51.47,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Kirill Marchenko,PTS,0.5,0.5,50.49,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,William Nylander,PTS,0.5,0.5,46.53,6.5
+2026-12-25,2026-12-26 18:00,Toronto Maple Leafs @ Montréal Canadiens,Ivan Demidov,PTS,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Zach Werenski,SOG,3.0,2.5,57.8,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Alex Tuch,SOG,2.5,2.5,48.43,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Adam Fantilli,SOG,2.0,2.5,38.87,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Charlie Coyle,SOG,2.0,2.5,38.66,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Ivan Provorov,SOG,1.5,1.5,52.46,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Dylan Strome,PTS,0.5,0.5,49.51,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Ilya Protas,PTS,0.5,0.5,47.54,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Tom Wilson,PTS,0.5,0.5,47.54,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Matthew Knies,PTS,0.5,0.5,51.01,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Jordan Kyrou,PTS,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Pierre-Luc Dubois,PTS,0.5,0.5,52.03,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Kent Johnson,PTS,0.5,0.5,48.53,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Charlie Coyle,PTS,0.5,0.5,49.51,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Adam Fantilli,PTS,0.5,0.5,47.54,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Zach Werenski,AST,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 19:00,Columbus Blue Jackets @ Washington Capitals,Cole Hutson,AST,0.5,0.5,52.46,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Brock Boeser,SOG,2.0,1.5,61.13,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Jonathan Lekkerimäki,SOG,1.5,1.5,52.46,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Filip Hronek,SOG,1.5,1.5,50.0,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Drew O'Connor,SOG,1.5,1.5,50.0,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Filip Hronek,PTS,0.5,0.5,51.47,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Jonathan Huberdeau,PTS,0.5,0.5,51.01,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Simon Nemec,PTS,0.5,0.5,48.53,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Marco Rossi,PTS,0.5,0.5,51.47,6.5
+2026-12-25,2026-12-26 21:00,Vancouver Canucks @ Calgary Flames,Jonathan Lekkerimäki,PTS,0.5,0.5,48.99,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Dylan Guenther,SOG,2.5,2.5,52.46,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Adrian Kempe,SOG,2.5,2.5,49.5,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Artemi Panarin,SOG,2.5,2.5,50.63,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Mikhail Sergachev,SOG,2.0,1.5,58.62,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Quinton Byfield,SOG,2.0,2.5,39.6,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Nick Schmaltz,SOG,2.0,1.5,60.4,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Trevor Moore,SOG,1.5,1.5,50.0,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Mikhail Sergachev,PTS,0.5,0.5,52.46,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Mikhail Sergachev,AST,0.5,0.5,47.54,6.5
+2026-12-25,2026-12-26 21:00,Utah Mammoth @ Los Angeles Kings,Artemi Panarin,AST,0.5,0.5,51.47,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Macklin Celebrini,SOG,3.0,2.5,59.41,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Jack Eichel,SOG,3.0,3.5,44.25,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Trevor Connelly,SOG,2.5,2.5,49.51,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Mitch Marner,SOG,2.5,2.5,50.0,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Mason Marchment,SOG,1.5,1.5,53.47,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Kiefer Sherwood,SOG,1.5,1.5,50.0,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Alexander Wennberg,PTS,0.5,0.5,50.0,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Ivan Barbashev,PTS,0.5,0.5,47.97,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Trevor Connelly,PTS,0.5,0.5,49.51,6.5
+2026-12-25,2026-12-26 21:00,Vegas Golden Knights @ San Jose Sharks,Jack Eichel,PPP,0.5,0.5,50.0,6.5
