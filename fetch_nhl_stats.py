@@ -58,6 +58,49 @@ def fetch_nhl_team_pace():
     except Exception as e:
         print("⚠️ NHL team pace sync warning:", e)
 
+
+_BOX_CACHE = {}
+
+def fetch_hits_fow_l10(pid, l10_games):
+    hits_vals, fow_vals = [], []
+    for g in l10_games:
+        if g.get("hits") is not None:
+            hits_vals.append(float(g.get("hits") or 0))
+        if g.get("faceoffsWon") is not None:
+            fow_vals.append(float(g.get("faceoffsWon") or 0))
+        if len(hits_vals) == len(l10_games) and len(fow_vals) == len(l10_games):
+            continue
+        gid = g.get("gameId")
+        if not gid:
+            continue
+        if gid not in _BOX_CACHE:
+            try:
+                br = requests.get(f"{NHL_API}/gamecenter/{gid}/boxscore", timeout=8)
+                _BOX_CACHE[gid] = br.json().get("playerByGameStats", {}) if br.status_code == 200 else {}
+            except Exception:
+                _BOX_CACHE[gid] = {}
+        pbgs = _BOX_CACHE[gid]
+        found = None
+        for side in ("homeTeam", "awayTeam"):
+            for grp in ("forwards", "defense"):
+                for pl in (pbgs.get(side) or {}).get(grp, []):
+                    if int(pl.get("playerId", -1)) == int(pid):
+                        found = pl
+                        break
+                if found:
+                    break
+            if found:
+                break
+        if found:
+            if g.get("hits") is None:
+                hits_vals.append(float(found.get("hits", 0) or 0))
+            if g.get("faceoffsWon") is None:
+                fo_w = found.get("faceoffsWon")
+                if fo_w is None and "/" in str(found.get("faceoffs", "")):
+                    fo_w = str(found.get("faceoffs")).split("/")[0]
+                fow_vals.append(float(fo_w or 0))
+    return hits_vals, fow_vals
+
 def fetch_nhl_player_logs_for_slate():
     """Pulls L10/Season TOI, SOG, PTS, GOALS, AST, PP1 PPP, Home/Road splits, and Goalie SV% ($0)."""
     if not os.path.exists("nhl_live_odds.csv") or os.path.getsize("nhl_live_odds.csv") <= 5:
@@ -112,6 +155,7 @@ def fetch_nhl_player_logs_for_slate():
                 gls10 = [float(g.get("goals", 0) or 0) for g in l10]
                 ast10 = [float(g.get("assists", 0) or 0) for g in l10]
                 ppp10 = [float(g.get("powerPlayPoints", 0) or 0) for g in l10]
+                hits10, fow10 = fetch_hits_fow_l10(pid, l10)
                 h_sog = [float(g.get("shots", 0) or 0) for g in sea if str(g.get("homeRoadFlag", "")).upper() == "H"]
                 r_sog = [float(g.get("shots", 0) or 0) for g in sea if str(g.get("homeRoadFlag", "")).upper() == "R"]
                 p_rows.append({
@@ -123,6 +167,8 @@ def fetch_nhl_player_logs_for_slate():
                     "L10_GOALS": round(sum(gls10) / max(1, len(gls10)), 2),
                     "L10_AST": round(sum(ast10) / max(1, len(ast10)), 2),
                     "L10_PPP": round(sum(ppp10) / max(1, len(ppp10)), 2),
+                    "L10_HITS": round(sum(hits10) / max(1, len(hits10)), 2),
+                    "L10_FOW": round(sum(fow10) / max(1, len(fow10)), 2),
                     "L10_SAVES": 0.0, "SV_PCT": 0.0,
                     "HOME_SOG": round(sum(h_sog) / max(1, len(h_sog)), 2) if h_sog else round(sum(sog_sea) / max(1, len(sog_sea)), 2),
                     "ROAD_SOG": round(sum(r_sog) / max(1, len(r_sog)), 2) if r_sog else round(sum(sog_sea) / max(1, len(sog_sea)), 2),
