@@ -1601,3 +1601,114 @@ After doing this, you may fix the identity used for this commit with:
     git commit --amend --reset-author
 
  4 files changed, 497 insertions(+), 1373 deletions(-)
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 3 NBA games scheduled for 2026-12-25.
+✅ Credits Remaining: 9319 | Saved 245 standard lines (192 PrizePicks) with No-Vig +EV for 2026-12-25!
+Saved slip_history.csv (17 total $25 6-Man Flex slips tracked)!
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main a04aa75] Automated 5:30 PM pre-tip injury and PrizePicks refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Rasheeds-MacBook-Air.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 3 files changed, 244 insertions(+), 267 deletions(-)
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 8 scheduled NBA games for 2026-12-26 (0 API credits used)!
+Found 8 NBA games scheduled for 2026-12-26.
+✅ Credits Remaining: 9261 | Saved 676 standard lines (533 PrizePicks) with No-Vig +EV for 2026-12-26!
+Graded pick history saved (4724 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0241), 'PTS_UNDER': np.float64(1.0076), 'REB_OVER': np.float64(1.0255), 'REB_UNDER': np.float64(1.0678), 'AST_OVER': np.float64(1.017), 'AST_UNDER': np.float64(1.0391), 'win_rates': {'PTS_OVER': np.float64(60.8), 'PTS_UNDER': np.float64(58.9), 'REB_OVER': np.float64(61.0), 'REB_UNDER': np.float64(66.0), 'AST_OVER': np.float64(60.0), 'AST_UNDER': np.float64(62.6), 'PRA_OVER': np.float64(58.5), 'PRA_UNDER': np.float64(55.4), 'RA_OVER': np.float64(61.5), 'RA_UNDER': np.float64(62.4)}, 'global_bias_adj': np.float64(0.0027), 'sample_size': 4531, 'PRA_OVER': np.float64(1.0043), 'PRA_UNDER': np.float64(0.9781), 'RA_OVER': np.float64(1.0294), 'RA_UNDER': np.float64(1.0377)}
+Saved slip_history.csv (19 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+⚠️ 2026 parquet returned 0 rows — keeping existing logs.
+Found 28 NFL events. Pulling all open prop categories...
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Found 6 NBA games scheduled for 2026-12-26.
+✅ Credits Remaining: 8977 | Saved 495 standard lines (395 PrizePicks) with No-Vig +EV for 2026-12-26!
+Saved slip_history.csv (18 total $25 6-Man Flex slips tracked)!
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 12 scheduled NBA games for 2026-12-27 (0 API credits used)!
+Found 12 NBA games scheduled for 2026-12-27.
+✅ Credits Remaining: 8892 | Saved 911 standard lines (751 PrizePicks) with No-Vig +EV for 2026-12-27!
+Graded pick history saved (4799 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0226), 'PTS_UNDER': np.float64(1.0143), 'REB_OVER': np.float64(1.0267), 'REB_UNDER': np.float64(1.0595), 'AST_OVER': np.float64(1.0157), 'AST_UNDER': np.float64(1.0365), 'win_rates': {'PTS_OVER': np.float64(60.7), 'PTS_UNDER': np.float64(59.7), 'REB_OVER': np.float64(61.1), 'REB_UNDER': np.float64(65.0), 'AST_OVER': np.float64(59.8), 'AST_UNDER': np.float64(62.3), 'PRA_OVER': np.float64(58.5), 'PRA_UNDER': np.float64(57.1), 'RA_OVER': np.float64(60.5), 'RA_UNDER': np.float64(62.8)}, 'global_bias_adj': np.float64(0.0026), 'sample_size': 4608, 'PRA_OVER': np.float64(1.0041), 'PRA_UNDER': np.float64(0.9921), 'RA_OVER': np.float64(1.0209), 'RA_UNDER': np.float64(1.0408)}
+Saved slip_history.csv (21 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+⚠️ 2026 parquet returned 0 rows — keeping existing logs.
+Found 26 NFL events. Pulling all open prop categories...
+✅ Saved 401 cross-book NFL lines across 10 categories!
+STAT
+REC_YDS         138
+RECEPTIONS       67
+RUSH_YDS         63
+LONGEST_RUSH     33
+RUSH_ATT         27
+PASS_ATT         20
+PASS_COMP        20
+LONGEST_COMP     18
+PASS_TDS          8
+FG_MADE           7
+✅ Saved 20 verified Maps 1-2 CS2 lines with CST start times!
+1/6 Fetching team advanced ratings...
+2/6 Fetching opponent stats & 3PT/2PT defense...
+3/6 Fetching player shot profiles...
+4/6 Fetching player tracking stats (Rebound Chances & Potential Assists)...
+5/6 Fetching player positions...
+6/6 Fetching game logs for ALL NBA players...
+All 6 datasets saved successfully!
+Injury fetch warning: Expecting value: line 2 column 2 (char 2)
+Saved 0 OUT players and 0 GTD/Questionable players!
+Saved 4 scheduled NBA games for 2026-12-28 (0 API credits used)!
+Found 4 NBA games scheduled for 2026-12-28.
+✅ Credits Remaining: 8578 | Saved 347 standard lines (276 PrizePicks) with No-Vig +EV for 2026-12-28!
+Graded pick history saved (4874 total tracked picks across all 5 category tabs)!
+Updated model_weights.json: {'PTS_OVER': np.float64(1.0248), 'PTS_UNDER': np.float64(1.0057), 'REB_OVER': np.float64(1.0284), 'REB_UNDER': np.float64(1.0601), 'AST_OVER': np.float64(1.0157), 'AST_UNDER': np.float64(1.0345), 'win_rates': {'PTS_OVER': np.float64(60.9), 'PTS_UNDER': np.float64(58.7), 'REB_OVER': np.float64(61.3), 'REB_UNDER': np.float64(65.1), 'AST_OVER': np.float64(59.8), 'AST_UNDER': np.float64(62.1), 'PRA_OVER': np.float64(58.4), 'PRA_UNDER': np.float64(57.6), 'RA_OVER': np.float64(60.4), 'RA_UNDER': np.float64(62.0)}, 'global_bias_adj': np.float64(0.0033), 'sample_size': 4684, 'PRA_OVER': np.float64(1.0038), 'PRA_UNDER': np.float64(0.9964), 'RA_OVER': np.float64(1.0203), 'RA_UNDER': np.float64(1.0339)}
+Saved slip_history.csv (21 total $25 6-Man Flex slips tracked)!
+Downloading 2026 NFL regular-season logs from nflverse...
+⚠️ 2026 parquet returned 0 rows — keeping existing logs.
+Found 17 NFL events. Pulling all open prop categories...
+✅ Saved 0 verified Maps 1-2 CS2 lines with CST start times!
+[main 3df3c68] Daily 5AM NBA & NFL data refresh
+ Committer: Rasheed Whiters <rasheedwhiters@Rasheeds-MacBook-Air.local>
+Your name and email address were configured automatically based
+on your username and hostname. Please check that they are accurate.
+You can suppress this message by setting them explicitly. Run the
+following command and follow the instructions in your editor to edit
+your configuration file:
+
+    git config --global --edit
+
+After doing this, you may fix the identity used for this commit with:
+
+    git commit --amend --reset-author
+
+ 11 files changed, 2186 insertions(+), 1478 deletions(-)
