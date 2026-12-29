@@ -576,13 +576,12 @@ def calculate_projection(
     sea_pm = float(pm.mean())
 
     # Fitted 5-season rate formula (omits confounded is_b2b regression term)
+    w_sum = max(0.01, w["l5_pm"] + w["l10_pm"] + w["l20_pm"] + w["sea_pm"])
     raw_rate = (
-        float(cfg.get("intercept", 0.0))
-        + w["l5_pm"] * l5_pm
-        + w["l10_pm"] * l10_pm
-        + w["l20_pm"] * l20_pm
-        + w["sea_pm"] * sea_pm
-        + w["l10_min"] * proj_min
+        (w["l5_pm"] / w_sum) * l5_pm
+        + (w["l10_pm"] / w_sum) * l10_pm
+        + (w["l20_pm"] / w_sum) * l20_pm
+        + (w["sea_pm"] / w_sum) * sea_pm
         + w["is_home"] * is_home
     )
     base_proj = max(0.1, raw_rate * proj_min)
