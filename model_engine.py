@@ -602,7 +602,7 @@ def calculate_projection(
     lean = "OVER" if proj >= line_f else "UNDER"
     win_prob = round(min(74.0, max(50.5, over_prob if lean == "OVER" else (100.0 - over_prob))), 1)
     pct_edge = round(((proj - line_f) / max(0.5, line_f)) * 100.0, 2)
-    fit_label = f"5yr Fit (STD {resid_std:.2f})"
+    fit_label = f"{stat_u} • Bounce ±{resid_std:.1f}"
     usage_note = "B2B (-1.5%)" if is_b2b else "Normal"
 
     return proj, lean, win_prob, pct_edge, is_b2b, proj_min, p_pos, dvp_label, fit_label, usage_note
