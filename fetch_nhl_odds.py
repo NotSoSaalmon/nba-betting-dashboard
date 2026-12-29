@@ -21,6 +21,8 @@ MARKET_MAP = {
     "player_assists": "AST",
     "player_power_play_points": "PPP",
     "player_total_saves": "SAVES",
+    "player_hits": "HITS",
+    "player_faceoffs_won": "FOW",
 }
 
 def american_to_prob(odds):
@@ -73,8 +75,8 @@ if __name__ == "__main__":
                             if pname and pt is not None and pr is not None:
                                 by_p.setdefault(pname, {})[side] = (float(pt), float(pr))
                         for pname, sides in by_p.items():
-                            if bkey == "prizepicks" and "over" in sides:
-                                pp_lines[(pname, st_code)] = sides["over"][0]
+                            if bkey == "prizepicks" and ("over" in sides or "more" in sides):
+                                pp_lines[(pname, st_code)] = (sides.get("over") or sides.get("more"))[0]
                             elif bkey in ["draftkings", "fanduel"] and "over" in sides and "under" in sides:
                                 pt_s, pr_o = sides["over"]
                                 _, pr_u = sides["under"]
