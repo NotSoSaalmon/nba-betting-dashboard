@@ -15,10 +15,10 @@ Alex Caruso,0.304,0.505,0.191,0.293
 Alex Karaban,0.0,0.857,0.143,0.0
 Alex Morales,0.56,0.36,0.08,0.56
 Alex Sarr,0.507,0.394,0.099,0.496
-Alijah Martin,0.425,0.452,0.123,0.425
-Allen Graves,0.448,0.391,0.161,0.427
+Alijah Martin,0.408,0.474,0.118,0.408
+Allen Graves,0.454,0.387,0.159,0.433
 Alperen Sengun,0.677,0.121,0.202,0.649
-Alpha Diallo,0.667,0.333,0.0,0.667
+Alpha Diallo,0.571,0.429,0.0,0.571
 Amari Williams,0.0,0.0,1.0,0.0
 Amen Thompson,0.704,0.109,0.187,0.684
 Andre Drummond,0.8,0.08,0.12,0.8
@@ -32,13 +32,13 @@ Anthony Gill,0.5,0.0,0.5,0.5
 Asa Newell,0.556,0.333,0.111,0.556
 Ausar Thompson,0.817,0.009,0.174,0.8
 Austin Reaves,0.467,0.287,0.246,0.422
-Ayo Dosunmu,0.552,0.35,0.098,0.521
+Ayo Dosunmu,0.551,0.351,0.098,0.521
 Baba Miller,0.569,0.162,0.269,0.554
 Bam Adebayo,0.579,0.15,0.271,0.479
-Baylor Scheierman,0.255,0.623,0.122,0.198
+Baylor Scheierman,0.265,0.616,0.119,0.201
 Ben Saraf,1.0,0.0,0.0,1.0
 Ben Sheppard,0.0,1.0,0.0,0.0
-Bennedict Mathurin,0.545,0.227,0.228,0.515
+Bennedict Mathurin,0.528,0.25,0.222,0.5
 Bennett Stirtz,0.262,0.649,0.089,0.227
 Bilal Coulibaly,0.517,0.343,0.14,0.507
 Blake Wesley,0.19,0.429,0.381,0.19
@@ -48,17 +48,17 @@ Bogoljub Marković,1.0,0.0,0.0,1.0
 Bones Hyland,0.268,0.619,0.113,0.188
 Braden Smith,0.535,0.338,0.127,0.366
 Branden Carlson,0.615,0.231,0.154,0.615
-Brandin Podziemski,0.348,0.51,0.142,0.262
+Brandin Podziemski,0.349,0.512,0.139,0.266
 Brandon Ingram,0.507,0.253,0.24,0.24
 Brandon Miller,0.435,0.399,0.166,0.332
-Brandon Williams,0.522,0.19,0.288,0.485
+Brandon Williams,0.503,0.199,0.298,0.464
 Brayden Burries,0.511,0.292,0.197,0.443
 Brice Sensabaugh,0.411,0.508,0.081,0.302
 Bronny James,0.533,0.2,0.267,0.533
 Brook Lopez,0.416,0.438,0.146,0.373
 Brooks Barnhizer,0.486,0.081,0.433,0.432
 Bruce Thornton,0.35,0.45,0.2,0.3
-Bryce Hopkins,0.708,0.125,0.167,0.667
+Bryce Hopkins,0.68,0.12,0.2,0.64
 Bryce McGowens,0.417,0.35,0.233,0.4
 Bub Carrington,0.08,0.84,0.08,0.064
 Buddy Hield,0.235,0.725,0.04,0.203
@@ -80,26 +80,26 @@ Carter Bryant,0.254,0.676,0.07,0.254
 Cason Wallace,0.526,0.474,0.0,0.526
 Cedric Coward,0.413,0.451,0.136,0.379
 Chaney Johnson,0.4,0.415,0.185,0.369
-Charles Bassey,0.851,0.0,0.149,0.8
+Charles Bassey,0.854,0.0,0.146,0.804
 Chaz Lanier,0.19,0.81,0.0,0.159
 Chet Holmgren,0.5,0.167,0.333,0.5
 Chris Cenac Jr.,0.643,0.214,0.143,0.643
 Chris Mañon,1.0,0.0,0.0,1.0
 Chris Youngblood,0.136,0.682,0.182,0.136
 Christian Anderson,0.306,0.632,0.062,0.22
-Christian Braun,0.531,0.364,0.105,0.503
+Christian Braun,0.519,0.381,0.1,0.492
 Clint Capela,0.97,0.0,0.03,0.97
 Coby White,0.384,0.403,0.213,0.342
-Cody Williams,0.308,0.692,0.0,0.308
+Cody Williams,0.4,0.45,0.15,0.4
 Colin Castleton,0.8,0.0,0.2,0.8
-Collin Gillespie,0.255,0.676,0.069,0.175
-Collin Murray-Boyles,0.618,0.147,0.235,0.589
+Collin Gillespie,0.259,0.671,0.07,0.182
+Collin Murray-Boyles,0.629,0.14,0.231,0.602
 Collin Sexton,0.536,0.293,0.171,0.486
 Cooper Flagg,0.549,0.165,0.286,0.444
 Corey Kispert,0.329,0.562,0.109,0.329
 Cormac Ryan,0.111,0.833,0.056,0.0
 Craig Porter Jr.,0.508,0.305,0.187,0.441
-DaRon Holmes II,0.4,0.6,0.0,0.4
+DaRon Holmes II,0.571,0.429,0.0,0.571
 Daeqwon Plowden,0.233,0.6,0.167,0.233
 Dailyn Swain,0.545,0.273,0.182,0.545
 Dalen Terry,1.0,0.0,0.0,1.0
@@ -121,14 +121,14 @@ DeAndre Jordan,0.625,0.0,0.375,0.625
 DeMar DeRozan,0.598,0.047,0.355,0.346
 Dean Wade,0.232,0.663,0.105,0.232
 Deandre Ayton,0.969,0.0,0.031,0.969
-Dejounte Murray,0.61,0.211,0.179,0.441
+Dejounte Murray,0.61,0.229,0.161,0.432
 Deni Avdija,0.49,0.253,0.257,0.467
 Dennis Schröder,0.463,0.3,0.237,0.326
-Derik Queen,0.636,0.115,0.249,0.581
-Derrick Jones Jr.,0.458,0.406,0.136,0.458
-Derrick White,0.428,0.44,0.132,0.363
+Derik Queen,0.642,0.113,0.245,0.588
+Derrick Jones Jr.,0.46,0.403,0.137,0.46
+Derrick White,0.425,0.442,0.133,0.362
 Desmond Bane,0.222,0.636,0.142,0.158
-Devin Booker,0.487,0.251,0.262,0.269
+Devin Booker,0.485,0.259,0.256,0.27
 Devin Carter,0.0,0.0,1.0,0.0
 Devin Vassell,0.396,0.457,0.147,0.289
 Dillon Brooks,0.534,0.353,0.113,0.376
@@ -136,8 +136,8 @@ Dillon Mitchell,1.0,0.0,0.0,1.0
 Domantas Sabonis,0.751,0.05,0.199,0.736
 Dominick Barlow,0.903,0.053,0.044,0.903
 Donovan Clingan,0.702,0.199,0.099,0.691
-Donovan Mitchell,0.516,0.318,0.166,0.429
-Donte DiVincenzo,0.0,0.923,0.077,0.0
+Donovan Mitchell,0.513,0.316,0.171,0.429
+Donte DiVincenzo,0.095,0.857,0.048,0.095
 Dorian Finney-Smith,0.571,0.429,0.0,0.571
 Drake Powell,0.6,0.3,0.1,0.6
 Draymond Green,0.471,0.412,0.117,0.451
@@ -154,56 +154,56 @@ Egor Dëmin,0.241,0.532,0.227,0.184
 Elijah Harkless,0.238,0.429,0.333,0.238
 Emanuel Sharp,0.311,0.608,0.081,0.23
 Ernest Udeh Jr.,0.0,0.0,1.0,0.0
-Evan Mobley,0.547,0.305,0.148,0.517
+Evan Mobley,0.537,0.304,0.159,0.51
 Felix Okpara,0.857,0.0,0.143,0.286
 Franz Wagner,0.658,0.132,0.21,0.588
 Fred VanVleet,0.279,0.629,0.092,0.14
 GG Jackson,0.35,0.488,0.162,0.325
 Gabe Vincent,0.296,0.611,0.093,0.222
-Gary Payton II,0.738,0.221,0.041,0.738
+Gary Payton II,0.748,0.213,0.039,0.748
 Gary Trent Jr.,0.243,0.645,0.112,0.206
-Georges Niang,0.422,0.513,0.065,0.402
+Georges Niang,0.426,0.514,0.06,0.407
 Giannis Antetokounmpo,0.718,0.077,0.205,0.64
 Goga Bitadze,0.831,0.0,0.169,0.831
 Gradey Dick,0.51,0.344,0.146,0.484
-Graham Ike,0.54,0.238,0.222,0.508
+Graham Ike,0.537,0.224,0.239,0.507
 Grant Nelson,0.756,0.067,0.177,0.756
 Grant Williams,0.297,0.649,0.054,0.243
 Grayson Allen,0.209,0.61,0.181,0.203
-Gui Santos,0.444,0.35,0.206,0.428
+Gui Santos,0.45,0.344,0.206,0.435
 Hannes Steinbach,0.783,0.0,0.217,0.783
 Harrison Barnes,0.244,0.585,0.171,0.228
 Harrison Ingram,0.0,0.0,1.0,0.0
-Herbert Jones,0.419,0.488,0.093,0.395
-Hugo González,0.429,0.429,0.142,0.413
-Immanuel Quickley,0.378,0.416,0.206,0.289
+Herbert Jones,0.432,0.477,0.091,0.409
+Hugo González,0.422,0.422,0.156,0.406
+Immanuel Quickley,0.38,0.415,0.205,0.292
 Isaac Jones,0.6,0.0,0.4,0.6
 Isaac Okoro,0.395,0.407,0.198,0.395
 Isaiah Collier,0.511,0.255,0.234,0.468
 Isaiah Crawford,0.387,0.484,0.129,0.387
-Isaiah Evans,0.545,0.273,0.182,0.545
+Isaiah Evans,0.429,0.429,0.142,0.429
 Isaiah Hartenstein,0.831,0.073,0.096,0.815
 Isaiah Jackson,0.832,0.049,0.119,0.811
 Isaiah Joe,0.25,0.592,0.158,0.164
 Isaiah Stewart,0.625,0.229,0.146,0.597
 Ivica Zubac,0.833,0.0,0.167,0.778
 Ja Morant,0.596,0.268,0.136,0.543
-Ja'Kobe Walter,0.249,0.57,0.181,0.214
+Ja'Kobe Walter,0.243,0.581,0.176,0.208
 Ja'Kobi Gillespie,0.227,0.682,0.091,0.227
 Jabari Smith Jr.,0.418,0.413,0.169,0.32
 Jabari Walker,0.567,0.277,0.156,0.567
 Jaden Akins,0.0,0.0,1.0,0.0
 Jaden Bradley,0.333,0.0,0.667,0.222
 Jaden Hardy,0.0,0.706,0.294,0.0
-Jaden McDaniels,0.645,0.265,0.09,0.548
+Jaden McDaniels,0.655,0.259,0.086,0.555
 Jae'Sean Tate,0.714,0.0,0.286,0.714
 Jahmai Mashack,0.381,0.429,0.19,0.381
 Jaime Jaquez Jr.,0.508,0.339,0.153,0.463
 Jake LaRavia,0.439,0.449,0.112,0.439
-Jakob Poeltl,0.855,0.0,0.145,0.788
+Jakob Poeltl,0.865,0.0,0.135,0.796
 Jalen Brunson,0.521,0.271,0.208,0.331
 Jalen Duren,0.595,0.162,0.243,0.595
-Jalen Green,0.535,0.301,0.164,0.425
+Jalen Green,0.531,0.298,0.171,0.425
 Jalen Johnson,0.649,0.138,0.213,0.6
 Jalen Pickett,0.429,0.5,0.071,0.19
 Jalen Slawson,0.458,0.366,0.176,0.443
@@ -212,18 +212,18 @@ Jalen Suggs,0.421,0.401,0.178,0.368
 Jalen Williams,0.585,0.22,0.195,0.537
 Jalen Wilson,0.0,0.474,0.526,0.0
 Jamal Cain,0.37,0.457,0.173,0.326
-Jamal Murray,0.423,0.374,0.203,0.283
-Jamal Shead,0.45,0.338,0.212,0.35
+Jamal Murray,0.428,0.369,0.203,0.286
+Jamal Shead,0.446,0.335,0.219,0.347
 Jamaree Bouyea,0.625,0.188,0.187,0.594
-James Harden,0.276,0.445,0.279,0.232
+James Harden,0.275,0.442,0.283,0.232
 James Wiseman,0.841,0.0,0.159,0.841
-Jamison Battle,0.264,0.657,0.079,0.249
+Jamison Battle,0.267,0.656,0.077,0.252
 Jarace Walker,0.403,0.419,0.178,0.372
 Jared McCain,0.396,0.48,0.124,0.347
 Jaren Jackson Jr.,0.558,0.224,0.218,0.544
 Jaron Pierre Jr.,0.326,0.628,0.046,0.326
 Jarred Vanderbilt,0.97,0.0,0.03,0.97
-Jarrett Allen,0.753,0.024,0.223,0.711
+Jarrett Allen,0.755,0.023,0.222,0.713
 Jase Richardson,0.585,0.329,0.086,0.561
 Javon Small,0.391,0.433,0.176,0.363
 Javonte Green,0.311,0.503,0.186,0.299
@@ -236,9 +236,9 @@ Jaylin Sellers,0.237,0.661,0.102,0.203
 Jaylin Williams,0.061,0.727,0.212,0.061
 Jaylon Tyson,0.372,0.531,0.097,0.283
 Jayson Kent,0.191,0.766,0.043,0.191
-Jayson Tatum,0.42,0.344,0.236,0.301
+Jayson Tatum,0.418,0.342,0.24,0.3
 Jerami Grant,0.327,0.49,0.183,0.287
-Jeremiah Fears,0.591,0.21,0.199,0.523
+Jeremiah Fears,0.594,0.204,0.202,0.524
 Jericho Sims,0.813,0.0,0.187,0.688
 Jett Howard,0.267,0.6,0.133,0.267
 Jevon Carter,0.143,0.796,0.061,0.102
@@ -248,17 +248,17 @@ Joel Embiid,0.566,0.075,0.359,0.397
 John Collins,0.46,0.413,0.127,0.444
 John Tonje,0.316,0.474,0.21,0.316
 John Ukomadu,0.375,0.375,0.25,0.375
-Johni Broome,0.933,0.0,0.067,0.933
+Johni Broome,0.96,0.0,0.04,0.96
 Johnny Furphy,0.8,0.0,0.2,0.8
 Jonas Aidoo,0.0,0.0,1.0,0.0
 Jonathan Kuminga,0.491,0.338,0.171,0.459
 Jonathan Mogbo,0.667,0.2,0.133,0.667
 Jordan Clarkson,0.648,0.296,0.056,0.592
-Jordan Goodwin,0.286,0.65,0.064,0.276
+Jordan Goodwin,0.284,0.647,0.069,0.275
 Jordan Hawkins,0.383,0.525,0.092,0.267
 Jordan McLaughlin,0.54,0.333,0.127,0.508
 Jordan Poole,0.223,0.476,0.301,0.209
-Jordan Walsh,0.419,0.503,0.078,0.419
+Jordan Walsh,0.411,0.514,0.075,0.411
 Jose Alvarado,0.345,0.621,0.034,0.31
 Josh Dix,0.4,0.6,0.0,0.4
 Josh Giddey,0.585,0.319,0.096,0.558
@@ -271,7 +271,7 @@ Jrue Holiday,0.341,0.511,0.148,0.314
 Julian Champagnie,0.173,0.735,0.092,0.167
 Julian Phillips,0.0,1.0,0.0,0.0
 Julian Reese,0.667,0.0,0.333,0.667
-Julian Strawther,0.442,0.405,0.153,0.331
+Julian Strawther,0.43,0.419,0.151,0.326
 Julius Randle,0.531,0.238,0.231,0.453
 Justin Champagnie,0.69,0.207,0.103,0.69
 Justin Edwards,0.356,0.6,0.044,0.267
@@ -279,7 +279,7 @@ Jusuf Nurkić,0.659,0.212,0.129,0.659
 Kam Jones,1.0,0.0,0.0,1.0
 Karim López,0.444,0.333,0.223,0.444
 Karl-Anthony Towns,0.553,0.245,0.202,0.48
-Karlo Matković,0.411,0.509,0.08,0.411
+Karlo Matković,0.421,0.5,0.079,0.421
 Kasparas Jakučionis,0.429,0.313,0.258,0.418
 Kawhi Leonard,0.41,0.308,0.282,0.308
 Keaton Wagler,0.282,0.353,0.365,0.218
@@ -297,7 +297,7 @@ Kevin Porter Jr.,0.453,0.285,0.262,0.307
 Kevon Looney,0.714,0.0,0.286,0.714
 Keyonte George,0.441,0.329,0.23,0.33
 Khalifa Diop,0.0,0.0,1.0,0.0
-Khaman Maluach,0.762,0.025,0.213,0.753
+Khaman Maluach,0.763,0.025,0.212,0.755
 Khris Middleton,0.347,0.52,0.133,0.107
 Kingston Flemings,0.691,0.183,0.126,0.593
 Klay Thompson,0.172,0.745,0.083,0.088
@@ -306,7 +306,7 @@ Kobe Brown,0.615,0.231,0.154,0.615
 Kobe Bufkin,0.0,0.0,1.0,0.0
 Kobe Sanders,0.278,0.603,0.119,0.22
 Kon Knueppel,0.0,0.0,1.0,0.0
-Kris Dunn,0.554,0.322,0.124,0.542
+Kris Dunn,0.554,0.326,0.12,0.543
 Kris Murray,0.585,0.369,0.046,0.585
 Kyle Anderson,1.0,0.0,0.0,0.778
 Kyle Filipowski,0.659,0.205,0.136,0.636
@@ -314,7 +314,7 @@ Kyle Kuzma,0.494,0.388,0.118,0.482
 Kyrie Irving,0.443,0.402,0.155,0.325
 Kyshawn George,0.459,0.413,0.128,0.396
 LJ Cryer,0.196,0.723,0.081,0.161
-LaMelo Ball,0.372,0.54,0.088,0.344
+LaMelo Ball,0.374,0.537,0.089,0.346
 Labaron Philon Jr.,0.629,0.257,0.114,0.457
 Landry Shamet,0.219,0.668,0.113,0.176
 Larry Nance Jr.,0.403,0.488,0.109,0.403
@@ -326,8 +326,8 @@ Leonard Miller,0.606,0.22,0.174,0.587
 Liam McNeeley,0.357,0.429,0.214,0.286
 Luguentz Dort,0.319,0.498,0.183,0.286
 Luka Dončić,0.378,0.397,0.225,0.251
-Luka Garza,0.398,0.47,0.132,0.398
-Luke Kennard,0.331,0.621,0.048,0.225
+Luka Garza,0.391,0.479,0.13,0.391
+Luke Kennard,0.339,0.614,0.047,0.222
 Luke Kornet,0.727,0.0,0.273,0.727
 Malachi Smith,0.485,0.364,0.151,0.364
 Malevy Leons,0.421,0.316,0.263,0.421
@@ -337,23 +337,23 @@ Maliq Brown,0.0,0.0,1.0,0.0
 Marcus Sasser,0.426,0.492,0.082,0.295
 Marcus Smart,0.308,0.527,0.165,0.275
 Mario Hezonja,0.579,0.377,0.044,0.546
-Marvin Bagley III,0.724,0.13,0.146,0.703
+Marvin Bagley III,0.725,0.124,0.151,0.705
 Mason Plumlee,0.0,0.0,1.0,0.0
 Matas Buzelis,0.388,0.403,0.209,0.351
 Matisse Thybulle,0.287,0.639,0.074,0.287
 Max Christie,0.232,0.696,0.072,0.199
 Max Strus,0.21,0.7,0.09,0.2
 Maxime Raynaud,0.816,0.079,0.105,0.737
-Meleek Thomas,0.413,0.55,0.037,0.34
+Meleek Thomas,0.417,0.546,0.037,0.344
 Micah Peavy,0.444,0.458,0.098,0.417
 Micah Potter,0.345,0.466,0.189,0.31
-Michael Porter Jr.,0.359,0.471,0.17,0.272
+Michael Porter Jr.,0.359,0.473,0.168,0.271
 Mikal Bridges,0.516,0.45,0.034,0.363
 Mike Conley,0.174,0.696,0.13,0.174
 Mikel Brown Jr.,0.316,0.533,0.151,0.217
-Miles Bridges,0.516,0.345,0.139,0.478
+Miles Bridges,0.518,0.337,0.145,0.478
 Miles McBride,0.157,0.793,0.05,0.1
-Mitchell Robinson,0.778,0.0,0.222,0.778
+Mitchell Robinson,0.765,0.0,0.235,0.765
 Mo Bamba,0.742,0.159,0.099,0.742
 Mohamed Diawara,0.28,0.66,0.06,0.28
 Morez Johnson Jr.,0.757,0.07,0.173,0.748
@@ -366,12 +366,12 @@ Naji Marshall,0.553,0.273,0.174,0.508
 Nate Ament,0.413,0.349,0.238,0.402
 Nate Bittle,0.432,0.568,0.0,0.432
 Naz Reid,0.456,0.407,0.137,0.392
-Neemias Queta,0.714,0.116,0.17,0.701
+Neemias Queta,0.722,0.11,0.168,0.709
 Nic Claxton,0.798,0.0,0.202,0.723
 Nick Martinelli,0.8,0.171,0.029,0.743
 Nick Richards,0.632,0.158,0.21,0.632
 Nickeil Alexander-Walker,0.35,0.443,0.207,0.292
-Nikola Jokić,0.653,0.163,0.184,0.536
+Nikola Jokić,0.647,0.173,0.18,0.532
 Nikola Jović,0.236,0.591,0.173,0.236
 Nikola Topić,0.638,0.304,0.058,0.638
 Nikola Vučević,0.51,0.372,0.118,0.441
@@ -386,7 +386,7 @@ Obi Toppin,0.444,0.453,0.103,0.438
 Olivier-Maxence Prosper,0.537,0.222,0.241,0.537
 Onyeka Okongwu,0.486,0.406,0.108,0.478
 Oscar Tshiebwe,0.903,0.0,0.097,0.903
-Oso Ighodaro,0.873,0.0,0.127,0.835
+Oso Ighodaro,0.877,0.0,0.123,0.84
 Ousmane Dieng,0.446,0.438,0.116,0.4
 P.J. Washington,0.357,0.487,0.156,0.331
 PJ Hall,0.0,0.0,1.0,0.0
@@ -395,18 +395,18 @@ Paolo Banchero,0.531,0.184,0.285,0.49
 Pascal Siakam,0.576,0.252,0.172,0.479
 Pat Spencer,0.667,0.25,0.083,0.667
 Patrick Williams,0.345,0.579,0.076,0.29
-Paul George,0.39,0.5,0.11,0.251
+Paul George,0.39,0.504,0.106,0.249
 Paul Reed,0.762,0.094,0.144,0.706
-Payton Pritchard,0.403,0.488,0.109,0.253
+Payton Pritchard,0.39,0.506,0.104,0.246
 Pelle Larsson,0.443,0.322,0.235,0.443
 Pete Nance,0.315,0.573,0.112,0.315
-Peyton Watson,0.55,0.312,0.138,0.503
+Peyton Watson,0.546,0.324,0.13,0.495
 Precious Achiuwa,0.733,0.088,0.179,0.711
 Quadir Copeland,0.667,0.0,0.333,0.667
 Quentin Grimes,0.32,0.448,0.232,0.314
 Quenton Jackson,0.513,0.33,0.157,0.45
 Quinten Post,0.542,0.356,0.102,0.508
-RJ Barrett,0.628,0.215,0.157,0.582
+RJ Barrett,0.63,0.209,0.161,0.587
 Rafael Castro,0.667,0.0,0.333,0.667
 Rasheer Fleming,0.516,0.387,0.097,0.516
 RayJ Dennis,0.538,0.231,0.231,0.423
@@ -419,16 +419,16 @@ Rocco Zikarsky,0.0,0.0,1.0,0.0
 Ron Harper Jr.,0.31,0.672,0.018,0.276
 Ronald Holland II,0.524,0.257,0.219,0.524
 Royce O'Neale,0.124,0.804,0.072,0.124
-Rudy Gobert,0.738,0.0,0.262,0.731
+Rudy Gobert,0.73,0.0,0.27,0.717
 Rui Hachimura,0.415,0.486,0.099,0.301
 Ryan Conwell,0.164,0.689,0.147,0.164
-Ryan Dunn,0.489,0.435,0.076,0.473
+Ryan Dunn,0.51,0.414,0.076,0.497
 Ryan Kalkbrenner,0.789,0.02,0.191,0.789
 Ryan Nembhard,0.526,0.263,0.211,0.351
 Ryan Rollins,0.483,0.42,0.097,0.402
-Saddiq Bey,0.397,0.429,0.174,0.299
-Sam Hauser,0.146,0.829,0.025,0.114
-Sam Merrill,0.208,0.701,0.091,0.156
+Saddiq Bey,0.4,0.427,0.173,0.305
+Sam Hauser,0.143,0.833,0.024,0.111
+Sam Merrill,0.195,0.72,0.085,0.146
 Sandro Mamukelashvili,0.458,0.415,0.127,0.435
 Santi Aldama,0.491,0.377,0.132,0.453
 Scoot Henderson,0.37,0.418,0.212,0.322
@@ -450,9 +450,9 @@ Tari Eason,0.551,0.35,0.099,0.521
 Tarris Reed Jr.,0.8,0.0,0.2,0.8
 Taurean Prince,0.333,0.5,0.167,0.333
 Taylor Hendricks,0.494,0.328,0.178,0.494
-Terance Mann,0.625,0.375,0.0,0.625
+Terance Mann,0.455,0.545,0.0,0.455
 Terrence Shannon Jr,0.424,0.332,0.244,0.392
-Thomas Bryant,0.345,0.446,0.209,0.333
+Thomas Bryant,0.353,0.441,0.206,0.341
 Tidjane Salaün,0.197,0.691,0.112,0.197
 Tim Hardaway Jr.,0.244,0.567,0.189,0.222
 Tobe Awaka,0.857,0.0,0.143,0.714
@@ -467,9 +467,9 @@ Tre Donaldson,0.0,0.0,1.0,0.0
 Tre Johnson,0.361,0.554,0.085,0.185
 Tre Jones,0.67,0.069,0.261,0.645
 Tre Mann,0.333,0.5,0.167,0.333
-Trendon Watford,0.419,0.257,0.324,0.4
+Trendon Watford,0.407,0.278,0.315,0.389
 Trevon Brazile,0.549,0.353,0.098,0.549
-Trey Lyles,0.343,0.527,0.13,0.335
+Trey Lyles,0.34,0.534,0.126,0.332
 Trey Murphy III,0.332,0.468,0.2,0.297
 Tristan Enaruna,0.857,0.0,0.143,0.857
 Tristan da Silva,0.259,0.695,0.046,0.234
@@ -481,7 +481,7 @@ Tyler Nickel,0.4,0.6,0.0,0.4
 Tyreke Key,0.0,0.0,1.0,0.0
 Tyrese Haliburton,0.428,0.415,0.157,0.365
 Tyrese Maxey,0.484,0.263,0.253,0.4
-Tyrese Proctor,0.432,0.486,0.082,0.346
+Tyrese Proctor,0.432,0.489,0.079,0.347
 Tyus Jones,0.486,0.324,0.19,0.432
 VJ Edgecombe,0.535,0.361,0.104,0.487
 Victor Wembanyama,0.582,0.197,0.221,0.468
@@ -489,12 +489,12 @@ Vít Krejčí,0.316,0.474,0.21,0.316
 Walker Kessler,0.836,0.008,0.156,0.836
 Walter Clayton Jr.,0.31,0.525,0.165,0.26
 Wendell Carter Jr.,0.569,0.245,0.186,0.541
-Will Richard,0.42,0.463,0.117,0.383
+Will Richard,0.422,0.452,0.126,0.386
 Will Riley,0.503,0.387,0.11,0.454
 Yang Hansen,0.421,0.395,0.184,0.368
 Yanic Konan Niederhäuser,0.746,0.051,0.203,0.746
-Yaxel Lendeborg,0.53,0.284,0.186,0.503
-Yves Missi,0.817,0.0,0.183,0.817
+Yaxel Lendeborg,0.536,0.281,0.183,0.507
+Yves Missi,0.821,0.0,0.179,0.821
 Zaccharie Risacher,0.613,0.314,0.073,0.585
 Zach Collins,0.5,0.458,0.042,0.5
 Zach Edey,0.757,0.024,0.219,0.757
@@ -502,6 +502,6 @@ Zach LaVine,0.402,0.411,0.187,0.269
 Zack Austin,0.0,0.545,0.455,0.0
 Zeke Nnaji,0.353,0.176,0.471,0.235
 Ziaire Williams,0.336,0.564,0.1,0.312
-Zion Williamson,0.684,0.068,0.248,0.672
+Zion Williamson,0.684,0.067,0.249,0.672
 Zuby Ejiofor,0.497,0.344,0.159,0.497
-Zyon Pullin,0.617,0.096,0.287,0.489
+Zyon Pullin,0.606,0.121,0.273,0.465
