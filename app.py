@@ -5,62 +5,6 @@ from cs2_engine import predict_bo3_maps_1_2, get_player_predicted_maps_multiplie
 import os
 import json
 import streamlit as st
-st.markdown("""
-<style>
-/* DASHBOARD_CLEAN_THEME */
-.stApp {
-    background: radial-gradient(circle at top right, #132038 0%, #0B1120 55%, #080D18 100%);
-    color: #E5E7EB;
-}
-.block-container {
-    max-width: 1280px;
-    padding-top: 1.4rem;
-    padding-bottom: 2.5rem;
-}
-h1, h2, h3 {
-    letter-spacing: -0.02em;
-    font-weight: 700;
-}
-div[data-baseweb="tab-list"] {
-    gap: 0.45rem;
-    background: rgba(15, 23, 42, 0.72);
-    padding: 0.4rem;
-    border-radius: 12px;
-    border: 1px solid rgba(148, 163, 184, 0.16);
-}
-button[data-baseweb="tab"] {
-    border-radius: 8px;
-    padding: 0.45rem 0.9rem;
-    font-weight: 600;
-}
-button[data-baseweb="tab"][aria-selected="true"] {
-    background: linear-gradient(135deg, #2563EB, #1D4ED8);
-    color: #FFFFFF;
-}
-div[data-testid="stExpander"] {
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(148, 163, 184, 0.18);
-    border-radius: 12px;
-}
-div[data-testid="stDataFrame"] {
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 10px;
-    overflow: hidden;
-    font-variant-numeric: tabular-nums;
-}
-div.stButton > button {
-    border-radius: 10px;
-    font-weight: 600;
-    border: 1px solid rgba(96, 165, 250, 0.45);
-    background: linear-gradient(135deg, #1E3A8A, #1D4ED8);
-    color: #F8FAFC;
-}
-div.stButton > button:hover {
-    border-color: #93C5FD;
-    filter: brightness(1.08);
-}
-</style>
-""", unsafe_allow_html=True)
 import pandas as pd
 from model_engine import load_all_data, calculate_projection, team_abbr_map
 from nfl_engine import load_nfl_data, calculate_nfl_projection, nfl_abbr_map, build_active_nfl_depth_chart, build_nfl_dvp_multipliers, project_nfl_player_stat
