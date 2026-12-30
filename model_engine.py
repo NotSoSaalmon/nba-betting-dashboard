@@ -588,6 +588,20 @@ def calculate_projection(
 
     dvp_mult, dvp_label = _dvp_multiplier(dvp_table, opponent, p_pos, stat_u)
     rest_mult = 0.985 if is_b2b else 1.0
+    out_bump = 1.0
+    if out_players:
+        _out_set = {str(x).strip().lower() for x in (out_players.keys() if isinstance(out_players, dict) else out_players)}
+        _own_tm = ""
+        if "TEAM_ABBREVIATION" in df.columns and not df.empty:
+            _own_tm = str(df["TEAM_ABBREVIATION"].iloc[0]).strip().upper()
+        _same_tm_out = 0
+        if _own_tm and all_players_df is not None and isinstance(all_players_df, pd.DataFrame) and "TEAM_ABBREVIATION" in all_players_df.columns:
+            _tm_names = set(all_players_df[all_players_df["TEAM_ABBREVIATION"].astype(str).str.upper() == _own_tm]["PLAYER_NAME"].astype(str).str.strip().str.lower())
+            _same_tm_out = len(_tm_names & _out_set)
+        if _same_tm_out > 0:
+            out_bump = min(1.09, 1.0 + (_same_tm_out * 0.03))
+            usage_note = f"Teammates OUT ({_same_tm_out}) +{round((out_bump - 1.0) * 100)}%"
+    base_proj *= out_bump
     proj = round(max(0.1, base_proj * dvp_mult * rest_mult), 2)
 
     # Convert edge to win probability using true out-of-sample 2024-26 residual STD
@@ -602,7 +616,7 @@ def calculate_projection(
     win_prob = round(min(74.0, max(50.5, over_prob if lean == "OVER" else (100.0 - over_prob))), 1)
     pct_edge = round(((proj - line_f) / max(0.5, line_f)) * 100.0, 2)
     fit_label = f"{stat_u} • Bounce ±{resid_std:.1f}"
-    usage_note = "B2B (-1.5%)" if is_b2b else "Normal"
+    usage_note = "B2B (-1.5%)" if is_b2b else (usage_note if "usage_note" in locals() else "Normal")
 
     return proj, lean, win_prob, pct_edge, is_b2b, proj_min, p_pos, dvp_label, fit_label, usage_note
 

@@ -113,12 +113,53 @@ def get_yesterday_nba_teams(api_key):
         pass
     return b2b
 
+
+def load_nba_injuries():
+    out = {}
+    for path in sorted(glob.glob("*injur*.csv")):
+        if os.path.getsize(path) <= 5:
+            continue
+        try:
+            df = pd.read_csv(path)
+            cols = {c.upper(): c for c in df.columns}
+            p_col = cols.get("PLAYER_NAME") or cols.get("PLAYER")
+            t_col = cols.get("TEAM") or cols.get("TEAM_NAME") or cols.get("TEAM_ABBR") or cols.get("TEAM_ABBREVIATION")
+            s_col = cols.get("STATUS") or cols.get("INJURY_STATUS")
+            m_col = cols.get("MIN") or cols.get("MPG")
+            if not (p_col and s_col):
+                continue
+            for _, r in df.iterrows():
+                st_txt = str(r[s_col]).strip().upper()
+                tag = "OUT" if "OUT" in st_txt else ("GTD" if any(k in st_txt for k in ("GTD", "QUESTIONABLE", "DOUBTFUL")) else "")
+                if not tag:
+                    continue
+                mpg = float(r[m_col]) if (m_col and pd.notna(r[m_col])) else 24.0
+                imp = round(min(4.2, max(0.3, (mpg - 12.0) * 0.14)), 2) if tag == "OUT" else 0.0
+                tkey = str(r[t_col]).strip().lower() if (t_col and pd.notna(r[t_col])) else "all"
+                out.setdefault(tkey, []).append((str(r[p_col]).strip(), tag, imp))
+        except Exception:
+            continue
+    return out
+
+def team_injury_impact(team_name, inj_map):
+    full = str(team_name).strip().lower()
+    mascot = full.split()[-1] if full.split() else ""
+    hits = []
+    for k, vals in inj_map.items():
+        if k == full or (len(k) >= 3 and k in full) or (mascot and mascot in k):
+            hits.extend(vals)
+    out_pen = min(6.5, sum(v[2] for v in hits if v[1] == "OUT"))
+    out_names = [v[0].split()[-1] for v in hits if v[1] == "OUT"]
+    gtd_names = [v[0].split()[-1] for v in hits if v[1] == "GTD"]
+    return round(out_pen, 2), out_names, gtd_names
+
 def run():
     if not ODDS_KEY:
         print("ODDS_API_KEY missing in secrets.toml")
         return
     ratings = load_team_ratings()
     b2b_teams = get_yesterday_nba_teams(ODDS_KEY)
+    inj_map = load_nba_injuries()
     s = chr(47)
     url = "https:" + s + s + ".".join(["api", "the-odds-api", "com"]) + s + "v4" + s + "sports" + s + "basketball_nba" + s + "odds"
     params = {
@@ -184,7 +225,10 @@ def run():
         cons_total = round((w_tot_sum / w_tot_n) * 2.0) / 2.0 if w_tot_n > 0 else 0.0
         hr, ar = match_rating(home, ratings), match_rating(away, ratings)
         home_b2b, away_b2b = home.lower() in b2b_teams, away.lower() in b2b_teams
-        rest_adj = (-B2B_PENALTY if home_b2b else 0.0) + (B2B_PENALTY if away_b2b else 0.0)
+        h_pen, h_out, h_gtd = team_injury_impact(home, inj_map)
+        a_pen, a_out, a_gtd = team_injury_impact(away, inj_map)
+        mkt_wt = 0.88 if (h_gtd or a_gtd) else 0.70
+        rest_adj = (-B2B_PENALTY if home_b2b else 0.0) + (B2B_PENALTY if away_b2b else 0.0) + (a_pen - h_pen)
         if hr and ar:
             proj_m = ((hr[0] - ar[0]) * (((hr[1] + ar[1]) * 0.5) / 100.0)) + HCA_POINTS + rest_adj
             model_sp = round((-proj_m) * 2.0) / 2.0
