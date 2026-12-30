@@ -126,13 +126,13 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Jordyn Tyson,REC_YDS,41.5,41.0,49.79,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Kyle Pitts,REC_YDS,32.5,32.0,49.89,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Jahan Dotson,REC_YDS,32.5,32.5,50.0,44.5,2.5
-2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Juwan Johnson,REC_YDS,29.5,29.5,50.31,44.5,2.5
+2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Juwan Johnson,REC_YDS,29.5,30.0,49.69,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Zachariah Branch,REC_YDS,25.5,25.5,50.0,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Devaughn Vele,REC_YDS,24.5,24.0,49.95,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Bijan Robinson,REC_YDS,22.5,22.0,50.21,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Travis Etienne Jr.,REC_YDS,10.5,11.0,50.31,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Audric Estime,REC_YDS,9.5,8.5,49.69,44.5,2.5
-2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Noah Fant,REC_YDS,7.5,7.5,51.27,44.5,2.5
+2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Noah Fant,REC_YDS,7.5,8.5,48.85,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Alvin Kamara,REC_YDS,3.5,3.5,50.0,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Brian Robinson Jr.,REC_YDS,3.5,3.5,50.0,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Bijan Robinson,RUSH_YDS,72.5,72.5,50.0,44.5,2.5
@@ -149,7 +149,7 @@ FETCH_DATE,COMMENCE_TIME,GAME,PLAYER_NAME,STAT,LINE,MARKET_LINE,SHARP_OVER_PROB,
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Daniel Jones,PASS_ATT,32.5,32.5,48.96,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Spencer Rattler,PASS_TDS,1.5,1.5,49.48,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Chris Olave,RECEPTIONS,5.5,5.5,49.69,44.5,2.5
-2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Drake London,RECEPTIONS,5.5,5.5,48.8,44.5,2.5
+2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Drake London,RECEPTIONS,5.5,5.5,48.75,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Jordyn Tyson,RECEPTIONS,4.0,4.5,42.49,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Kyle Pitts,RECEPTIONS,3.5,3.5,51.09,44.5,2.5
 2026-12-30,2027-01-03 12:01,New Orleans Saints @ Atlanta Falcons,Bijan Robinson,RECEPTIONS,3.5,3.5,48.52,44.5,2.5
