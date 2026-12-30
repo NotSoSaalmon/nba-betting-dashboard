@@ -589,18 +589,48 @@ def calculate_projection(
     dvp_mult, dvp_label = _dvp_multiplier(dvp_table, opponent, p_pos, stat_u)
     rest_mult = 0.985 if is_b2b else 1.0
     out_bump = 1.0
-    if out_players:
-        _out_set = {str(x).strip().lower() for x in (out_players.keys() if isinstance(out_players, dict) else out_players)}
-        _own_tm = ""
-        if "TEAM_ABBREVIATION" in df.columns and not df.empty:
-            _own_tm = str(df["TEAM_ABBREVIATION"].iloc[0]).strip().upper()
-        _same_tm_out = 0
-        if _own_tm and all_players_df is not None and isinstance(all_players_df, pd.DataFrame) and "TEAM_ABBREVIATION" in all_players_df.columns:
-            _tm_names = set(all_players_df[all_players_df["TEAM_ABBREVIATION"].astype(str).str.upper() == _own_tm]["PLAYER_NAME"].astype(str).str.strip().str.lower())
-            _same_tm_out = len(_tm_names & _out_set)
-        if _same_tm_out > 0:
-            out_bump = min(1.09, 1.0 + (_same_tm_out * 0.03))
-            usage_note = f"Teammates OUT ({_same_tm_out}) +{round((out_bump - 1.0) * 100)}%"
+    usage_note = "Normal"
+    _tm_col = "TEAM_ABBREVIATION" if "TEAM_ABBREVIATION" in df.columns else ("TEAM" if "TEAM" in df.columns else "")
+    _own_tm = str(df[_tm_col].iloc[0]).strip().upper() if (_tm_col and not df.empty) else ""
+    _same_tm_out = set()
+    _me_low = str(player_name).strip().lower()
+
+    # 1. Check injuries_out.csv and manual_injuries.csv directly (respects TEAM column edits)
+    for _ipath in ("injuries_out.csv", "manual_injuries.csv"):
+        if os.path.exists(_ipath) and os.path.getsize(_ipath) > 5:
+            try:
+                _idf = pd.read_csv(_ipath)
+                _icols = {c.upper(): c for c in _idf.columns}
+                _pcol = _icols.get("PLAYER_NAME") or _icols.get("PLAYER")
+                _tcol = _icols.get("TEAM") or _icols.get("TEAM_ABBREVIATION") or _icols.get("TEAM_NAME")
+                _scol = _icols.get("STATUS")
+                if _pcol:
+                    for _, _ir in _idf.iterrows():
+                        _nm = str(_ir[_pcol]).strip()
+                        if not _nm or _nm.lower() in ("nan", _me_low):
+                            continue
+                        if _scol and pd.notna(_ir[_scol]) and "OUT" not in str(_ir[_scol]).upper():
+                            continue
+                        _it = str(_ir[_tcol]).strip().upper() if (_tcol and pd.notna(_ir[_tcol])) else ""
+                        if _own_tm and _it and (_own_tm in _it or _it in _own_tm):
+                            _same_tm_out.add(_nm.lower())
+            except Exception:
+                pass
+
+    # 2. Also check out_players passed in from app.py matched via all_players_df
+    if out_players and _own_tm and all_players_df is not None and isinstance(all_players_df, pd.DataFrame):
+        _ap_tm = "TEAM_ABBREVIATION" if "TEAM_ABBREVIATION" in all_players_df.columns else ("TEAM" if "TEAM" in all_players_df.columns else "")
+        if _ap_tm and "PLAYER_NAME" in all_players_df.columns:
+            _out_set = {str(x).strip().lower() for x in (out_players.keys() if isinstance(out_players, dict) else out_players)} - {_me_low}
+            _tm_roster = set(
+                all_players_df[all_players_df[_ap_tm].astype(str).str.upper() == _own_tm]["PLAYER_NAME"]
+                .astype(str).str.strip().str.lower()
+            )
+            _same_tm_out.update(_tm_roster & _out_set)
+
+    if _same_tm_out:
+        out_bump = min(1.09, 1.0 + (len(_same_tm_out) * 0.03))
+        usage_note = f"Teammates OUT ({len(_same_tm_out)}) +{round((out_bump - 1.0) * 100)}%"
     base_proj *= out_bump
     proj = round(max(0.1, base_proj * dvp_mult * rest_mult), 2)
 
