@@ -114,7 +114,42 @@ def get_yesterday_nba_teams(api_key):
     return b2b
 
 
+NBA_ABBR_TO_FULL = {
+    "ATL": "atlanta hawks", "BOS": "boston celtics", "BKN": "brooklyn nets",
+    "CHA": "charlotte hornets", "CHI": "chicago bulls", "CLE": "cleveland cavaliers",
+    "DAL": "dallas mavericks", "DEN": "denver nuggets", "DET": "detroit pistons",
+    "GSW": "golden state warriors", "HOU": "houston rockets", "IND": "indiana pacers",
+    "LAC": "los angeles clippers", "LAL": "los angeles lakers", "MEM": "memphis grizzlies",
+    "MIA": "miami heat", "MIL": "milwaukee bucks", "MIN": "minnesota timberwolves",
+    "NOP": "new orleans pelicans", "NYK": "new york knicks", "OKC": "oklahoma city thunder",
+    "ORL": "orlando magic", "PHI": "philadelphia 76ers", "PHX": "phoenix suns",
+    "POR": "portland trail blazers", "SAC": "sacramento kings", "SAS": "san antonio spurs",
+    "TOR": "toronto raptors", "UTA": "utah jazz", "WAS": "washington wizards",
+}
+
+def _player_meta_from_logs():
+    meta = {}
+    for path in sorted(glob.glob("*.csv")):
+        low = path.lower()
+        if "nhl" in low or "nfl" in low or "injur" in low or "odds" in low or os.path.getsize(path) <= 5:
+            continue
+        try:
+            head = pd.read_csv(path, nrows=5)
+            cols = {c.upper(): c for c in head.columns}
+            if "PLAYER_NAME" in cols and "TEAM_ABBREVIATION" in cols and "MIN" in cols:
+                df = pd.read_csv(path, usecols=[cols["PLAYER_NAME"], cols["TEAM_ABBREVIATION"], cols["MIN"]])
+                df[cols["MIN"]] = pd.to_numeric(df[cols["MIN"]], errors="coerce").fillna(0.0)
+                for pname, grp in df.groupby(cols["PLAYER_NAME"]):
+                    ab = str(grp[cols["TEAM_ABBREVIATION"]].iloc[0]).strip().upper()
+                    meta[str(pname).strip().lower()] = (NBA_ABBR_TO_FULL.get(ab, ab.lower()), float(grp[cols["MIN"]].head(15).mean()))
+                if meta:
+                    return meta
+        except Exception:
+            continue
+    return meta
+
 def load_nba_injuries():
+    meta = _player_meta_from_logs()
     out = {}
     for path in sorted(glob.glob("*injur*.csv")):
         if os.path.getsize(path) <= 5:
@@ -125,29 +160,29 @@ def load_nba_injuries():
             p_col = cols.get("PLAYER_NAME") or cols.get("PLAYER")
             t_col = cols.get("TEAM") or cols.get("TEAM_NAME") or cols.get("TEAM_ABBR") or cols.get("TEAM_ABBREVIATION")
             s_col = cols.get("STATUS") or cols.get("INJURY_STATUS")
-            m_col = cols.get("MIN") or cols.get("MPG")
-            if not (p_col and s_col):
+            if not p_col:
                 continue
+            default_st = "GTD" if "gtd" in path.lower() else "OUT"
             for _, r in df.iterrows():
-                st_txt = str(r[s_col]).strip().upper()
-                tag = "OUT" if "OUT" in st_txt else ("GTD" if any(k in st_txt for k in ("GTD", "QUESTIONABLE", "DOUBTFUL")) else "")
-                if not tag:
+                pname = str(r[p_col]).strip()
+                if not pname or pname.lower() == "nan":
                     continue
-                mpg = float(r[m_col]) if (m_col and pd.notna(r[m_col])) else 24.0
-                imp = round(min(4.2, max(0.3, (mpg - 12.0) * 0.14)), 2) if tag == "OUT" else 0.0
-                tkey = str(r[t_col]).strip().lower() if (t_col and pd.notna(r[t_col])) else "all"
-                out.setdefault(tkey, []).append((str(r[p_col]).strip(), tag, imp))
+                st_txt = str(r[s_col]).strip().upper() if (s_col and pd.notna(r[s_col])) else default_st
+                tag = "OUT" if "OUT" in st_txt else ("GTD" if any(k in st_txt for k in ("GTD", "QUESTIONABLE", "DOUBTFUL")) else default_st)
+                looked_team, looked_mpg = meta.get(pname.lower(), ("", 24.0))
+                raw_tm = str(r[t_col]).strip().upper() if (t_col and pd.notna(r[t_col])) else ""
+                tkey = NBA_ABBR_TO_FULL.get(raw_tm, raw_tm.lower()) if raw_tm else looked_team
+                if not tkey:
+                    continue
+                imp = round(min(4.2, max(0.3, (looked_mpg - 12.0) * 0.14)), 2) if tag == "OUT" else 0.0
+                out.setdefault(tkey, []).append((pname, tag, imp))
         except Exception:
             continue
     return out
 
 def team_injury_impact(team_name, inj_map):
     full = str(team_name).strip().lower()
-    mascot = full.split()[-1] if full.split() else ""
-    hits = []
-    for k, vals in inj_map.items():
-        if k == full or (len(k) >= 3 and k in full) or (mascot and mascot in k):
-            hits.extend(vals)
+    hits = inj_map.get(full, [])
     out_pen = min(6.5, sum(v[2] for v in hits if v[1] == "OUT"))
     out_names = [v[0].split()[-1] for v in hits if v[1] == "OUT"]
     gtd_names = [v[0].split()[-1] for v in hits if v[1] == "GTD"]
