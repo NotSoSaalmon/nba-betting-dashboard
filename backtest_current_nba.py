@@ -5,8 +5,7 @@ from model_engine import calculate_projection
 STATS = ["PTS", "REB", "AST", "FG3M", "PRA", "PA", "PR", "RA"]
 
 def round_half(val):
-    x = round(float(val) * 2.0) / 2.0
-    return x + 0.5 if x.is_integer() else x
+    return round(float(val) * 2.0) / 2.0
 
 def run():
     if not os.path.exists("nba_5yr_logs.parquet"):
