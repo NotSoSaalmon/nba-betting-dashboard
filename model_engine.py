@@ -629,8 +629,43 @@ def calculate_projection(
             _same_tm_out.update(_tm_roster & _out_set)
 
     if _same_tm_out:
-        out_bump = min(1.09, 1.0 + (len(_same_tm_out) * 0.03))
-        usage_note = f"Teammates OUT ({len(_same_tm_out)}) +{round((out_bump - 1.0) * 100)}%"
+        _my_pts = float(valid["PTS"].head(15).mean()) if "PTS" in valid.columns else 15.0
+        _total_boost = 0.0
+        _key_tags = []
+        for _out_nm in sorted(_same_tm_out):
+            _o_pts, _o_ast, _o_reb = 8.0, 2.0, 3.0
+            if all_players_df is not None and isinstance(all_players_df, pd.DataFrame) and "PLAYER_NAME" in all_players_df.columns:
+                _odf = all_players_df[all_players_df["PLAYER_NAME"].astype(str).str.strip().str.lower() == _out_nm]
+                if not _odf.empty:
+                    _odf = _odf.head(15)
+                    if "PTS" in _odf.columns:
+                        _o_pts = float(pd.to_numeric(_odf["PTS"], errors="coerce").fillna(0.0).mean())
+                    if "AST" in _odf.columns:
+                        _o_ast = float(pd.to_numeric(_odf["AST"], errors="coerce").fillna(0.0).mean())
+                    if "REB" in _odf.columns:
+                        _o_reb = float(pd.to_numeric(_odf["REB"], errors="coerce").fillna(0.0).mean())
+            _out_load = _o_pts + (1.5 * _o_ast)
+            if _out_load < 11.0 and _o_reb < 6.5:
+                continue
+            _b = 0.0
+            if stat_u in ("PTS", "FG3M", "PA", "PR", "PRA"):
+                if _o_pts >= 20.0 and _o_pts >= _my_pts:
+                    _b = 0.045
+                elif _o_pts >= 18.0:
+                    _b = 0.025
+                elif _o_pts >= 11.0:
+                    _b = 0.012
+            if stat_u in ("AST", "PA", "RA", "PRA") and _o_ast >= 4.5:
+                _b = max(_b, 0.04 if _o_ast >= 6.5 else 0.02)
+            if stat_u in ("REB", "PR", "RA", "PRA") and _o_reb >= 6.5:
+                _b = max(_b, 0.04 if _o_reb >= 9.0 else 0.02)
+            if _b > 0.0:
+                _total_boost += _b
+                _role = "#1 OUT" if (_o_pts >= 20.0 and _o_pts >= _my_pts) else "Starter OUT"
+                _key_tags.append(f"{_out_nm.title().split()[-1]} ({_role})")
+        if _total_boost > 0.0:
+            out_bump = min(1.10, 1.0 + _total_boost)
+            usage_note = f"{', '.join(_key_tags[:2])} +{round((out_bump - 1.0) * 100, 1)}%"
     base_proj *= out_bump
     proj = round(max(0.1, base_proj * dvp_mult * rest_mult), 2)
 
