@@ -659,9 +659,29 @@ def calculate_projection(
                 _b = max(_b, 0.04 if _o_ast >= 6.5 else 0.02)
             if stat_u in ("REB", "PR", "RA", "PRA") and _o_reb >= 6.5:
                 _b = max(_b, 0.04 if _o_reb >= 9.0 else 0.02)
+            _o_pos = ""
+            _o_min = 0.0
+            if pos_df is not None and isinstance(pos_df, pd.DataFrame) and "PLAYER_NAME" in pos_df.columns and "POS" in pos_df.columns:
+                _opm = pos_df[pos_df["PLAYER_NAME"].astype(str).str.strip().str.lower() == _out_nm]
+                if not _opm.empty:
+                    _o_pos = str(_opm.iloc[0]["POS"]).upper()
+            if all_players_df is not None and isinstance(all_players_df, pd.DataFrame) and "PLAYER_NAME" in all_players_df.columns and "MIN" in all_players_df.columns:
+                _omdf = all_players_df[all_players_df["PLAYER_NAME"].astype(str).str.strip().str.lower() == _out_nm].head(15)
+                if not _omdf.empty:
+                    _o_min = float(pd.to_numeric(_omdf["MIN"], errors="coerce").fillna(0.0).mean())
+            _my_grp = "C" if "C" in str(p_pos).upper() else ("G" if "G" in str(p_pos).upper() else "F")
+            _out_grp = "C" if "C" in _o_pos else ("G" if "G" in _o_pos else ("F" if "F" in _o_pos else ""))
+            _same_pos_starter = bool(_out_grp and _out_grp == _my_grp and _o_min >= 24.0)
+            if _same_pos_starter:
+                _b += 0.03
             if _b > 0.0:
                 _total_boost += _b
-                _role = "#1 OUT" if (_o_pts >= 20.0 and _o_pts >= _my_pts) else "Starter OUT"
+                if _o_pts >= 20.0 and _o_pts >= _my_pts:
+                    _role = f"#1 {_my_grp} OUT" if _same_pos_starter else "#1 OUT"
+                elif _same_pos_starter:
+                    _role = f"Start {_my_grp} OUT"
+                else:
+                    _role = "Starter OUT"
                 _key_tags.append(f"{_out_nm.title().split()[-1]} ({_role})")
         if _total_boost > 0.0:
             out_bump = min(1.10, 1.0 + _total_boost)
