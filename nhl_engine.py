@@ -1,3 +1,15 @@
+import json as _json
+
+def _load_nhl_5yr():
+    try:
+        if os.path.exists("nhl_5yr_params.json") and os.path.getsize("nhl_5yr_params.json") > 5:
+            return _json.load(open("nhl_5yr_params.json"))
+    except Exception:
+        pass
+    return {}
+
+NHL_5YR = _load_nhl_5yr()
+
 import os, math
 import pandas as pd
 
@@ -88,7 +100,11 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
             r_v = float(prow.get("ROAD_SOG", sea_v) or sea_v)
             split_v = max(h_v, r_v) if (h_v > r_v * 1.12) else sea_v
             if l10_v > 0:
-                stat_proj = ((l10_v * 0.55) + (split_v * 0.45)) * opp_sa_mult
+                _sw = (NHL_5YR.get("SOG") or {}).get("weights", {"l5_pm": 0.212, "l10_pm": 0.248, "l20_pm": 0.260, "sea_pm": 0.280})
+                _short_w = float(_sw["l5_pm"]) + float(_sw["l10_pm"])
+                _long_w = float(_sw["l20_pm"]) + float(_sw["sea_pm"])
+                _wt_tot = max(0.01, _short_w + _long_w)
+                stat_proj = ((l10_v * (_short_w / _wt_tot)) + (split_v * (_long_w / _wt_tot))) * opp_sa_mult
         elif stat_code == "SAVES":
             l10_sv = float(prow.get("L10_SAVES", 0) or 0)
             sv_pct = float(prow.get("SV_PCT", 0.908) or 0.908)
@@ -155,5 +171,5 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
     s_side = sh_over if lean == "OVER" else (100.0 - sh_over)
     has_book = 1 if (((ml - lv) if lean == "OVER" else (lv - ml)) >= 0.40 or s_side >= 55.5) else 0
     badge = f"🔥 Book Edge ({ml} | {s_side:.0f}%)" if has_book else "📊 Model Edge"
-    env = " • ".join([f"🏒 Total {gt}"] + tags)
+    env = " • ".join([f"🏒 Total {gt}", f"{stat_code} • Bounce ±{NHL_STD[stat_code]:.1f}"] + tags)
     return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Badge": badge, "Env": env, "HasBook": has_book, "HitRate": hit_rate_str, "SoftDef": is_soft_def, "TightDef": is_tight_def}
