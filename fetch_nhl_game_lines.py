@@ -273,7 +273,7 @@ def run():
             "Consensus Puck Line": f"{away} {-cons_sp:+g} | {home} {cons_sp:+g}",
             "Model Goal Line": model_sp_str,
             "Best Home Puck Line": best_sp_str,
-            "O/U Total": cons_tot,
+            "Predicted Score": (f"{away.split()[-1]} {exp_away_g:.1f} - {home.split()[-1]} {exp_home_g:.1f}" if (hr and ar) else "N/A"),
             "Model Total": model_tot_str,
             "Pricing / Rest": " • ".join(flags),
             "_ev": sort_ev,

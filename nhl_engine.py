@@ -171,5 +171,11 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
     s_side = sh_over if lean == "OVER" else (100.0 - sh_over)
     has_book = 1 if (((ml - lv) if lean == "OVER" else (lv - ml)) >= 0.40 or s_side >= 55.5) else 0
     badge = f"🔥 Book Edge ({ml} | {s_side:.0f}%)" if has_book else "📊 Model Edge"
-    env = " • ".join([f"🏒 Total {gt}", f"{stat_code} • Bounce ±{NHL_STD[stat_code]:.1f}"] + tags)
+    _score_tag = f"🏒 Total {gt}"
+    if t_map and away_tm in t_map and home_tm in t_map:
+        _lg = 3.05
+        _ag = max(1.2, (float(t_map[away_tm].get("GF_GP", _lg)) * float(t_map[home_tm].get("GA_GP", _lg))) / _lg)
+        _hg = max(1.2, (float(t_map[home_tm].get("GF_GP", _lg)) * float(t_map[away_tm].get("GA_GP", _lg))) / _lg + 0.14)
+        _score_tag = f"🏒 Proj {away_tm.split()[-1].title()} {_ag:.1f} - {home_tm.split()[-1].title()} {_hg:.1f}"
+    env = " • ".join([_score_tag, f"{stat_code} • Bounce ±{NHL_STD[stat_code]:.1f}"] + tags)
     return {"Proj": proj, "Lean": lean, "WinProb": win_prob, "Badge": badge, "Env": env, "HasBook": has_book, "HitRate": hit_rate_str, "SoftDef": is_soft_def, "TightDef": is_tight_def}
