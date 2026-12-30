@@ -146,19 +146,43 @@ def project_nhl_prop(player_name, stat_code, line_val, market_line, sharp_over_p
         _pred_tot = _ag + _hg
         _score_tag = f"🏒 Proj {away_tm.split()[-1].title()} {_ag:.1f} - {home_tm.split()[-1].title()} {_hg:.1f}"
     tot_mult = 1.0 + max(-0.06, min(0.07, (_pred_tot - 6.0) * 0.045))
-    if t_map and away_tm in t_map and home_tm in t_map and stat_code in ("SOG", "SAVES"):
+    if t_map and away_tm in t_map and home_tm in t_map:
         _margin = abs(_hg - _ag)
         _is_away = (opp_key == home_tm)
         _own_diff = (_ag - _hg) if _is_away else (_hg - _ag)
         if _margin <= 0.45:
-            tot_mult *= 1.03
-            tags.append(f"⚖️ Close Game ({_margin:.1f}g • +3% {stat_code})")
+            _mult = 0.98 if stat_code == "GA" else 1.03
+            tot_mult *= _mult
+            _pct = round((_mult - 1.0) * 100.0, 1)
+            tags.append(f"⚖️ Close Game ({_margin:.1f}g • {_pct:+.1f}% {stat_code})")
         elif _own_diff >= 0.55:
-            tot_mult *= 0.975 if stat_code == "SOG" else 1.02
-            tags.append(f"📈 Proj Win (+{_own_diff:.1f}g)")
+            if stat_code in ("PTS", "GOALS", "AST", "PPP"):
+                _mult = 1.03
+            elif stat_code == "SAVES":
+                _mult = 1.02
+            elif stat_code == "GA":
+                _mult = 0.965
+            else:
+                _mult = 0.975
+            tot_mult *= _mult
+            _pct = round((_mult - 1.0) * 100.0, 1)
+            tags.append(f"📈 Proj Win (+{_own_diff:.1f}g • {_pct:+.1f}% {stat_code})")
         elif _own_diff <= -0.55:
-            tot_mult *= 1.03 if stat_code == "SOG" else 1.035
-            tags.append(f"🔥 Trailing Push ({_own_diff:.1f}g • +{3.0 if stat_code == 'SOG' else 3.5:.1f}% {stat_code})")
+            if stat_code == "GA":
+                _mult = 1.04
+            elif stat_code == "SAVES":
+                _mult = 1.035
+            elif stat_code == "SOG":
+                _mult = 1.03
+            elif stat_code == "HITS":
+                _mult = 1.025
+            elif stat_code == "FOW":
+                _mult = 1.02
+            else:
+                _mult = 0.975
+            tot_mult *= _mult
+            _pct = round((_mult - 1.0) * 100.0, 1)
+            tags.append(f"🔥 Trailing Push ({_own_diff:.1f}g • {_pct:+.1f}% {stat_code})")
     mkt_anchor = ((ml * 0.55) + (lv * 0.45)) * tot_mult
     base_proj = ((stat_proj * 0.58) + (mkt_anchor * 0.42)) if (stat_proj is not None and stat_proj > 0) else mkt_anchor
     proj = round(max(0.1, base_proj + (((sh_over - 50.0) / 50.0) * (NHL_STD[stat_code] * 0.42))), 2)
