@@ -5,6 +5,17 @@ from cs2_engine import predict_bo3_maps_1_2, get_player_predicted_maps_multiplie
 import os
 import json
 import streamlit as st
+
+@st.cache_data(ttl=900, show_spinner=False)
+def _auto_refresh_nba_injuries():
+    try:
+        import fetch_injuries
+        fetch_injuries.run()
+    except Exception:
+        pass
+    return True
+
+_auto_refresh_nba_injuries()
 import pandas as pd
 from model_engine import load_all_data, calculate_projection, team_abbr_map
 from nfl_engine import load_nfl_data, calculate_nfl_projection, nfl_abbr_map, build_active_nfl_depth_chart, build_nfl_dvp_multipliers, project_nfl_player_stat
