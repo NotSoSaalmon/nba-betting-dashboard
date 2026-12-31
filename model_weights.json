@@ -3,9 +3,15 @@
   "PTS_UNDER": 1.0,
   "REB_OVER": 1.0,
   "REB_UNDER": 1.0,
-  "AST_OVER": 1.0,
+  "AST_OVER": 1.0301,
   "AST_UNDER": 1.0,
-  "win_rates": {},
-  "global_bias_adj": 0.0,
-  "sample_size": 0
+  "win_rates": {
+    "AST_OVER": 61.5,
+    "PRA_OVER": 53.8,
+    "RA_OVER": 33.3
+  },
+  "global_bias_adj": -0.03,
+  "sample_size": 47,
+  "PRA_OVER": 0.9647,
+  "RA_OVER": 0.85
 }
