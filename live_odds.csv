@@ -1,288 +1,489 @@
 FETCH_DATE,PLAYER_NAME,STAT,LINE,BOOK,NO_VIG_OVER,HOME_TEAM,AWAY_TEAM,GAME_TOTAL,SPREAD,MARKET_LINE,SHARP_OVER_PROB
-2026-12-31,Ryan Dunn,RA,5.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,5.5,50.0
-2026-12-31,Austin Reaves,RA,9.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,9.5,51.495000000000005
-2026-12-31,Michael Porter Jr.,RA,8.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,8.0,50.0
-2026-12-31,Saddiq Bey,RA,6.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,6.5,48.0
-2026-12-31,Jalen Green,RA,6.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,6.5,45.705
-2026-12-31,Jake LaRavia,RA,5.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,5.5,50.0
-2026-12-31,Quentin Grimes,RA,5.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,5.0,49.985
-2026-12-31,Jeremiah Fears,RA,9.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,9.5,48.010000000000005
-2026-12-31,Alex Caruso,PA,13.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,13.5,50.504999999999995
-2026-12-31,Jared McCain,PA,19.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,20.0,49.71
-2026-12-31,Davion Mitchell,PA,20.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,20.5,47.635000000000005
-2026-12-31,Bam Adebayo,PA,21.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,22.0,49.94
-2026-12-31,Giannis Antetokounmpo,PA,31.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,31.0,49.95
-2026-12-31,Shai Gilgeous-Alexander,PA,37.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,38.0,50.504999999999995
-2026-12-31,Andrew Wiggins,PTS,5.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,5.5,50.94
-2026-12-31,Aday Mara,PA,14.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,14.5,51.625
-2026-12-31,Luka Doncic,RA,14.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,14.0,52.254999999999995
-2026-12-31,Quentin Grimes,REB,2.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,2.5,51.245000000000005
-2026-12-31,Ziaire Williams,REB,2.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,2.5,47.665
-2026-12-31,Ziaire Williams,PR,8.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,8.5,50.84
-2026-12-31,Matisse Thybulle,PR,8.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,8.0,49.67
-2026-12-31,Luka Doncic,PRA,48.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,48.0,50.515
-2026-12-31,Austin Reaves,PRA,33.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,33.5,50.16
-2026-12-31,Jeremiah Fears,PRA,26.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,27.0,49.739999999999995
-2026-12-31,Michael Porter Jr.,PRA,25.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,25.0,51.345
-2026-12-31,Jalen Green,PRA,23.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,23.5,51.235
-2026-12-31,Saddiq Bey,PRA,21.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,21.5,49.16
-2026-12-31,Quentin Grimes,PRA,16.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,16.0,50.985
-2026-12-31,Jake LaRavia,PRA,12.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,12.5,50.0
-2026-12-31,Ziaire Williams,PRA,10.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,10.5,50.0
-2026-12-31,Luka Doncic,REB,6.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,6.5,51.96
-2026-12-31,Austin Reaves,REB,4.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,4.0,49.83
-2026-12-31,Jeremiah Fears,REB,4.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,4.0,49.105000000000004
-2026-12-31,Matisse Thybulle,REB,2.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,2.5,49.379999999999995
-2026-12-31,Ryan Conwell,PTS,6.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,6.5,46.455
-2026-12-31,Jake LaRavia,PR,10.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,10.5,53.019999999999996
-2026-12-31,Bennett Stirtz,PTS,8.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,8.5,50.099999999999994
-2026-12-31,Isaiah Hartenstein,PTS,9.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.0,50.355000000000004
-2026-12-31,Trey Murphy III,PRA,26.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,27.0,46.89
-2026-12-31,Julius Randle,PRA,29.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,30.5,47.370000000000005
-2026-12-31,Darius Acuff Jr.,PRA,32.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,34.0,51.515
-2026-12-31,Domantas Sabonis,PRA,32.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,33.0,49.120000000000005
-2026-12-31,Day'Ron Sharpe,PR,14.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,15.0,49.495000000000005
-2026-12-31,Mikel Brown Jr.,PR,14.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,14.5,48.99
-2026-12-31,Zach LaVine,PRA,26.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,26.0,48.59
-2026-12-31,Maxime Raynaud,PR,15.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,15.0,48.385000000000005
-2026-12-31,Precious Achiuwa,PR,16.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,17.0,46.94
-2026-12-31,Trey Murphy III,PR,23.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,24.0,49.04
-2026-12-31,Zach LaVine,PR,24.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,23.0,50.2
-2026-12-31,Darius Acuff Jr.,PR,26.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,27.5,51.32
-2026-12-31,Julius Randle,PR,26.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,27.0,48.92
-2026-12-31,Domantas Sabonis,PR,27.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,27.5,48.025
-2026-12-31,Danny Wolf,PR,15.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,15.0,48.61
-2026-12-31,Mikel Brown Jr.,PRA,18.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,18.5,48.085
-2026-12-31,Danny Wolf,PRA,17.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,17.5,49.29
-2026-12-31,Day'Ron Sharpe,PRA,17.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,18.0,46.375
-2026-12-31,Pelle Larsson,PTS,9.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,9.5,50.99
-2026-12-31,Alex Caruso,PTS,10.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.5,48.285
-2026-12-31,Aday Mara,PTS,12.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,12.5,48.855000000000004
-2026-12-31,Davion Mitchell,PTS,12.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,12.0,51.09
-2026-12-31,Klay Thompson,PTS,13.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,13.0,50.254999999999995
-2026-12-31,Trey Murphy III,RA,6.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,6.5,51.32
-2026-12-31,Danny Wolf,RA,7.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,7.5,50.0
-2026-12-31,Darius Acuff Jr.,RA,8.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,8.5,53.425
-2026-12-31,Julius Randle,RA,9.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,9.0,50.915000000000006
-2026-12-31,Day'Ron Sharpe,RA,9.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,9.5,45.855000000000004
-2026-12-31,Domantas Sabonis,RA,17.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,17.5,49.19
-2026-12-31,Zach LaVine,REB,4.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,4.5,46.51
-2026-12-31,Danny Wolf,REB,5.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,5.5,47.47
-2026-12-31,Precious Achiuwa,REB,8.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,8.5,50.504999999999995
-2026-12-31,Egor Demin,PRA,15.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,15.5,54.19
-2026-12-31,Kenrich Williams,PTS,9.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,9.0,48.245000000000005
-2026-12-31,Day'Ron Sharpe,PA,10.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,10.5,49.695
-2026-12-31,Quentin Grimes,PR,13.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,13.5,50.394999999999996
-2026-12-31,Jalen Green,PR,20.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,20.5,50.0
-2026-12-31,Alex Caruso,PR,14.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,14.0,50.535
-2026-12-31,Kenrich Williams,PR,13.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,13.5,49.29
-2026-12-31,Pelle Larsson,PR,13.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,13.0,49.504999999999995
-2026-12-31,Bennett Stirtz,PR,10.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.5,50.0
-2026-12-31,Andrew Wiggins,PR,7.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,7.5,50.0
-2026-12-31,Giannis Antetokounmpo,PRA,43.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,43.5,49.8
-2026-12-31,Davion Mitchell,PR,15.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,15.0,49.974999999999994
-2026-12-31,Shai Gilgeous-Alexander,PRA,41.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,42.5,48.875
-2026-12-31,Isaiah Hartenstein,PRA,25.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,25.0,51.235
-2026-12-31,Jared McCain,PRA,23.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,23.5,49.19
-2026-12-31,Aday Mara,PRA,23.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,23.5,50.045
-2026-12-31,Davion Mitchell,PRA,22.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,22.5,52.46
-2026-12-31,Alex Caruso,PRA,17.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,17.5,49.44
-2026-12-31,Klay Thompson,PRA,17.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,16.5,52.89
-2026-12-31,Bam Adebayo,PRA,30.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,30.5,50.47
-2026-12-31,Klay Thompson,PR,15.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,15.5,50.0
-2026-12-31,Aday Mara,PR,21.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,21.0,50.18
-2026-12-31,Isaiah Hartenstein,PR,21.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,22.0,47.94
-2026-12-31,Michael Porter Jr.,PTS,17.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,17.5,48.035
-2026-12-31,Austin Reaves,PTS,23.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,23.5,50.47
-2026-12-31,Luka Doncic,PTS,33.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,33.5,50.21
-2026-12-31,Jeremiah Fears,AST,5.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,5.5,44.435
-2026-12-31,Austin Reaves,AST,5.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,5.5,48.504999999999995
-2026-12-31,Luka Doncic,AST,7.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,7.5,48.730000000000004
-2026-12-31,Isaiah Hartenstein,PA,13.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,13.5,50.760000000000005
-2026-12-31,Klay Thompson,PA,13.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,13.5,50.0
-2026-12-31,Pelle Larsson,PA,12.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,12.5,48.370000000000005
-2026-12-31,Kenrich Williams,PA,11.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.5,52.53
-2026-12-31,Bennett Stirtz,PA,10.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.5,50.0
-2026-12-31,Giannis Antetokounmpo,PR,38.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,38.5,48.25
-2026-12-31,Shai Gilgeous-Alexander,PR,36.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,36.0,50.285
-2026-12-31,Bam Adebayo,PR,27.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,27.0,49.769999999999996
-2026-12-31,Jared McCain,PR,21.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,21.0,50.29
-2026-12-31,Pelle Larsson,PRA,15.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,15.5,50.620000000000005
-2026-12-31,Saddiq Bey,PR,18.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,19.0,49.92
-2026-12-31,Kenrich Williams,PRA,15.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,15.5,50.155
-2026-12-31,Nikola Jovic,PRA,10.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.5,50.0
-2026-12-31,Quentin Grimes,PTS,11.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,11.0,48.870000000000005
-2026-12-31,Jake LaRavia,PTS,6.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,6.5,50.21
-2026-12-31,Matisse Thybulle,PTS,5.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,5.5,47.725
-2026-12-31,Luka Doncic,PA,41.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,41.0,50.71
-2026-12-31,Austin Reaves,PA,29.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,29.5,48.99
-2026-12-31,Jeremiah Fears,PA,22.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,22.5,50.045
-2026-12-31,Saddiq Bey,PTS,14.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,14.5,51.09
-2026-12-31,Jalen Green,PA,20.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,20.5,49.135000000000005
-2026-12-31,Saddiq Bey,PA,17.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,17.0,50.605000000000004
-2026-12-31,Quentin Grimes,PA,13.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,13.5,48.79
-2026-12-31,Luka Doncic,PR,40.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,40.5,49.905
-2026-12-31,Austin Reaves,PR,27.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,27.5,51.5
-2026-12-31,Michael Porter Jr.,PR,23.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,23.0,50.480000000000004
-2026-12-31,Jeremiah Fears,PR,21.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,21.5,48.980000000000004
-2026-12-31,Michael Porter Jr.,PA,19.5,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,19.5,50.0
-2026-12-31,Jared McCain,RA,5.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,5.5,47.47
-2026-12-31,Pelle Larsson,RA,5.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,5.5,52.565
-2026-12-31,Kenrich Williams,RA,6.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,6.5,51.62
-2026-12-31,Andrew Wiggins,PRA,9.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,9.5,50.0
-2026-12-31,Giannis Antetokounmpo,REB,12.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,12.0,51.18
-2026-12-31,Isaiah Hartenstein,REB,11.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,11.5,48.71
-2026-12-31,Aday Mara,REB,8.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,8.5,47.735
-2026-12-31,Bam Adebayo,REB,8.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,8.5,47.695
-2026-12-31,Kenrich Williams,REB,4.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,4.5,47.095
-2026-12-31,Shai Gilgeous-Alexander,REB,4.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,4.0,49.535
-2026-12-31,Alex Caruso,REB,3.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,3.5,52.57
-2026-12-31,Nikola Jovic,REB,2.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,2.5,50.0
-2026-12-31,Giannis Antetokounmpo,RA,17.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,17.5,48.86
-2026-12-31,Bam Adebayo,RA,12.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,12.0,49.03
-2026-12-31,Davion Mitchell,RA,10.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.5,49.06
-2026-12-31,Aday Mara,RA,10.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.5,52.345
-2026-12-31,Shai Gilgeous-Alexander,RA,10.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,10.0,49.975
-2026-12-31,Alex Caruso,RA,7.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,6.5,54.915
-2026-12-31,Bennett Stirtz,PRA,12.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,12.5,51.88
-2026-12-31,Jeremiah Fears,PTS,17.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,16.5,51.61
-2026-12-31,Danny Wolf,PA,11.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,11.5,51.01
-2026-12-31,Domantas Sabonis,PA,20.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,21.0,48.275000000000006
-2026-12-31,Miles Bridges,PR,23.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,23.5,48.25
-2026-12-31,Jalen Brunson,PR,28.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,28.5,49.19
-2026-12-31,Devin Booker,PR,31.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,31.5,49.735
-2026-12-31,Karl-Anthony Towns,PR,33.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,33.5,50.875
-2026-12-31,Collin Gillespie,PA,14.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,14.5,48.43
-2026-12-31,Dejounte Murray,PA,15.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,15.5,48.43
-2026-12-31,Josh Hart,PA,15.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,15.5,51.42
-2026-12-31,Mikal Bridges,PA,18.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,18.5,50.843333333333334
-2026-12-31,Miles Bridges,PA,19.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,19.5,49.135000000000005
-2026-12-31,Karl-Anthony Towns,PA,24.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,24.5,50.35
-2026-12-31,Jalen Brunson,PA,31.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,31.5,49.89666666666667
-2026-12-31,Devin Booker,PA,33.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,33.5,48.94
-2026-12-31,Ryan Dunn,PTS,5.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,5.5,49.015
-2026-12-31,Khaman Maluach,PTS,7.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,7.5,47.215
-2026-12-31,Collin Gillespie,PTS,10.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,10.5,50.415
-2026-12-31,Josh Hart,PTS,10.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,10.5,47.97
-2026-12-31,Dejounte Murray,PTS,11.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,11.5,50.31
-2026-12-31,Mikal Bridges,PTS,15.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,15.5,49.480000000000004
-2026-12-31,Miles Bridges,PTS,16.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,16.5,50.519999999999996
-2026-12-31,Karl-Anthony Towns,PTS,20.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,20.5,48.97
-2026-12-31,Jalen Brunson,PTS,25.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,25.5,50.21
-2026-12-31,Devin Booker,PTS,28.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,28.5,48.65
-2026-12-31,Miles Bridges,AST,2.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,2.5,49.085
-2026-12-31,Collin Gillespie,AST,3.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,3.5,49.595
-2026-12-31,Mikal Bridges,AST,3.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,3.5,45.85
-2026-12-31,Dejounte Murray,AST,3.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,3.5,48.25
-2026-12-31,Karl-Anthony Towns,AST,3.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,3.5,51.885
-2026-12-31,Mikal Bridges,PR,18.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,18.5,52.605000000000004
-2026-12-31,Josh Hart,PR,17.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,17.5,51.75
-2026-12-31,Dejounte Murray,PR,15.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,15.5,47.995000000000005
-2026-12-31,Khaman Maluach,PR,14.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,14.5,49.230000000000004
-2026-12-31,Oso Ighodaro,RA,7.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,7.0,50.0
-2026-12-31,Dejounte Murray,RA,7.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,7.0,49.85
-2026-12-31,Mikal Bridges,RA,7.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,6.5,54.29
-2026-12-31,Devin Booker,RA,8.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,7.5,52.01
-2026-12-31,Khaman Maluach,RA,8.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,8.5,50.0
-2026-12-31,Jalen Brunson,RA,9.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,8.5,52.504999999999995
-2026-12-31,Josh Hart,RA,12.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,12.5,51.36
-2026-12-31,Karl-Anthony Towns,RA,17.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,17.0,48.285
-2026-12-31,Devin Booker,REB,3.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,3.0,49.715
-2026-12-31,Oso Ighodaro,REB,5.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,5.0,50.0
-2026-12-31,Ryan Dunn,REB,5.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,4.5,54.455
-2026-12-31,Miles Bridges,REB,6.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,6.5,47.06
-2026-12-31,Khaman Maluach,REB,7.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,7.0,49.06
-2026-12-31,Jalen Brunson,AST,6.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,6.0,48.915
-2026-12-31,Josh Hart,REB,7.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,7.5,46.545
-2026-12-31,Ryan Dunn,PRA,11.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,11.5,50.0
-2026-12-31,Khaman Maluach,PRA,15.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,15.5,50.0
-2026-12-31,Collin Gillespie,PRA,17.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,17.5,49.69
-2026-12-31,Dejounte Murray,PRA,18.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,19.0,49.465
-2026-12-31,Mikal Bridges,PRA,22.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,22.5,50.32
-2026-12-31,Josh Hart,PRA,23.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,23.5,49.32
-2026-12-31,Miles Bridges,PRA,26.0,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,25.5,51.754999999999995
-2026-12-31,Jalen Brunson,PRA,34.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,34.5,50.325
-2026-12-31,Devin Booker,PRA,36.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,36.5,49.989999999999995
-2026-12-31,Karl-Anthony Towns,PRA,37.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,37.5,50.925
-2026-12-31,Oso Ighodaro,PR,9.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,9.5,50.0
-2026-12-31,Ryan Dunn,PR,10.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,10.5,50.0
-2026-12-31,Collin Gillespie,PR,13.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,13.5,51.019999999999996
-2026-12-31,Oso Ighodaro,PRA,11.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,11.5,50.0
-2026-12-31,Mikel Brown Jr.,PA,16.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,16.5,48.785
-2026-12-31,Jalen Green,PTS,17.0,PrizePicks,50.0,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,17.0,50.525
-2026-12-31,Giannis Antetokounmpo,PTS,26.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,25.5,50.94
-2026-12-31,Collin Gillespie,RA,6.5,PrizePicks,50.0,Phoenix Suns,New York Knicks,212.5,1.5,6.5,51.025
-2026-12-31,Davion Mitchell,AST,7.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,7.5,50.635
-2026-12-31,Giannis Antetokounmpo,AST,5.0,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,5.0,50.980000000000004
-2026-12-31,Isaiah Hartenstein,AST,3.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,3.5,47.64
-2026-12-31,Pelle Larsson,AST,2.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,2.5,47.54
-2026-12-31,Klay Thompson,AST,1.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,1.5,50.0
-2026-12-31,Shai Gilgeous-Alexander,PTS,31.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,31.5,51.495000000000005
-2026-12-31,Bam Adebayo,PTS,18.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,18.5,49.17
-2026-12-31,Jared McCain,PTS,18.5,PrizePicks,50.0,Oklahoma City Thunder,Miami Heat,226.5,2.5,18.0,48.5
-2026-12-31,Trey Murphy III,AST,2.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,2.5,46.144999999999996
-2026-12-31,Zach LaVine,AST,2.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,2.5,45.92
-2026-12-31,Julius Randle,PTS,20.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,20.5,50.0
-2026-12-31,Darius Acuff Jr.,PTS,24.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,25.0,48.275
-2026-12-31,Domantas Sabonis,PTS,15.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,15.5,47.09
-2026-12-31,Zach LaVine,PA,21.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,20.5,52.03
-2026-12-31,Trey Murphy III,PA,22.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,22.0,51.225
-2026-12-31,Julius Randle,PA,23.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,24.0,48.275000000000006
-2026-12-31,Darius Acuff Jr.,PA,30.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,31.5,51.215
-2026-12-31,Jordan Poole,PTS,5.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,5.5,47.97
-2026-12-31,Trey Murphy III,PTS,19.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,20.0,47.88
-2026-12-31,Precious Achiuwa,PTS,7.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,7.5,52.629999999999995
-2026-12-31,Day'Ron Sharpe,PTS,8.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,8.0,51.025000000000006
-2026-12-31,Danny Wolf,PTS,9.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,9.5,48.165
-2026-12-31,Keegan Murray,PTS,12.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,12.5,52.12
-2026-12-31,Mikel Brown Jr.,PTS,12.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,12.5,48.535
-2026-12-31,Maxime Raynaud,PTS,8.5,PrizePicks,50.0,Sacramento Kings,Brooklyn Nets,225.5,4.5,8.5,49.855000000000004
-2026-12-31,Davion Mitchell,REB,2.5,DraftKings,53.71,Oklahoma City Thunder,Miami Heat,226.5,2.5,2.5,53.3
-2026-12-31,Isaiah Hartenstein,RA,15.5,DraftKings,46.57,Oklahoma City Thunder,Miami Heat,226.5,2.5,15.0,49.480000000000004
-2026-12-31,Jared McCain,REB,3.5,DraftKings,41.06,Oklahoma City Thunder,Miami Heat,226.5,2.5,3.5,41.78
-2026-12-31,Pelle Larsson,REB,3.5,DraftKings,43.36,Oklahoma City Thunder,Miami Heat,226.5,2.5,3.5,42.21
-2026-12-31,Devin Booker,AST,4.5,DraftKings,54.31,Phoenix Suns,New York Knicks,212.5,1.5,4.5,54.015
-2026-12-31,Josh Hart,AST,5.5,DraftKings,46.98,Phoenix Suns,New York Knicks,212.5,1.5,5.5,45.334999999999994
-2026-12-31,Miles Bridges,RA,8.5,DraftKings,54.97,Phoenix Suns,New York Knicks,212.5,1.5,9.0,49.51
-2026-12-31,Jalen Brunson,REB,2.5,DraftKings,50.71,Phoenix Suns,New York Knicks,212.5,1.5,2.5,51.55
-2026-12-31,Collin Gillespie,REB,2.5,DraftKings,58.89,Phoenix Suns,New York Knicks,212.5,1.5,2.5,58.754999999999995
-2026-12-31,Mikal Bridges,REB,3.5,DraftKings,47.27,Phoenix Suns,New York Knicks,212.5,1.5,3.5,46.105000000000004
-2026-12-31,Dejounte Murray,REB,3.5,DraftKings,48.17,Phoenix Suns,New York Knicks,212.5,1.5,3.5,46.945
-2026-12-31,Karl-Anthony Towns,REB,13.5,DraftKings,47.06,Phoenix Suns,New York Knicks,212.5,1.5,13.0,49.260000000000005
-2026-12-31,Domantas Sabonis,AST,5.5,FanDuel,46.77,Sacramento Kings,Brooklyn Nets,225.5,4.5,5.5,46.855000000000004
-2026-12-31,Day'Ron Sharpe,REB,6.5,DraftKings,51.01,Sacramento Kings,Brooklyn Nets,225.5,4.5,6.5,53.06
-2026-12-31,Maxime Raynaud,REB,5.5,DraftKings,57.15,Sacramento Kings,Brooklyn Nets,225.5,4.5,6.0,50.835
-2026-12-31,Julius Randle,REB,5.5,DraftKings,55.06,Sacramento Kings,Brooklyn Nets,225.5,4.5,5.5,55.06
-2026-12-31,Keegan Murray,REB,4.5,DraftKings,57.15,Sacramento Kings,Brooklyn Nets,225.5,4.5,4.5,57.335
-2026-12-31,Domantas Sabonis,REB,11.5,DraftKings,54.08,Sacramento Kings,Brooklyn Nets,225.5,4.5,12.0,48.455
-2026-12-31,Trey Murphy III,REB,3.5,DraftKings,58.94,Sacramento Kings,Brooklyn Nets,225.5,4.5,4.0,50.709999999999994
-2026-12-31,Egor Demin,PA,13.5,DraftKings,53.06,Sacramento Kings,Brooklyn Nets,225.5,4.5,13.5,53.06
-2026-12-31,Keegan Murray,PR,17.5,DraftKings,52.03,Sacramento Kings,Brooklyn Nets,225.5,4.5,17.5,52.425
-2026-12-31,Darius Acuff Jr.,REB,2.5,DraftKings,47.97,Sacramento Kings,Brooklyn Nets,225.5,4.5,2.5,45.635
-2026-12-31,Ziaire Williams,PTS,6.5,FanDuel,46.28,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,6.0,49.585
-2026-12-31,Zach LaVine,RA,6.5,DraftKings,55.88,Sacramento Kings,Brooklyn Nets,225.5,4.5,6.5,55.88
-2026-12-31,Mikel Brown Jr.,RA,5.5,DraftKings,53.06,Sacramento Kings,Brooklyn Nets,225.5,4.5,5.5,53.06
-2026-12-31,Quentin Grimes,AST,2.5,FanDuel,44.56,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,2.5,44.575
-2026-12-31,Jalen Green,AST,2.5,FanDuel,57.84,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,2.5,58.015
-2026-12-31,Saddiq Bey,AST,2.5,FanDuel,41.71,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,2.5,42.275000000000006
-2026-12-31,Darius Acuff Jr.,AST,6.5,FanDuel,45.42,Sacramento Kings,Brooklyn Nets,225.5,4.5,6.5,45.18
-2026-12-31,Julius Randle,AST,3.5,FanDuel,39.63,Sacramento Kings,Brooklyn Nets,225.5,4.5,3.0,48.795
-2026-12-31,Mikel Brown Jr.,AST,3.5,FanDuel,56.35,Sacramento Kings,Brooklyn Nets,225.5,4.5,3.5,57.155
-2026-12-31,Day'Ron Sharpe,AST,2.5,FanDuel,42.83,Sacramento Kings,Brooklyn Nets,225.5,4.5,2.5,44.375
-2026-12-31,Egor Demin,PTS,10.5,FanDuel,52.82,Sacramento Kings,Brooklyn Nets,225.5,4.5,10.5,48.99
-2026-12-31,Zach LaVine,PTS,18.5,FanDuel,53.79,Sacramento Kings,Brooklyn Nets,225.5,4.5,18.5,51.39
-2026-12-31,Precious Achiuwa,PRA,18.5,FanDuel,44.89,Sacramento Kings,Brooklyn Nets,225.5,4.5,18.5,44.89
-2026-12-31,Egor Demin,AST,3.5,DraftKings,44.12,Sacramento Kings,Brooklyn Nets,225.5,4.5,3.5,44.12
-2026-12-31,Danny Wolf,AST,2.5,DraftKings,39.33,Sacramento Kings,Brooklyn Nets,225.5,4.5,2.5,39.33
-2026-12-31,Keegan Murray,PRA,19.5,FanDuel,53.23,Sacramento Kings,Brooklyn Nets,225.5,4.5,19.5,53.23
-2026-12-31,Bam Adebayo,AST,3.5,FanDuel,46.69,Oklahoma City Thunder,Miami Heat,226.5,2.5,3.5,46.39
-2026-12-31,Shai Gilgeous-Alexander,AST,5.5,DraftKings,56.82,Oklahoma City Thunder,Miami Heat,226.5,2.5,5.5,55.745000000000005
-2026-12-31,Aday Mara,AST,2.5,DraftKings,43.78,Oklahoma City Thunder,Miami Heat,226.5,2.5,2.5,42.58
-2026-12-31,Jared McCain,AST,2.5,DraftKings,40.08,Oklahoma City Thunder,Miami Heat,226.5,2.5,2.5,40.08
-2026-12-31,Kenrich Williams,AST,2.5,DraftKings,38.58,Oklahoma City Thunder,Miami Heat,226.5,2.5,2.5,38.58
-2026-12-31,Alex Caruso,AST,3.5,DraftKings,42.6,Oklahoma City Thunder,Miami Heat,226.5,2.5,3.5,40.965
-2026-12-31,Klay Thompson,REB,2.5,FanDuel,38.01,Oklahoma City Thunder,Miami Heat,226.5,2.5,2.5,38.01
-2026-12-31,Michael Porter Jr.,REB,5.5,FanDuel,52.39,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,5.5,53.115
-2026-12-31,Jake LaRavia,REB,4.5,FanDuel,44.05,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,4.5,43.379999999999995
-2026-12-31,Saddiq Bey,REB,4.5,FanDuel,41.38,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,4.0,49.67
-2026-12-31,Jalen Green,REB,3.5,FanDuel,42.5,New Orleans Pelicans,Los Angeles Lakers,225.5,10.5,3.5,42.754999999999995
+2027-01-01,Collin Murray-Boyles,PRA,26.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,26.5,49.44
+2027-01-01,Kobe Sanders,PR,11.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,11.5,50.0
+2027-01-01,R.J. Barrett,PRA,34.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,34.5,48.43
+2027-01-01,Immanuel Quickley,PRA,29.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,29.5,48.480000000000004
+2027-01-01,Jaren Jackson Jr,RA,6.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,6.0,50.0
+2027-01-01,Darius Garland,PRA,25.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,25.5,48.43
+2027-01-01,Brandon Ingram,PRA,24.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,24.0,50.15
+2027-01-01,Aaron Gordon,PRA,22.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,22.5,49.39
+2027-01-01,Brook Lopez,PR,15.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,15.5,48.475
+2027-01-01,Jakob Poeltl,PRA,22.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,22.5,49.95
+2027-01-01,Brook Lopez,PRA,16.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,16.5,50.1
+2027-01-01,Kobe Sanders,PRA,13.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,13.5,50.0
+2027-01-01,Aaron Gordon,REB,5.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,5.5,50.655
+2027-01-01,Brook Lopez,REB,4.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,4.5,50.15
+2027-01-01,Immanuel Quickley,REB,3.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,3.5,50.254999999999995
+2027-01-01,Collin Murray-Boyles,RA,10.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,10.5,48.49
+2027-01-01,Jakob Poeltl,RA,10.0,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,10.5,49.08
+2027-01-01,Ja'Kobe Walter,PRA,18.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,18.5,50.46
+2027-01-01,Ja'Kobe Walter,PR,16.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,16.5,49.54
+2027-01-01,Darius Garland,PR,18.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,18.5,51.875
+2027-01-01,Aaron Gordon,PR,19.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,19.0,50.295
+2027-01-01,Jakob Poeltl,PTS,12.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,12.0,50.655
+2027-01-01,Brook Lopez,PTS,10.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,10.5,49.425
+2027-01-01,R.J. Barrett,PA,28.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,28.5,47.47
+2027-01-01,Immanuel Quickley,PA,25.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,25.5,49.595
+2027-01-01,Darius Garland,PA,22.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,22.5,51.364999999999995
+2027-01-01,Collin Murray-Boyles,PA,19.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,19.0,50.394999999999996
+2027-01-01,Brandon Ingram,PA,19.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,19.5,50.349999999999994
+2027-01-01,Aaron Gordon,PA,16.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,16.5,49.29
+2027-01-01,Jakob Poeltl,PA,14.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,14.5,48.085
+2027-01-01,Ja'Kobe Walter,PA,14.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,14.5,50.05
+2027-01-01,Brook Lopez,PA,11.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,11.5,51.62
+2027-01-01,Kobe Sanders,PA,10.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,10.5,50.0
+2027-01-01,R.J. Barrett,PR,29.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,29.5,47.865
+2027-01-01,Collin Murray-Boyles,PR,23.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,23.5,48.17
+2027-01-01,Immanuel Quickley,PR,21.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,21.5,51.32
+2027-01-01,Jakob Poeltl,PR,20.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,20.5,49.135000000000005
+2027-01-01,Brandon Ingram,PR,20.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,21.0,48.84
+2027-01-01,Aaron Gordon,RA,8.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,8.5,50.965
+2027-01-01,Darius Garland,RA,8.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,8.5,46.99
+2027-01-01,Brandon Ingram,RA,7.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,7.5,48.64
+2027-01-01,Tyler Herro,AST,4.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,4.5,53.205
+2027-01-01,Joel Embiid,PR,30.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,30.5,49.035
+2027-01-01,Kel'el Ware,PR,26.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,26.5,49.394999999999996
+2027-01-01,Tyrese Maxey,PR,26.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,26.5,50.355000000000004
+2027-01-01,Jaylen Brown,PR,26.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,26.5,49.34
+2027-01-01,Tyler Herro,PR,24.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,24.5,49.035
+2027-01-01,LeBron James,PR,22.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,22.5,50.66
+2027-01-01,VJ Edgecombe,PR,17.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,18.0,49.400000000000006
+2027-01-01,Ryan Rollins,PR,17.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,17.5,50.0
+2027-01-01,A.J. Green,PR,12.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,12.5,50.0
+2027-01-01,Anfernee Simons,PR,10.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,10.5,50.0
+2027-01-01,Dominick Barlow,PR,9.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,9.5,50.0
+2027-01-01,Joel Embiid,PRA,33.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,33.5,51.315
+2027-01-01,Tyrese Maxey,PRA,31.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,31.5,50.2
+2027-01-01,Jaylen Brown,PRA,30.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,30.5,48.33
+2027-01-01,Tyler Herro,PRA,29.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,29.5,48.685
+2027-01-01,LeBron James,PRA,29.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,29.5,48.275
+2027-01-01,Kel'el Ware,PRA,28.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,28.5,50.0
+2027-01-01,Anfernee Simons,PA,10.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,10.5,50.0
+2027-01-01,Ja'Kobe Walter,PTS,12.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,12.5,49.07
+2027-01-01,A.J. Green,PA,11.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,11.5,50.0
+2027-01-01,Ryan Rollins,PA,18.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,18.5,50.0
+2027-01-01,Jaylen Brown,AST,3.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,3.5,50.155
+2027-01-01,VJ Edgecombe,AST,3.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,3.5,50.05
+2027-01-01,Tyrese Maxey,PTS,23.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,23.5,48.38
+2027-01-01,Joel Embiid,PTS,21.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,21.5,50.614999999999995
+2027-01-01,Jaylen Brown,PTS,20.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,20.5,50.2
+2027-01-01,Tyler Herro,PTS,20.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,20.5,48.519999999999996
+2027-01-01,LeBron James,PTS,16.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,16.5,47.965
+2027-01-01,Kel'el Ware,PTS,16.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,16.5,47.95
+2027-01-01,VJ Edgecombe,PTS,12.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,12.5,49.269999999999996
+2027-01-01,Anfernee Simons,PTS,7.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,7.5,51.035
+2027-01-01,Kentavious Caldwell-Pope,PTS,4.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,4.5,47.394999999999996
+2027-01-01,Tyrese Maxey,PA,28.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,28.5,48.59
+2027-01-01,Joel Embiid,PA,25.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,25.5,48.68
+2027-01-01,Tyler Herro,PA,25.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,25.5,48.230000000000004
+2027-01-01,Jaylen Brown,PA,24.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,24.5,48.785
+2027-01-01,LeBron James,PA,22.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,22.5,50.915
+2027-01-01,Kel'el Ware,PA,18.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,18.5,50.0
+2027-01-01,VJ Edgecombe,PA,16.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,16.5,47.925
+2027-01-01,Ryan Rollins,PRA,22.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,22.5,50.0
+2027-01-01,Aaron Gordon,PTS,13.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,13.0,50.56999999999999
+2027-01-01,Brandon Ingram,PTS,16.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,16.5,48.695
+2027-01-01,Duncan Robinson,PA,15.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,15.5,48.235
+2027-01-01,Kevin Porter Jr.,PA,14.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,14.5,50.405
+2027-01-01,Tristan da Silva,PA,14.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,14.5,50.0
+2027-01-01,Jalen Duren,PA,13.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,13.5,48.58
+2027-01-01,Kevin Huerter,PA,12.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,12.5,48.17
+2027-01-01,Wendell Carter Jr,PA,11.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,11.5,51.57
+2027-01-01,Nikola Vucevic,PA,11.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,11.5,47.78
+2027-01-01,Ausar Thompson,PA,16.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,16.5,48.83
+2027-01-01,Paul Reed Jr,PA,11.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,11.5,50.0
+2027-01-01,Desmond Bane,PR,21.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,22.0,49.405
+2027-01-01,Jalen Suggs,PR,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,49.19
+2027-01-01,Jalen Duren,PR,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,51.724999999999994
+2027-01-01,Isaiah Joe,PR,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,48.375
+2027-01-01,Ausar Thompson,PR,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,51.519999999999996
+2027-01-01,Wendell Carter Jr,PR,17.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,17.5,50.86
+2027-01-01,Tristan da Silva,PR,16.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,16.5,50.305
+2027-01-01,Ron Holland,PA,9.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,9.5,50.0
+2027-01-01,Anthony Black,PA,16.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,16.5,52.879999999999995
+2027-01-01,Isaiah Joe,PA,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,49.14
+2027-01-01,Daniss Jenkins,PA,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,49.085
+2027-01-01,Wendell Carter Jr,AST,1.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,1.5,48.58
+2027-01-01,Desmond Bane,PTS,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,49.785
+2027-01-01,Isaiah Joe,PTS,15.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,15.5,48.515
+2027-01-01,Jalen Suggs,PTS,13.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,13.5,51.31
+2027-01-01,Daniss Jenkins,PTS,13.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,13.5,50.705
+2027-01-01,Duncan Robinson,PTS,13.0,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,13.5,46.92
+2027-01-01,Tristan da Silva,PTS,12.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,12.5,49.635000000000005
+2027-01-01,Anthony Black,PTS,12.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,12.5,50.31
+2027-01-01,Jalen Duren,PTS,11.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,11.5,51.35
+2027-01-01,Kevin Porter Jr.,PTS,11.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,11.5,48.875
+2027-01-01,Ausar Thompson,PTS,10.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,10.5,52.71
+2027-01-01,Wendell Carter Jr,PTS,10.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,10.5,47.120000000000005
+2027-01-01,Paul Reed Jr,PTS,9.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,9.5,49.28
+2027-01-01,Nikola Vucevic,PTS,8.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,8.5,51.900000000000006
+2027-01-01,Kevin Huerter,PTS,8.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,8.5,53.09
+2027-01-01,Desmond Bane,PA,21.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,21.5,51.57
+2027-01-01,Jalen Suggs,PA,19.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,19.0,50.26
+2027-01-01,Nikola Vucevic,PR,16.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,16.0,50.29
+2027-01-01,Anthony Black,PR,16.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,16.5,50.91
+2027-01-01,Daniss Jenkins,PR,16.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,16.5,51.975
+2027-01-01,Duncan Robinson,PR,15.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,15.5,49.1
+2027-01-01,Jalen Suggs,REB,4.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,4.5,49.29
+2027-01-01,Ron Holland,REB,3.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,3.5,50.0
+2027-01-01,Ausar Thompson,RA,12.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,13.0,49.315
+2027-01-01,Jalen Suggs,RA,9.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,9.5,51.915
+2027-01-01,Nikola Vucevic,RA,9.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,9.5,48.540000000000006
+2027-01-01,Jalen Duren,RA,8.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,8.5,50.0
+2027-01-01,Paul Reed Jr,RA,8.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,8.5,50.0
+2027-01-01,Wendell Carter Jr,RA,8.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,8.5,52.03
+2027-01-01,Daniss Jenkins,RA,7.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,7.5,53.025
+2027-01-01,Desmond Bane,RA,6.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,6.5,48.985
+2027-01-01,Isaiah Joe,RA,5.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,5.5,52.629999999999995
+2027-01-01,Tristan da Silva,RA,5.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,5.5,50.0
+2027-01-01,Ron Holland,RA,5.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,5.5,50.0
+2027-01-01,Duncan Robinson,RA,4.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,4.5,49.445
+2027-01-01,R.J. Barrett,PTS,22.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,23.0,49.265
+2027-01-01,Immanuel Quickley,PTS,17.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,17.5,52.5
+2027-01-01,Darius Garland,PTS,16.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,16.5,50.415
+2027-01-01,Paul Reed Jr,REB,5.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,5.5,50.7
+2027-01-01,Collin Murray-Boyles,PTS,15.5,PrizePicks,50.0,Toronto Raptors,Los Angeles Clippers,216.5,8.5,15.5,51.69
+2027-01-01,Ausar Thompson,REB,7.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,7.5,50.205
+2027-01-01,Kevin Huerter,PRA,15.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,15.5,49.04
+2027-01-01,Paul Reed Jr,PR,15.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,15.5,49.185
+2027-01-01,Kevin Porter Jr.,PR,14.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,14.5,49.44
+2027-01-01,Kevin Huerter,PR,11.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,12.0,49.650000000000006
+2027-01-01,Ron Holland,PR,11.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,11.5,50.0
+2027-01-01,Desmond Bane,PRA,25.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,25.5,48.535
+2027-01-01,Ausar Thompson,PRA,24.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,24.5,48.129999999999995
+2027-01-01,Jalen Suggs,PRA,23.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,23.5,51.215
+2027-01-01,Daniss Jenkins,PRA,21.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,21.5,50.355000000000004
+2027-01-01,Anthony Black,PRA,21.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,21.5,47.88
+2027-01-01,Isaiah Joe,PRA,21.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,21.5,48.785
+2027-01-01,Jalen Duren,PRA,20.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,20.5,50.0
+2027-01-01,Wendell Carter Jr,PRA,19.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,19.5,48.730000000000004
+2027-01-01,Nikola Vucevic,PRA,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,49.795
+2027-01-01,Tristan da Silva,PRA,18.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,18.5,50.0
+2027-01-01,Duncan Robinson,PRA,17.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,17.5,50.855000000000004
+2027-01-01,Kevin Porter Jr.,PRA,17.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,17.5,50.254999999999995
+2027-01-01,Paul Reed Jr,PRA,17.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,17.5,50.0
+2027-01-01,Ron Holland,PRA,13.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,13.5,50.0
+2027-01-01,VJ Edgecombe,PRA,21.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,21.5,51.06
+2027-01-01,A.J. Green,PRA,14.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,14.5,50.0
+2027-01-01,Anfernee Simons,PRA,12.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,12.5,50.0
+2027-01-01,Payton Pritchard,PA,24.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,24.0,50.61
+2027-01-01,Derrick White,PA,23.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,23.5,50.349999999999994
+2027-01-01,Lauri Markkanen,PA,21.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,21.5,49.08
+2027-01-01,Cam Thomas,PA,16.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,17.0,48.59
+2027-01-01,Brice Sensabaugh,PA,15.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,15.0,49.489999999999995
+2027-01-01,Neemias Queta,PA,14.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,14.5,49.39
+2027-01-01,Jaren Jackson Jr,PA,13.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,14.5,46.77
+2027-01-01,Paul George,PA,26.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,27.0,48.989999999999995
+2027-01-01,Svi Mykhailiuk,PA,10.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,11.0,49.245000000000005
+2027-01-01,Jayson Tatum,PR,35.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,35.0,49.9
+2027-01-01,Paul George,PR,27.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,27.0,51.725
+2027-01-01,Lauri Markkanen,PR,26.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,26.5,49.144999999999996
+2027-01-01,Keyonte George,PR,22.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,21.5,51.215
+2027-01-01,Derrick White,PR,21.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,21.5,51.815
+2027-01-01,Payton Pritchard,PR,21.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,22.0,49.605000000000004
+2027-01-01,Neemias Queta,PR,21.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,21.0,49.254999999999995
+2027-01-01,Josh Okogie,PA,7.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,7.5,50.0
+2027-01-01,Keyonte George,PA,26.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,26.0,50.2
+2027-01-01,Jayson Tatum,PA,34.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,34.5,50.105000000000004
+2027-01-01,Jordan Walsh,PTS,4.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,4.5,50.0
+2027-01-01,Paul George,AST,4.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,4.5,50.099999999999994
+2027-01-01,Jaren Jackson Jr,AST,1.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,1.5,50.0
+2027-01-01,Josh Okogie,AST,1.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,1.5,50.0
+2027-01-01,Jayson Tatum,AST,7.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,6.5,56.42
+2027-01-01,Derrick White,AST,6.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,5.5,53.114999999999995
+2027-01-01,Jayson Tatum,PTS,27.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,27.5,48.870000000000005
+2027-01-01,Paul George,PTS,22.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,22.0,50.004999999999995
+2027-01-01,Lauri Markkanen,PTS,19.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,19.5,50.095
+2027-01-01,Payton Pritchard,PTS,18.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,18.5,50.305
+2027-01-01,Derrick White,PTS,18.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,17.5,50.815
+2027-01-01,Keyonte George,PTS,18.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,17.5,52.185
+2027-01-01,Cam Thomas,PTS,13.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,13.5,50.94499999999999
+2027-01-01,Brice Sensabaugh,PTS,13.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,12.5,50.120000000000005
+2027-01-01,Jaren Jackson Jr,PTS,12.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,12.5,48.09
+2027-01-01,Neemias Queta,PTS,11.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,12.0,49.58
+2027-01-01,Svi Mykhailiuk,PTS,8.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,8.5,50.230000000000004
+2027-01-01,Mitchell Robinson,PTS,4.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,4.5,50.0
+2027-01-01,Brice Sensabaugh,PR,17.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,17.0,50.045
+2027-01-01,Jaren Jackson Jr,PR,16.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,16.5,50.765
+2027-01-01,Cam Thomas,PR,16.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,16.0,50.754999999999995
+2027-01-01,Mitchell Robinson,PR,11.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,11.5,50.0
+2027-01-01,Lauri Markkanen,REB,7.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,6.5,50.504999999999995
+2027-01-01,Mitchell Robinson,REB,6.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,6.5,50.0
+2027-01-01,Mo Bamba,REB,6.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,6.5,50.0
+2027-01-01,Keyonte George,REB,3.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,3.5,51.92
+2027-01-01,Paul George,REB,5.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,5.5,43.724999999999994
+2027-01-01,Derrick White,REB,4.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,4.0,49.095
+2027-01-01,Josh Okogie,REB,4.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,4.5,43.18
+2027-01-01,Jayson Tatum,RA,14.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,14.5,50.35
+2027-01-01,Neemias Queta,RA,11.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,11.5,46.25
+2027-01-01,Keyonte George,RA,11.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,11.5,51.254999999999995
+2027-01-01,Derrick White,RA,10.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,9.5,53.92
+2027-01-01,Paul George,RA,10.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,9.5,53.084999999999994
+2027-01-01,Payton Pritchard,RA,9.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,8.5,53.655
+2027-01-01,Lauri Markkanen,RA,8.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,8.5,50.1
+2027-01-01,Mitchell Robinson,RA,7.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,7.5,50.0
+2027-01-01,Mo Bamba,RA,7.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,7.0,50.0
+2027-01-01,Brice Sensabaugh,RA,6.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,6.5,49.545
+2027-01-01,Jayson Tatum,REB,7.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,7.5,47.88
+2027-01-01,Payton Pritchard,AST,5.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,5.5,47.175
+2027-01-01,Neemias Queta,REB,8.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,8.5,51.215
+2027-01-01,Mo Bamba,PRA,12.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,12.5,50.0
+2027-01-01,Mo Bamba,PR,11.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,11.5,50.0
+2027-01-01,Svi Mykhailiuk,PR,11.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,11.5,50.2
+2027-01-01,Josh Okogie,PR,10.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,10.5,49.745000000000005
+2027-01-01,Jordan Walsh,PR,8.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,8.5,50.0
+2027-01-01,Jayson Tatum,PRA,42.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,42.0,50.61
+2027-01-01,Paul George,PRA,32.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,32.0,50.504999999999995
+2027-01-01,Keyonte George,PRA,29.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,30.0,49.445
+2027-01-01,Lauri Markkanen,PRA,28.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,28.0,50.595
+2027-01-01,Derrick White,PRA,28.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,27.5,51.36
+2027-01-01,Payton Pritchard,PRA,27.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,27.5,50.760000000000005
+2027-01-01,Neemias Queta,PRA,23.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,23.5,49.39
+2027-01-01,Brice Sensabaugh,PRA,20.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,19.5,49.345
+2027-01-01,Cam Thomas,PRA,20.0,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,19.5,49.245000000000005
+2027-01-01,Jaren Jackson Jr,PRA,18.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,18.5,48.99
+2027-01-01,Svi Mykhailiuk,PRA,13.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,14.0,49.39
+2027-01-01,Mitchell Robinson,PRA,12.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,12.5,50.0
+2027-01-01,Josh Okogie,PRA,12.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,12.5,48.08
+2027-01-01,Jordan Walsh,PRA,9.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,9.5,50.0
+2027-01-01,Walter Clayton Jr.,RA,6.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,6.5,50.0
+2027-01-01,Tari Eason,RA,6.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,6.5,50.0
+2027-01-01,Zaccharie Risacher,RA,6.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,6.5,50.0
+2027-01-01,Naji Marshall,PTS,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,16.0,47.989999999999995
+2027-01-01,Jabari Smith Jr,PTS,13.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,13.5,50.2
+2027-01-01,Zaccharie Risacher,PTS,13.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,13.5,50.92
+2027-01-01,Morez Johnson Jr.,PTS,13.0,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,12.5,51.595
+2027-01-01,Max Christie,PTS,11.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,12.0,49.3
+2027-01-01,Fred VanVleet,PTS,10.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,10.5,50.835
+2027-01-01,Tari Eason,PTS,8.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,8.5,51.945
+2027-01-01,Alperen Sengun,PA,29.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,29.5,48.39
+2027-01-01,Kevin Durant,PA,24.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,24.0,50.905
+2027-01-01,Naji Marshall,PA,20.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,20.0,50.66
+2027-01-01,Amen Thompson,PA,19.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,19.5,48.59
+2027-01-01,Santi Aldama,PA,18.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,18.5,50.0
+2027-01-01,Fred VanVleet,PA,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,15.5,48.995000000000005
+2027-01-01,Morez Johnson Jr.,PA,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,15.5,49.44
+2027-01-01,Zaccharie Risacher,PA,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,15.5,50.0
+2027-01-01,Walter Clayton Jr.,PA,14.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,14.5,50.0
+2027-01-01,Max Christie,PA,14.0,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,14.0,50.0
+2027-01-01,Santi Aldama,PTS,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,15.5,47.655
+2027-01-01,Reed Sheppard,PA,11.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,11.5,50.0
+2027-01-01,Amen Thompson,PTS,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,15.5,49.68
+2027-01-01,Alperen Sengun,PTS,22.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,22.5,48.155
+2027-01-01,Dominick Barlow,PRA,10.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,10.5,50.0
+2027-01-01,Joel Embiid,REB,8.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,8.5,48.03
+2027-01-01,Jaylen Brown,REB,5.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,5.5,52.225
+2027-01-01,Ryan Rollins,REB,3.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,3.5,50.0
+2027-01-01,Dominick Barlow,REB,3.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,3.5,50.0
+2027-01-01,A.J. Green,REB,2.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,2.5,50.0
+2027-01-01,LeBron James,RA,12.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,12.5,51.870000000000005
+2027-01-01,Kel'el Ware,RA,11.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,11.5,50.0
+2027-01-01,Jaylen Brown,RA,9.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,9.5,47.675
+2027-01-01,Tyler Herro,RA,8.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,8.5,52.675
+2027-01-01,Ryan Rollins,RA,8.5,PrizePicks,50.0,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,8.5,50.0
+2027-01-01,Alperen Sengun,AST,6.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,6.5,51.725
+2027-01-01,Fred VanVleet,AST,4.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,4.5,50.61
+2027-01-01,Kevin Durant,AST,3.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,3.5,46.985
+2027-01-01,Amen Thompson,AST,3.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,3.5,51.56
+2027-01-01,Morez Johnson Jr.,AST,2.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,2.5,47.925
+2027-01-01,Zaccharie Risacher,AST,1.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,1.5,50.0
+2027-01-01,Kevin Durant,PTS,20.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,20.5,50.575
+2027-01-01,Jalen Duren,AST,1.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,1.5,50.0
+2027-01-01,Tari Eason,PA,10.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,10.5,50.0
+2027-01-01,Alperen Sengun,PR,31.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,31.5,49.5
+2027-01-01,Fred VanVleet,PRA,17.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,18.0,49.085
+2027-01-01,Max Christie,PRA,17.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,17.5,49.39
+2027-01-01,Walter Clayton Jr.,PRA,17.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,17.5,50.0
+2027-01-01,Tari Eason,PRA,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,15.5,51.42
+2027-01-01,Reed Sheppard,PRA,13.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,13.5,50.0
+2027-01-01,Marcus Smart,PRA,12.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,12.5,50.0
+2027-01-01,Morez Johnson Jr.,REB,7.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,7.5,47.045
+2027-01-01,Max Christie,REB,3.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,3.5,46.875
+2027-01-01,Naji Marshall,REB,3.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,3.5,50.76
+2027-01-01,Alperen Sengun,REB,9.0,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,9.0,49.25
+2027-01-01,Amen Thompson,REB,7.0,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,7.0,49.71
+2027-01-01,Jabari Smith Jr,REB,6.0,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,6.0,47.195
+2027-01-01,Zaccharie Risacher,REB,5.0,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,5.5,42.625
+2027-01-01,Alperen Sengun,RA,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,16.0,48.144999999999996
+2027-01-01,Amen Thompson,RA,10.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,10.5,52.665
+2027-01-01,Santi Aldama,RA,9.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,9.5,49.595
+2027-01-01,Jabari Smith Jr,RA,7.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,7.5,50.0
+2027-01-01,Zaccharie Risacher,PRA,20.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,20.5,51.42
+2027-01-01,Marcus Smart,PA,9.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,9.5,50.0
+2027-01-01,Jabari Smith Jr,PRA,21.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,21.5,47.59
+2027-01-01,Naji Marshall,PRA,24.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,24.0,49.595
+2027-01-01,Kevin Durant,PR,25.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,25.0,50.705
+2027-01-01,Amen Thompson,PR,22.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,22.5,51.315
+2027-01-01,Santi Aldama,PR,21.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,21.5,50.155
+2027-01-01,Morez Johnson Jr.,PR,20.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,20.5,48.989999999999995
+2027-01-01,Jabari Smith Jr,PR,19.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,19.5,50.61
+2027-01-01,Naji Marshall,PR,19.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,19.5,49.605000000000004
+2027-01-01,Zaccharie Risacher,PR,19.0,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,19.0,49.504999999999995
+2027-01-01,Max Christie,PR,15.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,15.5,49.595
+2027-01-01,Tari Eason,PR,14.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,14.0,50.455
+2027-01-01,Fred VanVleet,PR,13.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,13.0,50.644999999999996
+2027-01-01,Walter Clayton Jr.,PR,13.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,13.5,50.0
+2027-01-01,Reed Sheppard,PR,11.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,11.5,50.0
+2027-01-01,Marcus Smart,PR,9.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,9.5,50.0
+2027-01-01,Alperen Sengun,PRA,38.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,38.5,49.3
+2027-01-01,Kevin Durant,PRA,28.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,28.5,50.61
+2027-01-01,Amen Thompson,PRA,26.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,26.5,50.349999999999994
+2027-01-01,Santi Aldama,PRA,25.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,25.0,49.945
+2027-01-01,Morez Johnson Jr.,PRA,23.5,PrizePicks,50.0,Houston Rockets,Dallas Mavericks,220.5,15.5,23.0,50.29
+2027-01-01,Daniss Jenkins,AST,4.5,PrizePicks,50.0,Detroit Pistons,Orlando Magic,209.5,6.5,4.5,50.965
+2027-01-01,Cam Thomas,RA,5.5,PrizePicks,50.0,Utah Jazz,Boston Celtics,225.5,8.5,5.5,47.78
+2027-01-01,Trae Young,RA,10.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,10.5,48.685
+2027-01-01,Alex Sarr,RA,9.0,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,9.0,50.0
+2027-01-01,Dylan Harper,RA,11.0,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,11.5,45.85
+2027-01-01,Stephon Castle,RA,12.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,12.5,51.015
+2027-01-01,Victor Wembanyama,RA,14.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,14.5,50.455
+2027-01-01,Trae Young,REB,2.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,2.5,52.325
+2027-01-01,Carter Bryant,REB,4.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,4.5,50.0
+2027-01-01,AJ Dybantsa,REB,6.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,6.5,51.519999999999996
+2027-01-01,Julian Champagnie,RA,7.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,7.5,50.0
+2027-01-01,Victor Wembanyama,REB,11.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,11.5,53.565
+2027-01-01,Carter Bryant,PRA,13.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,13.5,50.0
+2027-01-01,Will Riley,PRA,14.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,14.5,50.0
+2027-01-01,Bilal Coulibaly,PRA,14.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,14.5,50.0
+2027-01-01,Tre Johnson,PRA,16.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,16.5,50.0
+2027-01-01,Devin Vassell,PRA,18.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,17.5,52.575
+2027-01-01,Alex Sarr,PRA,21.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,22.5,48.08
+2027-01-01,AJ Dybantsa,PRA,28.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,28.0,50.71
+2027-01-01,Carlton Carrington,PRA,11.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,11.5,48.785
+2027-01-01,Trae Young,PRA,28.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,29.0,49.195
+2027-01-01,Devin Vassell,RA,6.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,6.5,51.17
+2027-01-01,Carter Bryant,RA,5.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,5.5,50.0
+2027-01-01,Bilal Coulibaly,PTS,7.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,7.5,49.995000000000005
+2027-01-01,Julian Champagnie,PTS,9.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,9.5,53.195
+2027-01-01,Will Riley,PTS,10.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,10.5,47.295
+2027-01-01,Tre Johnson,PTS,11.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,11.5,51.035
+2027-01-01,Devin Vassell,PTS,11.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,11.0,50.345
+2027-01-01,Alex Sarr,PTS,12.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,13.0,49.685
+2027-01-01,Stephon Castle,PTS,17.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,17.5,52.345
+2027-01-01,Bilal Coulibaly,RA,5.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,5.5,50.0
+2027-01-01,AJ Dybantsa,PTS,18.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,18.0,49.769999999999996
+2027-01-01,Dylan Harper,PTS,19.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,19.5,49.175
+2027-01-01,Victor Wembanyama,PTS,29.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,29.5,49.585
+2027-01-01,Devin Vassell,AST,2.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,2.5,51.915
+2027-01-01,Victor Wembanyama,AST,2.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,2.5,49.845
+2027-01-01,Stephon Castle,AST,7.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,7.5,50.05
+2027-01-01,Trae Young,AST,7.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,7.5,51.065
+2027-01-01,Carlton Carrington,RA,4.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,4.5,52.57
+2027-01-01,Trae Young,PTS,18.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,18.0,49.71
+2027-01-01,Stephon Castle,PRA,30.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,30.5,51.625
+2027-01-01,Julian Champagnie,PRA,18.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,18.5,50.0
+2027-01-01,Victor Wembanyama,PRA,44.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,44.5,49.235
+2027-01-01,Carlton Carrington,PTS,6.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,6.5,47.225
+2027-01-01,Victor Wembanyama,PA,33.0,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,32.0,50.25
+2027-01-01,Dylan Harper,PA,26.0,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,25.5,50.305
+2027-01-01,Trae Young,PA,25.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,26.0,49.445
+2027-01-01,Stephon Castle,PA,24.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,25.5,51.265
+2027-01-01,Dylan Harper,PRA,31.0,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,30.5,51.725
+2027-01-01,AJ Dybantsa,PA,21.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,21.5,48.735
+2027-01-01,Alex Sarr,PA,14.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,14.5,51.01
+2027-01-01,Devin Vassell,PA,14.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,14.0,49.3
+2027-01-01,Tre Johnson,PA,13.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,13.5,50.0
+2027-01-01,Julian Champagnie,PA,12.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,12.5,50.0
+2027-01-01,Bilal Coulibaly,PA,10.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,10.5,50.0
+2027-01-01,Carter Bryant,PA,9.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,9.5,50.0
+2027-01-01,Carlton Carrington,PA,8.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,8.5,53.025
+2027-01-01,Will Riley,PA,11.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,11.5,50.0
+2027-01-01,Dylan Harper,PR,25.0,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,24.5,50.305
+2027-01-01,Carlton Carrington,PR,8.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,8.5,52.015
+2027-01-01,Bilal Coulibaly,PR,11.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,11.5,50.150000000000006
+2027-01-01,Carter Bryant,PR,12.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,12.5,50.0
+2027-01-01,Victor Wembanyama,PR,41.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,41.5,50.504999999999995
+2027-01-01,Tre Johnson,PR,14.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,14.5,48.54
+2027-01-01,Julian Champagnie,PR,15.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,15.5,50.15
+2027-01-01,Will Riley,PR,13.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,13.5,47.675
+2027-01-01,Trae Young,PR,20.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,21.0,48.995000000000005
+2027-01-01,Alex Sarr,PR,20.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,20.5,49.144999999999996
+2027-01-01,Stephon Castle,PR,22.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,23.5,47.53
+2027-01-01,AJ Dybantsa,PR,24.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,25.0,49.489999999999995
+2027-01-01,Devin Vassell,PR,15.5,PrizePicks,50.0,Washington Wizards,San Antonio Spurs,217.5,12.5,15.5,47.57
+2027-01-01,Morez Johnson Jr.,RA,9.5,DraftKings,53.84,Houston Rockets,Dallas Mavericks,220.5,15.5,9.5,54.015
+2027-01-01,Fred VanVleet,RA,7.5,DraftKings,45.42,Houston Rockets,Dallas Mavericks,220.5,15.5,7.0,50.265
+2027-01-01,Naji Marshall,RA,7.5,DraftKings,55.16,Houston Rockets,Dallas Mavericks,220.5,15.5,7.5,54.675
+2027-01-01,Kevin Durant,RA,7.5,DraftKings,55.41,Houston Rockets,Dallas Mavericks,220.5,15.5,7.5,54.31999999999999
+2027-01-01,Santi Aldama,REB,6.5,DraftKings,44.96,Houston Rockets,Dallas Mavericks,220.5,15.5,6.5,44.925
+2027-01-01,Tari Eason,REB,5.5,DraftKings,43.9,Houston Rockets,Dallas Mavericks,220.5,15.5,5.5,43.364999999999995
+2027-01-01,Kevin Durant,REB,4.5,DraftKings,47.76,Houston Rockets,Dallas Mavericks,220.5,15.5,4.5,46.325
+2027-01-01,Fred VanVleet,REB,2.5,DraftKings,46.86,Houston Rockets,Dallas Mavericks,220.5,15.5,2.5,44.67
+2027-01-01,Cam Thomas,AST,2.5,FanDuel,57.17,Utah Jazz,Boston Celtics,225.5,8.5,2.5,57.315
+2027-01-01,Keyonte George,AST,8.5,FanDuel,43.3,Utah Jazz,Boston Celtics,225.5,8.5,8.0,46.75
+2027-01-01,Neemias Queta,AST,2.5,FanDuel,42.15,Utah Jazz,Boston Celtics,225.5,8.5,2.5,43.15
+2027-01-01,Brice Sensabaugh,AST,2.5,FanDuel,39.63,Utah Jazz,Boston Celtics,225.5,8.5,2.5,40.915000000000006
+2027-01-01,Svi Mykhailiuk,AST,2.5,FanDuel,38.96,Utah Jazz,Boston Celtics,225.5,8.5,2.5,39.595
+2027-01-01,Dylan Harper,AST,5.5,DraftKings,56.88,Washington Wizards,San Antonio Spurs,217.5,12.5,6.0,48.915000000000006
+2027-01-01,AJ Dybantsa,AST,3.5,DraftKings,41.87,Washington Wizards,San Antonio Spurs,217.5,12.5,3.0,51.455
+2027-01-01,Carlton Carrington,AST,2.5,DraftKings,46.37,Washington Wizards,San Antonio Spurs,217.5,12.5,2.5,45.445
+2027-01-01,Josh Okogie,PTS,6.5,FanDuel,45.81,Utah Jazz,Boston Celtics,225.5,8.5,6.5,46.005
+2027-01-01,Naji Marshall,AST,4.5,DraftKings,44.96,Houston Rockets,Dallas Mavericks,220.5,15.5,4.5,44.129999999999995
+2027-01-01,Santi Aldama,AST,3.5,DraftKings,43.36,Houston Rockets,Dallas Mavericks,220.5,15.5,3.5,43.095
+2027-01-01,Svi Mykhailiuk,RA,5.5,DraftKings,44.4,Utah Jazz,Boston Celtics,225.5,8.5,5.0,50.55
+2027-01-01,AJ Dybantsa,RA,9.5,FanDuel,52.82,Washington Wizards,San Antonio Spurs,217.5,12.5,9.5,53.33
+2027-01-01,Stephon Castle,REB,4.5,FanDuel,55.11,Washington Wizards,San Antonio Spurs,217.5,12.5,5.0,49.114999999999995
+2027-01-01,Dylan Harper,REB,5.5,FanDuel,41.7,Washington Wizards,San Antonio Spurs,217.5,12.5,5.0,49.08
+2027-01-01,Will Riley,REB,2.5,FanDuel,56.35,Washington Wizards,San Antonio Spurs,217.5,12.5,2.5,55.754999999999995
+2027-01-01,Bilal Coulibaly,REB,3.5,FanDuel,54.19,Washington Wizards,San Antonio Spurs,217.5,12.5,3.5,53.565
+2027-01-01,Cam Thomas,REB,2.5,DraftKings,45.69,Utah Jazz,Boston Celtics,225.5,8.5,2.5,45.75
+2027-01-01,Svi Mykhailiuk,REB,2.5,DraftKings,56.88,Utah Jazz,Boston Celtics,225.5,8.5,2.5,55.535
+2027-01-01,Carlton Carrington,REB,2.5,FanDuel,43.3,Washington Wizards,San Antonio Spurs,217.5,12.5,2.5,42.95
+2027-01-01,Jaren Jackson Jr,REB,4.5,DraftKings,48.17,Utah Jazz,Boston Celtics,225.5,8.5,4.5,45.735
+2027-01-01,Brice Sensabaugh,REB,4.5,DraftKings,44.59,Utah Jazz,Boston Celtics,225.5,8.5,4.5,44.005
+2027-01-01,Payton Pritchard,REB,3.5,DraftKings,46.57,Utah Jazz,Boston Celtics,225.5,8.5,3.5,45.995000000000005
+2027-01-01,Julian Champagnie,REB,5.5,FanDuel,46.21,Washington Wizards,San Antonio Spurs,217.5,12.5,5.5,46.05
+2027-01-01,Alex Sarr,REB,7.5,FanDuel,44.52,Washington Wizards,San Antonio Spurs,217.5,12.5,7.0,50.185
+2027-01-01,Devin Vassell,REB,3.5,FanDuel,56.7,Washington Wizards,San Antonio Spurs,217.5,12.5,3.5,56.49
+2027-01-01,Tre Johnson,REB,2.5,FanDuel,46.21,Washington Wizards,San Antonio Spurs,217.5,12.5,2.5,45.620000000000005
+2027-01-01,Lauri Markkanen,AST,1.5,DraftKings,53.91,Utah Jazz,Boston Celtics,225.5,8.5,1.5,53.91
+2027-01-01,Immanuel Quickley,AST,7.5,FanDuel,43.3,Toronto Raptors,Los Angeles Clippers,216.5,8.5,7.5,43.815
+2027-01-01,Brandon Ingram,AST,3.5,FanDuel,38.59,Toronto Raptors,Los Angeles Clippers,216.5,8.5,3.5,40.480000000000004
+2027-01-01,R.J. Barrett,AST,4.5,FanDuel,55.85,Toronto Raptors,Los Angeles Clippers,216.5,8.5,4.5,55.41
+2027-01-01,Collin Murray-Boyles,AST,2.5,FanDuel,59.36,Toronto Raptors,Los Angeles Clippers,216.5,8.5,3.0,50.864999999999995
+2027-01-01,Darius Garland,AST,5.5,FanDuel,54.58,Toronto Raptors,Los Angeles Clippers,216.5,8.5,6.0,48.97
+2027-01-01,Aaron Gordon,AST,2.5,FanDuel,54.58,Toronto Raptors,Los Angeles Clippers,216.5,8.5,2.5,56.355000000000004
+2027-01-01,Collin Murray-Boyles,REB,7.5,FanDuel,45.81,Toronto Raptors,Los Angeles Clippers,216.5,8.5,7.5,45.885000000000005
+2027-01-01,R.J. Barrett,REB,5.5,FanDuel,56.7,Toronto Raptors,Los Angeles Clippers,216.5,8.5,5.5,56.55
+2027-01-01,Jakob Poeltl,REB,7.5,FanDuel,55.85,Toronto Raptors,Los Angeles Clippers,216.5,8.5,7.5,55.629999999999995
+2027-01-01,Wendell Carter Jr,REB,7.5,FanDuel,47.18,Detroit Pistons,Orlando Magic,209.5,6.5,7.5,46.07
+2027-01-01,Ja'Kobe Walter,REB,3.5,FanDuel,56.7,Toronto Raptors,Los Angeles Clippers,216.5,8.5,3.5,56.275000000000006
+2027-01-01,Brandon Ingram,REB,4.5,FanDuel,43.65,Toronto Raptors,Los Angeles Clippers,216.5,8.5,4.5,44.474999999999994
+2027-01-01,Darius Garland,REB,2.5,FanDuel,40.95,Toronto Raptors,Los Angeles Clippers,216.5,8.5,2.5,41.19
+2027-01-01,R.J. Barrett,RA,10.5,FanDuel,55.11,Toronto Raptors,Los Angeles Clippers,216.5,8.5,10.5,54.81
+2027-01-01,Immanuel Quickley,RA,10.5,FanDuel,53.23,Toronto Raptors,Los Angeles Clippers,216.5,8.5,10.5,52.98
+2027-01-01,Tristan da Silva,REB,3.5,FanDuel,56.95,Detroit Pistons,Orlando Magic,209.5,6.5,3.5,56.09
+2027-01-01,Kevin Huerter,REB,2.5,FanDuel,58.3,Detroit Pistons,Orlando Magic,209.5,6.5,2.5,57.26
+2027-01-01,Nikola Vucevic,REB,7.5,FanDuel,42.83,Detroit Pistons,Orlando Magic,209.5,6.5,7.5,43.93
+2027-01-01,Anthony Black,RA,8.5,DraftKings,45.96,Detroit Pistons,Orlando Magic,209.5,6.5,8.5,46.365
+2027-01-01,Kevin Huerter,RA,6.5,DraftKings,43.96,Detroit Pistons,Orlando Magic,209.5,6.5,6.5,44.24
+2027-01-01,Kevin Porter Jr.,RA,5.5,DraftKings,55.85,Detroit Pistons,Orlando Magic,209.5,6.5,5.5,55.019999999999996
+2027-01-01,Duncan Robinson,REB,2.5,DraftKings,43.36,Detroit Pistons,Orlando Magic,209.5,6.5,2.5,43.33
+2027-01-01,Kevin Porter Jr.,REB,2.5,DraftKings,55.79,Detroit Pistons,Orlando Magic,209.5,6.5,2.5,56.245000000000005
+2027-01-01,Jalen Duren,REB,6.5,DraftKings,55.85,Detroit Pistons,Orlando Magic,209.5,6.5,7.0,49.165
+2027-01-01,Anthony Black,REB,3.5,DraftKings,57.63,Detroit Pistons,Orlando Magic,209.5,6.5,4.0,48.78
+2027-01-01,Desmond Bane,REB,3.5,DraftKings,43.18,Detroit Pistons,Orlando Magic,209.5,6.5,3.5,44.3
+2027-01-01,Daniss Jenkins,REB,3.5,DraftKings,41.87,Detroit Pistons,Orlando Magic,209.5,6.5,3.5,40.415
+2027-01-01,Isaiah Joe,REB,2.5,DraftKings,54.11,Detroit Pistons,Orlando Magic,209.5,6.5,2.5,55.230000000000004
+2027-01-01,Jalen Suggs,AST,5.5,DraftKings,42.77,Detroit Pistons,Orlando Magic,209.5,6.5,5.5,42.625
+2027-01-01,Ausar Thompson,AST,5.5,DraftKings,44.33,Detroit Pistons,Orlando Magic,209.5,6.5,5.5,45.07
+2027-01-01,Anthony Black,AST,4.5,DraftKings,42.43,Detroit Pistons,Orlando Magic,209.5,6.5,4.5,42.29
+2027-01-01,Desmond Bane,AST,3.5,DraftKings,41.98,Detroit Pistons,Orlando Magic,209.5,6.5,3.5,40.285
+2027-01-01,Kevin Porter Jr.,AST,3.5,DraftKings,40.23,Detroit Pistons,Orlando Magic,209.5,6.5,3.0,49.265
+2027-01-01,Duncan Robinson,AST,2.5,DraftKings,40.03,Detroit Pistons,Orlando Magic,209.5,6.5,2.5,38.86
+2027-01-01,Nikola Vucevic,AST,2.5,DraftKings,44.4,Detroit Pistons,Orlando Magic,209.5,6.5,2.5,43.849999999999994
+2027-01-01,Isaiah Joe,AST,2.5,DraftKings,55.85,Detroit Pistons,Orlando Magic,209.5,6.5,2.5,56.1
+2027-01-01,Kevin Huerter,AST,3.5,DraftKings,41.43,Detroit Pistons,Orlando Magic,209.5,6.5,3.5,41.035
+2027-01-01,VJ Edgecombe,RA,8.5,FanDuel,56.35,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,8.5,55.56
+2027-01-01,Kel'el Ware,REB,10.5,DraftKings,45.69,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,10.5,45.105000000000004
+2027-01-01,LeBron James,REB,6.5,DraftKings,45.49,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,6.5,46.13
+2027-01-01,VJ Edgecombe,REB,5.5,DraftKings,46.09,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,5.5,46.150000000000006
+2027-01-01,Tyler Herro,REB,3.5,DraftKings,56.04,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,3.5,56.605000000000004
+2027-01-01,Tyrese Maxey,REB,3.5,DraftKings,40.9,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,3.5,41.69
+2027-01-01,Joel Embiid,RA,11.5,DraftKings,53.23,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,11.5,53.23
+2027-01-01,Tyrese Maxey,RA,7.5,DraftKings,56.22,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,7.5,56.4
+2027-01-01,LeBron James,AST,6.5,DraftKings,45.49,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,6.5,45.85
+2027-01-01,Tyrese Maxey,AST,4.5,DraftKings,54.77,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,4.5,54.28
+2027-01-01,Joel Embiid,AST,3.5,DraftKings,45.69,Milwaukee Bucks,Philadelphia 76ers,226.5,10.5,3.5,45.95
+2027-01-01,Brook Lopez,RA,6.5,DraftKings,43.9,Toronto Raptors,Los Angeles Clippers,216.5,8.5,6.5,43.9
+2027-01-01,Ja'Kobe Walter,RA,6.5,DraftKings,43.78,Toronto Raptors,Los Angeles Clippers,216.5,8.5,6.5,43.78
