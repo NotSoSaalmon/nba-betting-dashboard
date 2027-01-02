@@ -1,9 +1,13 @@
 PLAYER_NAME,TEAM,STATUS
+Jock Landale,Atlanta Hawks,OUT
 Mouhamed Gueye,Atlanta Hawks,OUT
 Aaron Wiggins,Atlanta Hawks,OUT
 Jalen Johnson,Atlanta Hawks,OUT
 Asa Newell,Atlanta Hawks,OUT
 Henri Veesaar,Atlanta Hawks,OUT
+Devin Carter,Boston Celtics,OUT
+Mitchell Robinson,Boston Celtics,OUT
+Jayson Tatum,Boston Celtics,OUT
 Nolan Traore,Brooklyn Nets,OUT
 Kon Knueppel,Charlotte Hornets,OUT
 Coby White,Charlotte Hornets,OUT
@@ -15,6 +19,7 @@ Kyrie Irving,Dallas Mavericks,OUT
 Dereck Lively II,Dallas Mavericks,OUT
 P.J. Washington,Dallas Mavericks,OUT
 Jett Howard,Dallas Mavericks,OUT
+Derrick Jones Jr.,Denver Nuggets,OUT
 Rui Hachimura,Denver Nuggets,OUT
 Trevon Brazile,Denver Nuggets,OUT
 Spencer Jones,Denver Nuggets,OUT
@@ -27,22 +32,24 @@ Jimmy Butler III,Golden State Warriors,OUT
 Quenton Jackson,Indiana Pacers,OUT
 Tyrese Haliburton,Indiana Pacers,OUT
 Ben Sheppard,Indiana Pacers,OUT
+Baba Miller,LA Clippers,OUT
+Darius Garland,LA Clippers,OUT
 Bradley Beal,LA Clippers,OUT
 Jordan Miller,LA Clippers,OUT
-Walker Kessler,Los Angeles Lakers,OUT
-Quinten Post,Memphis Grizzlies,OUT
 Karim Lopez,Memphis Grizzlies,OUT
+Quinten Post,Memphis Grizzlies,OUT
 Ty Jerome,Memphis Grizzlies,OUT
 GG Jackson,Memphis Grizzlies,OUT
 Richie Saunders,Memphis Grizzlies,OUT
+Ryan Rollins,Milwaukee Bucks,OUT
 Kyle Kuzma,Milwaukee Bucks,OUT
 Jaime Jaquez Jr.,Milwaukee Bucks,OUT
 Myles Turner,Milwaukee Bucks,OUT
-Jaylen Clark,Minnesota Timberwolves,OUT
+Terrence Shannon Jr.,Minnesota Timberwolves,OUT
 Bones Hyland,Minnesota Timberwolves,OUT
+Jaylen Clark,Minnesota Timberwolves,OUT
 Jonathan Kuminga,Minnesota Timberwolves,OUT
 Joan Beringer,Minnesota Timberwolves,OUT
-Terrence Shannon Jr.,Minnesota Timberwolves,OUT
 Anthony Edwards,Minnesota Timberwolves,OUT
 Miles McBride,New York Knicks,OUT
 Mohamed Diawara,New York Knicks,OUT
@@ -66,9 +73,12 @@ Shaedon Sharpe,Portland Trail Blazers,OUT
 Leaky Black,Sacramento Kings,OUT
 Gabe Vincent,Sacramento Kings,OUT
 Ben Simmons,Sacramento Kings,OUT
-Jayden Quaintance,San Antonio Spurs,OUT
+Julian Champagnie,San Antonio Spurs,OUT
 Keldon Johnson,San Antonio Spurs,OUT
+Stephon Castle,San Antonio Spurs,OUT
+Jayden Quaintance,San Antonio Spurs,OUT
 De'Aaron Fox,San Antonio Spurs,OUT
+Jakob Poeltl,Toronto Raptors,OUT
 Scottie Barnes,Toronto Raptors,OUT
 Trayce Jackson-Davis,Toronto Raptors,OUT
 Kawhi Leonard,Toronto Raptors,OUT
@@ -77,6 +87,7 @@ Ace Bailey,Utah Jazz,OUT
 Jaxson Hayes,Utah Jazz,OUT
 Jusuf Nurkic,Utah Jazz,OUT
 Darryn Peterson,Utah Jazz,OUT
+Will Riley,Washington Wizards,OUT
 Draymond Green,Washington Wizards,OUT
 Tristan Vukcevic,Washington Wizards,OUT
 Kristaps Porzingis,Washington Wizards,OUT
